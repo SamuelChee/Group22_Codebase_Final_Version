@@ -1,0 +1,436 @@
+{
+  "state": "passed",
+  "database": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\lifecycle.sqlite3",
+  "checks": {
+    "cancel_before_and_after_review_zero_tickets": true,
+    "edit_requires_new_review_and_exact_approval": true,
+    "lost_response_visibly_failed_and_retained_action_hash_snapshot": true,
+    "fresh_controller_and_mcp_retry_returns_same_ticket": true,
+    "concurrent_same_action_one_insert_one_replay": true,
+    "same_action_changed_payload_even_reapproved_conflicts": true,
+    "new_intentional_identical_action_is_not_deduplicated": true,
+    "abrupt_controller_exit_before-call_explicit_recovery": true,
+    "abrupt_controller_exit_after-commit_explicit_recovery": true,
+    "independent_readback_five_core_tickets_zero_legacy_integrity_ok": true,
+    "all_raw_stdio_children_cleanly_exited": true
+  },
+  "processes": [
+    {
+      "label": "stale-approval",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 35564,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\stale-approval-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\stale-approval-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    },
+    {
+      "label": "concurrent-0",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 25296,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\concurrent-0-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\concurrent-0-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    },
+    {
+      "label": "concurrent-1",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 36872,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\concurrent-1-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\concurrent-1-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    },
+    {
+      "label": "conflict",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 920,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\conflict-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t11-lifecycle-proof-001\\conflict-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    }
+  ],
+  "controllers": [
+    {
+      "label": "restart-retry",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_ticket_lifecycle",
+        "--controller-draft",
+        "841c33bfbf994a54b7afbc31f562f975",
+        "--crash-point",
+        "none"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ticket_id\": \"SIM-27fdf05786464cc58ed07799d76b0126\", \"status\": \"open\", \"created_at\": \"2026-11-05T17:23:20+00:00\", \"action_id\": \"841c33bfbf994a54b7afbc31f562f975\", \"replayed\": true}\n",
+      "stderr": "[11/06/26 01:23:25] INFO     Starting MCP server 'Contoso Ltd  transport.py:241\n                             IT Support' with transport                        \n                             'stdio'                                           \n"
+    },
+    {
+      "label": "crash-before-call",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_ticket_lifecycle",
+        "--controller-draft",
+        "1f54feeebff945cd92c5086be55d37e5",
+        "--crash-point",
+        "before-call"
+      ],
+      "returncode": 73,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "recover-before-call",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_ticket_lifecycle",
+        "--controller-draft",
+        "1f54feeebff945cd92c5086be55d37e5",
+        "--crash-point",
+        "none"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ticket_id\": \"SIM-a64bd3b3d7d04d8b9b97f011ec0214e7\", \"status\": \"open\", \"created_at\": \"2026-11-05T17:23:43+00:00\", \"action_id\": \"1f54feeebff945cd92c5086be55d37e5\", \"replayed\": false}\n",
+      "stderr": "[11/06/26 01:23:43] INFO     Starting MCP server 'Contoso Ltd  transport.py:241\n                             IT Support' with transport                        \n                             'stdio'                                           \n"
+    },
+    {
+      "label": "crash-after-commit",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_ticket_lifecycle",
+        "--controller-draft",
+        "081bbb278e2948328b36ba627ad08cec",
+        "--crash-point",
+        "after-commit"
+      ],
+      "returncode": 73,
+      "stdout": "",
+      "stderr": "[11/06/26 01:23:48] INFO     Starting MCP server 'Contoso Ltd  transport.py:241\n                             IT Support' with transport                        \n                             'stdio'                                           \n"
+    },
+    {
+      "label": "recover-after-commit",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_ticket_lifecycle",
+        "--controller-draft",
+        "081bbb278e2948328b36ba627ad08cec",
+        "--crash-point",
+        "none"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ticket_id\": \"SIM-0d152883e8454842b35a52c903a4eb05\", \"status\": \"open\", \"created_at\": \"2026-11-05T17:23:48+00:00\", \"action_id\": \"081bbb278e2948328b36ba627ad08cec\", \"replayed\": true}\n",
+      "stderr": "[11/06/26 01:23:52] INFO     Starting MCP server 'Contoso Ltd  transport.py:241\n                             IT Support' with transport                        \n                             'stdio'                                           \n"
+    }
+  ],
+  "receipts": {
+    "before_lost_response": {
+      "ticket_id": "SIM-27fdf05786464cc58ed07799d76b0126",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:20+00:00",
+      "action_id": "841c33bfbf994a54b7afbc31f562f975",
+      "replayed": false
+    },
+    "restart_retry": {
+      "ticket_id": "SIM-27fdf05786464cc58ed07799d76b0126",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:20+00:00",
+      "action_id": "841c33bfbf994a54b7afbc31f562f975",
+      "replayed": true
+    },
+    "concurrent": [
+      {
+        "ticket_id": "SIM-d45150f75d764e9ba8377301d2067619",
+        "status": "open",
+        "created_at": "2026-11-05T17:23:28+00:00",
+        "action_id": "e8819a9a391543058188b5bca39a609f",
+        "replayed": true
+      },
+      {
+        "ticket_id": "SIM-d45150f75d764e9ba8377301d2067619",
+        "status": "open",
+        "created_at": "2026-11-05T17:23:28+00:00",
+        "action_id": "e8819a9a391543058188b5bca39a609f",
+        "replayed": false
+      }
+    ],
+    "intentional_new_action": {
+      "ticket_id": "SIM-3b9601ba28b5455f89f17991a0de6002",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:35+00:00",
+      "action_id": "b6a4672985fb4c6e8aca38f2c2082894",
+      "replayed": false
+    },
+    "recover_before-call": {
+      "ticket_id": "SIM-a64bd3b3d7d04d8b9b97f011ec0214e7",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:43+00:00",
+      "action_id": "1f54feeebff945cd92c5086be55d37e5",
+      "replayed": false
+    },
+    "recover_after-commit": {
+      "ticket_id": "SIM-0d152883e8454842b35a52c903a4eb05",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:48+00:00",
+      "action_id": "081bbb278e2948328b36ba627ad08cec",
+      "replayed": true
+    }
+  },
+  "provider_calls": 0,
+  "persisted_tickets": [
+    {
+      "ticket_id": "SIM-27fdf05786464cc58ed07799d76b0126",
+      "action_id": "841c33bfbf994a54b7afbc31f562f975",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"841c33bfbf994a54b7afbc31f562f975\",\"corpus_version\":null,\"description\":\"My edited fictional test job remains paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "payload_hash": "3df411eaef4cc36516c81985f3974554fc8b82edbeba2980507acc55b2b9802b",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:20+00:00"
+    },
+    {
+      "ticket_id": "SIM-d45150f75d764e9ba8377301d2067619",
+      "action_id": "e8819a9a391543058188b5bca39a609f",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"e8819a9a391543058188b5bca39a609f\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "payload_hash": "4a2f1771a2fad76fd214ebd42c6fae8204118032416ca252d32adfc250c7f5b9",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:28+00:00"
+    },
+    {
+      "ticket_id": "SIM-3b9601ba28b5455f89f17991a0de6002",
+      "action_id": "b6a4672985fb4c6e8aca38f2c2082894",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"b6a4672985fb4c6e8aca38f2c2082894\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "payload_hash": "930c0d323049c88a70ffaa0b902f73b88d6d8a330187ffe46d760c6b496d98c0",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:35+00:00"
+    },
+    {
+      "ticket_id": "SIM-a64bd3b3d7d04d8b9b97f011ec0214e7",
+      "action_id": "1f54feeebff945cd92c5086be55d37e5",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"1f54feeebff945cd92c5086be55d37e5\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "payload_hash": "c05e2e49693b545ab11e74697163ad4f16c7a1c9c00cab78cf7270d008812262",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:43+00:00"
+    },
+    {
+      "ticket_id": "SIM-0d152883e8454842b35a52c903a4eb05",
+      "action_id": "081bbb278e2948328b36ba627ad08cec",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"081bbb278e2948328b36ba627ad08cec\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "payload_hash": "25f4b21d60e8b13820dc70f16e8d7870d17add451d2e330118b2fde06ef348be",
+      "status": "open",
+      "created_at": "2026-11-05T17:23:48+00:00"
+    }
+  ],
+  "persisted_drafts": [
+    {
+      "id": "a929492d844d4c3b893e0a44828eb76a",
+      "employee_id": "emp-alex",
+      "state": "CANCELLED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": null,
+      "ticket_id": null,
+      "created_at": "2026-11-05T17:23:16+00:00",
+      "updated_at": "2026-11-05T17:23:16+00:00",
+      "review_hash": null
+    },
+    {
+      "id": "62bd7691e0494179b977409cb6b08b07",
+      "employee_id": "emp-alex",
+      "state": "CANCELLED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": null,
+      "ticket_id": null,
+      "created_at": "2026-11-05T17:23:16+00:00",
+      "updated_at": "2026-11-05T17:23:16+00:00",
+      "review_hash": null
+    },
+    {
+      "id": "841c33bfbf994a54b7afbc31f562f975",
+      "employee_id": "emp-alex",
+      "state": "CREATED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My edited fictional test job remains paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": "{\"action_id\":\"841c33bfbf994a54b7afbc31f562f975\",\"corpus_version\":null,\"description\":\"My edited fictional test job remains paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "ticket_id": "SIM-27fdf05786464cc58ed07799d76b0126",
+      "created_at": "2026-11-05T17:23:16+00:00",
+      "updated_at": "2026-11-05T17:23:26+00:00",
+      "review_hash": "3df411eaef4cc36516c81985f3974554fc8b82edbeba2980507acc55b2b9802b"
+    },
+    {
+      "id": "e8819a9a391543058188b5bca39a609f",
+      "employee_id": "emp-alex",
+      "state": "CREATED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": "{\"action_id\":\"e8819a9a391543058188b5bca39a609f\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "ticket_id": "SIM-d45150f75d764e9ba8377301d2067619",
+      "created_at": "2026-11-05T17:23:26+00:00",
+      "updated_at": "2026-11-05T17:23:31+00:00",
+      "review_hash": "4a2f1771a2fad76fd214ebd42c6fae8204118032416ca252d32adfc250c7f5b9"
+    },
+    {
+      "id": "b6a4672985fb4c6e8aca38f2c2082894",
+      "employee_id": "emp-alex",
+      "state": "CREATED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": "{\"action_id\":\"b6a4672985fb4c6e8aca38f2c2082894\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "ticket_id": "SIM-3b9601ba28b5455f89f17991a0de6002",
+      "created_at": "2026-11-05T17:23:33+00:00",
+      "updated_at": "2026-11-05T17:23:36+00:00",
+      "review_hash": "930c0d323049c88a70ffaa0b902f73b88d6d8a330187ffe46d760c6b496d98c0"
+    },
+    {
+      "id": "1f54feeebff945cd92c5086be55d37e5",
+      "employee_id": "emp-alex",
+      "state": "CREATED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": "{\"action_id\":\"1f54feeebff945cd92c5086be55d37e5\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "ticket_id": "SIM-a64bd3b3d7d04d8b9b97f011ec0214e7",
+      "created_at": "2026-11-05T17:23:36+00:00",
+      "updated_at": "2026-11-05T17:23:43+00:00",
+      "review_hash": "c05e2e49693b545ab11e74697163ad4f16c7a1c9c00cab78cf7270d008812262"
+    },
+    {
+      "id": "081bbb278e2948328b36ba627ad08cec",
+      "employee_id": "emp-alex",
+      "state": "CREATED",
+      "data_json": "{\"question\": \"My fictional test print job is paused.\", \"sources\": [], \"generation\": {\"raw_output\": null, \"error_type\": null, \"provider\": \"ollama\", \"provider_label\": \"Fictional test fixture\", \"model\": \"not-invoked\"}, \"fields\": {\"title\": \"Fictional T11 paused printer job\", \"description\": \"My fictional test print job is paused.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Exact non-secret error\"], \"evidence_ids\": []}, \"corpus_version\": null}",
+      "review_json": "{\"action_id\":\"081bbb278e2948328b36ba627ad08cec\",\"corpus_version\":null,\"description\":\"My fictional test print job is paused.\\n\\nMissing information:\\n- Exact non-secret error\",\"evidence_refs\":[],\"platform\":null,\"title\":\"Fictional T11 paused printer job\"}",
+      "ticket_id": "SIM-0d152883e8454842b35a52c903a4eb05",
+      "created_at": "2026-11-05T17:23:43+00:00",
+      "updated_at": "2026-11-05T17:23:53+00:00",
+      "review_hash": "25f4b21d60e8b13820dc70f16e8d7870d17add451d2e330118b2fde06ef348be"
+    }
+  ]
+}

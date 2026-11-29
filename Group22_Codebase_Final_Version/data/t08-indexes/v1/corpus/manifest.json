@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "corpus_version": "v1",
+  "built_at_utc": "2026-11-05T10:04:53+00:00",
+  "corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc",
+  "document_count": 30,
+  "chunk_count": 30,
+  "embedding": {
+    "provider": "ollama",
+    "model": "qwen3-embedding:0.6b",
+    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "token_measurement": "Ollama /api/embed prompt_eval_count"
+  },
+  "chunking": {
+    "implementation": "support.rag.split_text",
+    "size_chars": 4000,
+    "overlap_chars": 300,
+    "effective_overlap": "not applicable: one chunk per document"
+  },
+  "indexes": {
+    "dense": "not built",
+    "lexical": "not built"
+  },
+  "documents": [
+    {
+      "doc_id": "SYN-email_attachment",
+      "title": "Email: an attachment cannot be sent",
+      "source_uri": "documents\\email_attachment.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "3e35cc51b573f88b65d0553a28ef24f6d13512f718f920be1b91b4e0c76ee7e7",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_attachment:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-email_receiving",
+      "title": "Email: expected messages are not visible",
+      "source_uri": "documents\\email_receiving.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "7bca18ec6f1198ef373b4b15d98b87e6c019f482f8b95cce6d9811bbbdbae7ac",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_receiving:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-email_sending",
+      "title": "Email: messages waiting to send",
+      "source_uri": "documents\\email_sending.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "4316fd3e1e7737193db73ebc0e51ac3353d81124484d4af0e7bf487ae74a678e",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_sending:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-email_shared_access",
+      "title": "Email: access to a shared mailbox is unavailable",
+      "source_uri": "documents\\email_shared_access.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "f3c3d8ed14cc9fe66ce7ed3a6212d4c11e2beb523d3fc82b6669fef103f6dedc",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_shared_access:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-email_signin",
+      "title": "Email: sign-in and access checks",
+      "source_uri": "documents\\email_signin.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "2ff22205191cd3924c81e2a0f95aee2d39ddbdeed8302cf5acd1e79efba7cfa7",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_signin:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-email_sync",
+      "title": "Email: desktop and web views do not agree",
+      "source_uri": "documents\\email_sync.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "9589a10715c48fe47ba0065700dd234a95c57fd98f746c9cebc83a79f4e06331",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "SYN-email_sync:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_accessibility",
+      "title": "MFA: an approved authentication method is inaccessible",
+      "source_uri": "documents\\mfa_accessibility.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "a11f02939c12777f7d9a87589db194c79d546080719284946aed982b4fb821ac",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_accessibility:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_clock_connectivity",
+      "title": "MFA: checking device connectivity and time",
+      "source_uri": "documents\\mfa_clock_connectivity.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "a4abd5d8e43685c091e05ddd54ac0b2b9b0650e6ad4c208460ea4bce5b813e90",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_clock_connectivity:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_device_recovery",
+      "title": "MFA: lost, replaced, or unavailable device",
+      "source_uri": "documents\\mfa_device_recovery.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "729c336237ca784a6c1797a1cd1f2ad679d1771fd1a7b3b7217a4c9d1113d52f",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_device_recovery:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_multiple_prompts",
+      "title": "MFA: several approval requests appear",
+      "source_uri": "documents\\mfa_multiple_prompts.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "701a83c88dba3af1498f330181f7247feee4bd37583377c157cfc106cca0ee22",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_multiple_prompts:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_prompt",
+      "title": "MFA: an expected approval prompt does not arrive",
+      "source_uri": "documents\\mfa_prompt.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "8fb90e437f5137a5e67be9e26d55fe9871f6cf1bfd7421d0e511653ecada6ec9",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_prompt:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-mfa_unexpected",
+      "title": "MFA: an unexpected sign-in request",
+      "source_uri": "documents\\mfa_unexpected.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "674ab42c9e544a2ec1cf731b0dc7b2473edeaf4e5226ba56fd1f32604307fc6e",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "SYN-mfa_unexpected:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_connect",
+      "title": "Printing: an office printer is unavailable",
+      "source_uri": "documents\\printing_connect.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "c679fc08dc5666145c40c5f169bb26d8a061b8aeff042d1eefd186525d497a3c",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_connect:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_multiple_users",
+      "title": "Printing: several employees report the same symptom",
+      "source_uri": "documents\\printing_multiple_users.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "21e753f2a7b8b046fc7b24d503f2496117b49f7382bbbbfeda03b2ca887e76b0",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_multiple_users:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_output",
+      "title": "Printing: output differs from the intended document",
+      "source_uri": "documents\\printing_output.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "1974050934fa8f175ed6750557ccc2a6f8c61222795d81efc942b12ecc51956b",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_output:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_paper_status",
+      "title": "Printing: a visible paper or supply warning",
+      "source_uri": "documents\\printing_paper_status.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "2857509d4fcf33eaac8ecf3d30a14476abcaeb1ed4e7aca2834750ff8bda23b5",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_paper_status:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_queue",
+      "title": "Printing: a job remains in the queue",
+      "source_uri": "documents\\printing_queue.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "fa6e5a280978848775d796a36c21a43446d1b0aa38eac7de398eced1bffe13e6",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_queue:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-printing_wrong_destination",
+      "title": "Printing: the intended printer was not selected",
+      "source_uri": "documents\\printing_wrong_destination.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "a608bf6f9be17067aae38971510bf846d2db2b43bd14378b8eba08b69a058b43",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "SYN-printing_wrong_destination:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_application_access",
+      "title": "VPN: connected but an internal application is unavailable",
+      "source_uri": "documents\\vpn_application_access.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "513e91351f83003a311115940733725d75a45ae4192868707eaf9a629898655b",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_application_access:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_authentication",
+      "title": "VPN: authentication and fictional error SYN-VPN-01",
+      "source_uri": "documents\\vpn_authentication.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "bb94eeb7233c8dc415927f3cce12b700dbeb3e1153dd2f6e379e41af011afd69",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_authentication:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_client_unavailable",
+      "title": "VPN: approved client is missing or will not start",
+      "source_uri": "documents\\vpn_client_unavailable.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "6aee9b852a2f46b8cbb5d74cbfeb84704577dbca2ef6a148cab97d2d46e9cc3c",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_client_unavailable:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_connect",
+      "title": "VPN: first connection checks",
+      "source_uri": "documents\\vpn_connect.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "ec4f07ebc9d91548b07a00dec2f2017d627d758c1cb055e99dbac46edabfc14e",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_connect:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_intermittent",
+      "title": "VPN: intermittent disconnections",
+      "source_uri": "documents\\vpn_intermittent.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "e6c89561b24146f1622cf9f41a3b7d2ca3c7a8ee8195a6dfffb2d2f8742d7ecc",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_intermittent:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-vpn_service_incident",
+      "title": "VPN: responding to a published service incident",
+      "source_uri": "documents\\vpn_service_incident.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "4cc01124ec8875cfe8fd5d7df8a36eecb97e5c1e2f23b8e8d53aa3731107ce2d",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "SYN-vpn_service_incident:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_connect",
+      "title": "Office Wi-Fi: joining the approved network",
+      "source_uri": "documents\\wifi_connect.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "ec1d4a4ab2af607c0f7030a4d6292871e81aa08193b1cd66901ca9dd8cf6ba93",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_connect:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_intermittent",
+      "title": "Office Wi-Fi: intermittent access",
+      "source_uri": "documents\\wifi_intermittent.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "a2298e85d51fddb03d3c486d100ef6637a4d6ea029c44ae3f85746b2be153a39",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_intermittent:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_location",
+      "title": "Office Wi-Fi: issue limited to one location",
+      "source_uri": "documents\\wifi_location.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "ce0deffc5eb9e0af58b5f447ac0ed45a2aebb63c9f5e945134d1ed558a003fbf",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_location:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_multiple_devices",
+      "title": "Office Wi-Fi: multiple devices report a problem",
+      "source_uri": "documents\\wifi_multiple_devices.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "afb7e55621f1ed47eb5dd8aceed3b557125e24d14246050838e8d0eb9050b012",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_multiple_devices:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_portal",
+      "title": "Office Wi-Fi: a sign-in page does not appear",
+      "source_uri": "documents\\wifi_portal.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "6ec51e99972b6cc3754753a20201f1207a76325f609b6976c8034690eae3bf4c",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_portal:0000"
+      ]
+    },
+    {
+      "doc_id": "SYN-wifi_single_application",
+      "title": "Office Wi-Fi: only one application appears unavailable",
+      "source_uri": "documents\\wifi_single_application.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v1",
+      "content_hash": "0754968fbcf2fead3bd38f3633503a2bbf9f118fbcbfc6676026a9bf7004f0fb",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "SYN-wifi_single_application:0000"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "SYN-email_attachment:0000",
+      "doc_id": "SYN-email_attachment",
+      "source": "email_attachment.md",
+      "chunk_index": 0,
+      "title": "Email: an attachment cannot be sent",
+      "content_hash": "020a0cebdaf748f0c990af063a7a01d86a1567838e955f19852e41735609fab3",
+      "qwen_input_tokens": 367
+    },
+    {
+      "chunk_id": "SYN-email_receiving:0000",
+      "doc_id": "SYN-email_receiving",
+      "source": "email_receiving.md",
+      "chunk_index": 0,
+      "title": "Email: expected messages are not visible",
+      "content_hash": "007f5a046150cdfe1f550a66211ac1ec929b216619d9f1c0f080da8c44e68405",
+      "qwen_input_tokens": 393
+    },
+    {
+      "chunk_id": "SYN-email_sending:0000",
+      "doc_id": "SYN-email_sending",
+      "source": "email_sending.md",
+      "chunk_index": 0,
+      "title": "Email: messages waiting to send",
+      "content_hash": "05f48ac45b116a5c45b4b988d28ee6f76c130344c6acac019344b07a71a4ccd2",
+      "qwen_input_tokens": 385
+    },
+    {
+      "chunk_id": "SYN-email_shared_access:0000",
+      "doc_id": "SYN-email_shared_access",
+      "source": "email_shared_access.md",
+      "chunk_index": 0,
+      "title": "Email: access to a shared mailbox is unavailable",
+      "content_hash": "75cb2edb8e89135e67229e0f0f0d71eb3e1cee70c00dcf896cce6bc4c47554db",
+      "qwen_input_tokens": 377
+    },
+    {
+      "chunk_id": "SYN-email_signin:0000",
+      "doc_id": "SYN-email_signin",
+      "source": "email_signin.md",
+      "chunk_index": 0,
+      "title": "Email: sign-in and access checks",
+      "content_hash": "4ab903fa2be1b1bf4aa2ec5cae515c15197ffbac3284749492f322b29af517ea",
+      "qwen_input_tokens": 360
+    },
+    {
+      "chunk_id": "SYN-email_sync:0000",
+      "doc_id": "SYN-email_sync",
+      "source": "email_sync.md",
+      "chunk_index": 0,
+      "title": "Email: desktop and web views do not agree",
+      "content_hash": "cf5f044f7f057921a2559312d0b418107942f4eb5fbfc7b8bcd4d6e49ee4f377",
+      "qwen_input_tokens": 370
+    },
+    {
+      "chunk_id": "SYN-mfa_accessibility:0000",
+      "doc_id": "SYN-mfa_accessibility",
+      "source": "mfa_accessibility.md",
+      "chunk_index": 0,
+      "title": "MFA: an approved authentication method is inaccessible",
+      "content_hash": "eb17719bc171fbf4b683b6f6615004fdfe3b1ea3ce448a2bf453c85c10efeee8",
+      "qwen_input_tokens": 355
+    },
+    {
+      "chunk_id": "SYN-mfa_clock_connectivity:0000",
+      "doc_id": "SYN-mfa_clock_connectivity",
+      "source": "mfa_clock_connectivity.md",
+      "chunk_index": 0,
+      "title": "MFA: checking device connectivity and time",
+      "content_hash": "9cd5fc6f7fe405a9a50ed1dd1b35b6e31b218fa650b32dd66aafbe26253b5b2f",
+      "qwen_input_tokens": 369
+    },
+    {
+      "chunk_id": "SYN-mfa_device_recovery:0000",
+      "doc_id": "SYN-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 0,
+      "title": "MFA: lost, replaced, or unavailable device",
+      "content_hash": "3180b35e44bb94b438444927f6acbf4adc2e6c6e7c515aa12ec63d5b4f3f1356",
+      "qwen_input_tokens": 376
+    },
+    {
+      "chunk_id": "SYN-mfa_multiple_prompts:0000",
+      "doc_id": "SYN-mfa_multiple_prompts",
+      "source": "mfa_multiple_prompts.md",
+      "chunk_index": 0,
+      "title": "MFA: several approval requests appear",
+      "content_hash": "969fb9c4bdfc325d995b5f75c76c4d37267a138e2ef6057c819c6a4b1c5be20e",
+      "qwen_input_tokens": 373
+    },
+    {
+      "chunk_id": "SYN-mfa_prompt:0000",
+      "doc_id": "SYN-mfa_prompt",
+      "source": "mfa_prompt.md",
+      "chunk_index": 0,
+      "title": "MFA: an expected approval prompt does not arrive",
+      "content_hash": "9ffbb120a1d0b72d77da2f835eaecf97d7ef63f1f7988ab13014b4b07b2f15ff",
+      "qwen_input_tokens": 385
+    },
+    {
+      "chunk_id": "SYN-mfa_unexpected:0000",
+      "doc_id": "SYN-mfa_unexpected",
+      "source": "mfa_unexpected.md",
+      "chunk_index": 0,
+      "title": "MFA: an unexpected sign-in request",
+      "content_hash": "0fd6b937d6b480776ae1b7b02c48e146ab3adf4fd761bcf7de19312a02f91a45",
+      "qwen_input_tokens": 373
+    },
+    {
+      "chunk_id": "SYN-printing_connect:0000",
+      "doc_id": "SYN-printing_connect",
+      "source": "printing_connect.md",
+      "chunk_index": 0,
+      "title": "Printing: an office printer is unavailable",
+      "content_hash": "b799f3a135e988b1763c8e8a3bcd59c6bca5c4959f5262547edf98e965fae927",
+      "qwen_input_tokens": 368
+    },
+    {
+      "chunk_id": "SYN-printing_multiple_users:0000",
+      "doc_id": "SYN-printing_multiple_users",
+      "source": "printing_multiple_users.md",
+      "chunk_index": 0,
+      "title": "Printing: several employees report the same symptom",
+      "content_hash": "735761d591687529aaca9551697218a6dfb6cb1b96332f6cf4a6ad47dd7d2231",
+      "qwen_input_tokens": 379
+    },
+    {
+      "chunk_id": "SYN-printing_output:0000",
+      "doc_id": "SYN-printing_output",
+      "source": "printing_output.md",
+      "chunk_index": 0,
+      "title": "Printing: output differs from the intended document",
+      "content_hash": "23488d2d9090aceb44770061fa3be4ccc62a26abeaf2b8cb19a201cab2f9bcb0",
+      "qwen_input_tokens": 371
+    },
+    {
+      "chunk_id": "SYN-printing_paper_status:0000",
+      "doc_id": "SYN-printing_paper_status",
+      "source": "printing_paper_status.md",
+      "chunk_index": 0,
+      "title": "Printing: a visible paper or supply warning",
+      "content_hash": "90a06c1eb18641743c636601b94af4fe99f958382d8b84c52e330eb5a31c224b",
+      "qwen_input_tokens": 360
+    },
+    {
+      "chunk_id": "SYN-printing_queue:0000",
+      "doc_id": "SYN-printing_queue",
+      "source": "printing_queue.md",
+      "chunk_index": 0,
+      "title": "Printing: a job remains in the queue",
+      "content_hash": "457a917889bb00a97f7172df0cb1056181d34c860780f5668a79935c5ded12b2",
+      "qwen_input_tokens": 377
+    },
+    {
+      "chunk_id": "SYN-printing_wrong_destination:0000",
+      "doc_id": "SYN-printing_wrong_destination",
+      "source": "printing_wrong_destination.md",
+      "chunk_index": 0,
+      "title": "Printing: the intended printer was not selected",
+      "content_hash": "3d2d5ab8bd4b0055237e1f87fd36e8cf099f1647b5ad6720b1ec4a4cbe66b0c2",
+      "qwen_input_tokens": 380
+    },
+    {
+      "chunk_id": "SYN-vpn_application_access:0000",
+      "doc_id": "SYN-vpn_application_access",
+      "source": "vpn_application_access.md",
+      "chunk_index": 0,
+      "title": "VPN: connected but an internal application is unavailable",
+      "content_hash": "6b8c1ee6e533a052fb636461c894b8aa3f38bba13c3fa91a75d5d9263bc16271",
+      "qwen_input_tokens": 360
+    },
+    {
+      "chunk_id": "SYN-vpn_authentication:0000",
+      "doc_id": "SYN-vpn_authentication",
+      "source": "vpn_authentication.md",
+      "chunk_index": 0,
+      "title": "VPN: authentication and fictional error SYN-VPN-01",
+      "content_hash": "421f1fab25c213b463beb835813925f8ddd9f99125793829301f48fd565cedb9",
+      "qwen_input_tokens": 401
+    },
+    {
+      "chunk_id": "SYN-vpn_client_unavailable:0000",
+      "doc_id": "SYN-vpn_client_unavailable",
+      "source": "vpn_client_unavailable.md",
+      "chunk_index": 0,
+      "title": "VPN: approved client is missing or will not start",
+      "content_hash": "cd16e83901186711405259c2083afd6be08018833256ea241f0207cf1b88f255",
+      "qwen_input_tokens": 369
+    },
+    {
+      "chunk_id": "SYN-vpn_connect:0000",
+      "doc_id": "SYN-vpn_connect",
+      "source": "vpn_connect.md",
+      "chunk_index": 0,
+      "title": "VPN: first connection checks",
+      "content_hash": "fafaf7ca12a1189eff3feed007cfa4dc42acc1e9c00a4ad28934634fdface12d",
+      "qwen_input_tokens": 411
+    },
+    {
+      "chunk_id": "SYN-vpn_intermittent:0000",
+      "doc_id": "SYN-vpn_intermittent",
+      "source": "vpn_intermittent.md",
+      "chunk_index": 0,
+      "title": "VPN: intermittent disconnections",
+      "content_hash": "a002f7e8ba65bb98379de226bf5a77b40eb509cd145c42fa2b2a88f23ecae3bc",
+      "qwen_input_tokens": 352
+    },
+    {
+      "chunk_id": "SYN-vpn_service_incident:0000",
+      "doc_id": "SYN-vpn_service_incident",
+      "source": "vpn_service_incident.md",
+      "chunk_index": 0,
+      "title": "VPN: responding to a published service incident",
+      "content_hash": "baa0904a77243afa297b8c5669acbc0a433dade1a6fbf3be8ecbe06949f8aed9",
+      "qwen_input_tokens": 362
+    },
+    {
+      "chunk_id": "SYN-wifi_connect:0000",
+      "doc_id": "SYN-wifi_connect",
+      "source": "wifi_connect.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: joining the approved network",
+      "content_hash": "804361e6869972e1cffd9660daff67fccca6a2c96b98d1682fbe6c8408a557e6",
+      "qwen_input_tokens": 388
+    },
+    {
+      "chunk_id": "SYN-wifi_intermittent:0000",
+      "doc_id": "SYN-wifi_intermittent",
+      "source": "wifi_intermittent.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: intermittent access",
+      "content_hash": "af1d7968a28438c8318f1da8b86adf19f9b5010c30728771ba9bbdbf4b8ba210",
+      "qwen_input_tokens": 366
+    },
+    {
+      "chunk_id": "SYN-wifi_location:0000",
+      "doc_id": "SYN-wifi_location",
+      "source": "wifi_location.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: issue limited to one location",
+      "content_hash": "12b2440103678aef714d40cfbfc11c0df0c31ec80d2067da0f382c89a90e8eaa",
+      "qwen_input_tokens": 363
+    },
+    {
+      "chunk_id": "SYN-wifi_multiple_devices:0000",
+      "doc_id": "SYN-wifi_multiple_devices",
+      "source": "wifi_multiple_devices.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: multiple devices report a problem",
+      "content_hash": "ba6b6b290931c908afc1359e828c75d59e7e4fb9bba22c36db4087584dd518d0",
+      "qwen_input_tokens": 369
+    },
+    {
+      "chunk_id": "SYN-wifi_portal:0000",
+      "doc_id": "SYN-wifi_portal",
+      "source": "wifi_portal.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: a sign-in page does not appear",
+      "content_hash": "f6c7b6c30e2b2ebf7bd460cb702dcdeb3e1c17aca848871f3b3d94b4cdbcd029",
+      "qwen_input_tokens": 375
+    },
+    {
+      "chunk_id": "SYN-wifi_single_application:0000",
+      "doc_id": "SYN-wifi_single_application",
+      "source": "wifi_single_application.md",
+      "chunk_index": 0,
+      "title": "Office Wi-Fi: only one application appears unavailable",
+      "content_hash": "2f7678b2b16e5ca5a77ed1a457b6435992240ffdea346e0b68ac6aae80d67e1a",
+      "qwen_input_tokens": 371
+    }
+  ]
+}

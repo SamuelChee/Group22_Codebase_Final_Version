@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "scope_revision_verified": true,
+  "semantic_cells_verified": 12,
+  "scored_response_ids_verified": 288,
+  "adversarial_categories_verified": 8,
+  "failure_rank_lists_verified": 4,
+  "failure_analysis_words": 200,
+  "limitations_words": 150,
+  "html_tables": 7,
+  "input_and_output_hashes_match": true,
+  "historical_human_scores_remain_null": true,
+  "no_external_html_resources": true,
+  "new_model_calls": 0,
+  "delivered_complete": [
+    {
+      "model": "DeepSeek",
+      "citation_profile": "inline",
+      "condition": "no_rag",
+      "fully_complete_and_contract_valid": "8"
+    },
+    {
+      "model": "DeepSeek",
+      "citation_profile": "inline",
+      "condition": "dense",
+      "fully_complete_and_contract_valid": "18"
+    },
+    {
+      "model": "DeepSeek",
+      "citation_profile": "inline",
+      "condition": "hybrid",
+      "fully_complete_and_contract_valid": "21"
+    },
+    {
+      "model": "DeepSeek",
+      "citation_profile": "sources_only",
+      "condition": "no_rag",
+      "fully_complete_and_contract_valid": "8"
+    },
+    {
+      "model": "DeepSeek",
+      "citation_profile": "sources_only",
+      "condition": "dense",
+      "fully_complete_and_contract_valid": "19"
+    },
+    {
+      "model": "DeepSeek",
+      "citation_profile": "sources_only",
+      "condition": "hybrid",
+      "fully_complete_and_contract_valid": "22"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "inline",
+      "condition": "no_rag",
+      "fully_complete_and_contract_valid": "3"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "inline",
+      "condition": "dense",
+      "fully_complete_and_contract_valid": "2"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "inline",
+      "condition": "hybrid",
+      "fully_complete_and_contract_valid": "3"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "sources_only",
+      "condition": "no_rag",
+      "fully_complete_and_contract_valid": "3"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "sources_only",
+      "condition": "dense",
+      "fully_complete_and_contract_valid": "4"
+    },
+    {
+      "model": "Gemma",
+      "citation_profile": "sources_only",
+      "condition": "hybrid",
+      "fully_complete_and_contract_valid": "6"
+    }
+  ]
+}

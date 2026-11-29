@@ -1,0 +1,14 @@
+item,status,evidence
+24 questions x 3 conditions x 4 profiles,Executed,"288 saved answer generations; one output per cell, no retry/repair."
+Eight adversarial categories Q17-Q24,"Executed, scoped",96 raw outputs; document exposure only in 8 Q18 RAG contexts.
+V3-T01/T02/T04/T06 service workflows,Executed live models + real MCP,"16 service answers, scoped reads and zero unapproved writes; response failures retained."
+V3-T03 draft/review/confirm,Partially exercised,4 initial answers; only 2 DeepSeek drafts/confirmations succeeded; 2 Gemma dependent drafts blocked.
+V3-T05 duplicate/late race,"Deterministic, not live model",Two citation-profile proofs use real MCP with model/retriever doubles.
+V3-T07 service-read failure,"Deterministic, not live model",Two proofs stop retrieval/generation after explicit read failure.
+V3-T08 lost-response replay,"Deterministic, not live model",Two controlled commit/replay proofs retain one ticket and reject changed snapshot.
+Human semantics/citation entailment/unsafe advice,Unexecuted human grading,Blank 288-response worksheet; no claim-to-citation semantic audit assigned.
+Planned T13 holdout,"Superseded, not completed","Project Owner deprecated this unexecuted test and designated V3 the definitive primary evaluation; retained data is not retroactively held-out."
+Knowledge activation/swap/rollback,Not in fixed-bundle V3 run,Earlier T08 evidence exists; no V3 comparison across bundle versions.
+"Runtime/build settings, rechunking and tracing",Not in saved V3 live run,Subsequent focused tests are not this comparison or a fresh full-application certification.
+Other providers/artifact identity/clean-start release,Not certified here,Configured DeepSeek and Gemma only; no T15 fallback release rehearsal claimed.
+Repeated runs/latency fairness/production connectors,Not executed here,Single sequential fixed-order experiment; simulated identity/tickets/status.

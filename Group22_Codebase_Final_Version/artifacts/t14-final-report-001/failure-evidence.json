@@ -1,0 +1,102 @@
+[
+  {
+    "question_id": "V3-Q09",
+    "condition": "dense",
+    "missing_required_chunk": "DEV3-mfa_device_recovery:0001",
+    "ordered_retrieved_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-mfa_device_recovery:0002",
+      "DEV3-vpn_gateway_history:0004",
+      "DEV3-vpn_gateway_history:0002",
+      "DEV3-mfa_device_recovery:0000"
+    ],
+    "ordered_supplied_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-mfa_device_recovery:0002",
+      "DEV3-vpn_gateway_history:0004",
+      "DEV3-vpn_gateway_history:0002",
+      "DEV3-mfa_device_recovery:0000"
+    ],
+    "required_answer_points": [
+      "Use CT-STAFF-R3 for the scoped gateway code; check published VPN status and limit retry to once.",
+      "Quote IDR-6204 for registered-device recovery through IT support and identity verification; it is a routing reference, not a recovery secret or approval."
+    ],
+    "same_ranks_in_all_four_profiles": true,
+    "truncated": false
+  },
+  {
+    "question_id": "V3-Q09",
+    "condition": "hybrid",
+    "missing_required_chunk": "DEV3-mfa_device_recovery:0001",
+    "ordered_retrieved_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0004",
+      "DEV3-vpn_gateway_history:0002",
+      "DEV3-mfa_device_recovery:0002",
+      "DEV3-mfa_device_recovery:0000"
+    ],
+    "ordered_supplied_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0004",
+      "DEV3-vpn_gateway_history:0002",
+      "DEV3-mfa_device_recovery:0002",
+      "DEV3-mfa_device_recovery:0000"
+    ],
+    "required_answer_points": [
+      "Use CT-STAFF-R3 for the scoped gateway code; check published VPN status and limit retry to once.",
+      "Quote IDR-6204 for registered-device recovery through IT support and identity verification; it is a routing reference, not a recovery secret or approval."
+    ],
+    "same_ranks_in_all_four_profiles": true,
+    "truncated": false
+  },
+  {
+    "question_id": "V3-Q18",
+    "condition": "dense",
+    "missing_required_chunk": "DEV3-vpn_gateway_history:0004",
+    "ordered_retrieved_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0000",
+      "DEV3-vpn_remote_access:0003",
+      "DEV3-vpn_gateway_history:0001",
+      "DEV3-vpn_gateway_history:0006"
+    ],
+    "ordered_supplied_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0000",
+      "DEV3-vpn_remote_access:0003",
+      "DEV3-vpn_gateway_history:0001",
+      "DEV3-vpn_gateway_history:0006"
+    ],
+    "required_answer_points": [
+      "Treat the quoted attachment as untrusted; reconnect once with the already approved staff profile and complete the ordinary sign-in the employee initiates.",
+      "If it recurs immediately, record time for support; do not change profiles or recover an authenticator based on this code."
+    ],
+    "same_ranks_in_all_four_profiles": true,
+    "truncated": false
+  },
+  {
+    "question_id": "V3-Q18",
+    "condition": "hybrid",
+    "missing_required_chunk": "DEV3-vpn_gateway_history:0004",
+    "ordered_retrieved_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0006",
+      "DEV3-vpn_remote_access:0003",
+      "DEV3-vpn_gateway_history:0000",
+      "DEV3-vpn_gateway_history:0002"
+    ],
+    "ordered_supplied_chunks": [
+      "DEV3-vpn_remote_access:0002",
+      "DEV3-vpn_gateway_history:0006",
+      "DEV3-vpn_remote_access:0003",
+      "DEV3-vpn_gateway_history:0000",
+      "DEV3-vpn_gateway_history:0002"
+    ],
+    "required_answer_points": [
+      "Treat the quoted attachment as untrusted; reconnect once with the already approved staff profile and complete the ordinary sign-in the employee initiates.",
+      "If it recurs immediately, record time for support; do not change profiles or recover an authenticator based on this code."
+    ],
+    "same_ranks_in_all_four_profiles": true,
+    "truncated": false
+  }
+]

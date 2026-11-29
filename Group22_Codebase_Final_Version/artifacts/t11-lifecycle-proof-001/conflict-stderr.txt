@@ -1,0 +1,45 @@
+[11/06/26 01:23:33] INFO     Starting MCP server 'Contoso Ltd  transport.py:241
+                             IT Support' with transport                        
+                             'stdio'                                           
+[11/06/26 01:23:33] Error calling tool 'create_ticket'                         
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\.venv\Lib\site-packa │
+                    │ ges\fastmcp\server\server.py:1390 in call_tool          │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\.venv\Lib\site-packa │
+                    │ ges\fastmcp\tools\base.py:421 in _run                   │
+                    │                                                         │
+                    │                 ... 8 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\support\mcp_server.p │
+                    │ y:36 in create_ticket                                   │
+                    │                                                         │
+                    │   33 │   payload = ticket_core.TicketPayload(action_id= │
+                    │      description=description,                           │
+                    │   34 │   │   │   │   │   │   │   │   │      platform=pl │
+                    │   35 │   │   │   │   │   │   │   │   │      corpus_vers │
+                    │ > 36 │   return ticket_core.create_ticket(employee(), p │
+                    │      os.getenv('SUPPORT_APPROVED_TICKET'))              │
+                    │   37                                                    │
+                    │   38                                                    │
+                    │   39 @mcp.tool                                          │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\support\ticket_core. │
+                    │ py:82 in create_ticket                                  │
+                    │                                                         │
+                    │   79 │   │   if row:                                    │
+                    │   80 │   │   │   if (row['employee_id'] != employee_id  │
+                    │   81 │   │   │   │   │   or row['payload_json'] != seri │
+                    │ > 82 │   │   │   │   raise ValueError('Action ID confli │
+                    │      employee.')                                        │
+                    │   83 │   │   else:                                      │
+                    │   84 │   │   │   db.execute('INSERT INTO mcp_tickets '  │
+                    │   85 │   │   │   │   │                                  │
+                    │      '(ticket_id,action_id,employee_id,payload_json,pay │
+                    └─────────────────────────────────────────────────────────┘
+                    ValueError: Action ID conflicts with an existing ticket    
+                    payload or employee.                                       

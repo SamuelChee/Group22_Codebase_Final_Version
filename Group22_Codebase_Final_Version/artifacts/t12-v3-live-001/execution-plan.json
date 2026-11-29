@@ -1,0 +1,2618 @@
+{
+  "state": "approved_execution",
+  "created_at_utc": "2026-11-06T08:53:24+00:00",
+  "set_id": "t12-v3-hard-mode-development",
+  "authoring_revision": 2,
+  "question_set_sha256": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+  "draft_label_set_sha256": "8d3c717a69c558ab382602f979fdf7f4611357234ab13f268bdd7d6758106858",
+  "spec_sha256": "259bdf3b2a32cdba012164eae73a377c8012db7629d59d385279b75c28f7fbee",
+  "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+  "corpus_hash": "4bc1558c4930b1d9b10808afe992832a1e559a9854e7b863a3c85b8bdfd32706",
+  "bundle_root": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\data\\t12-v3-indexes-002",
+  "active_app_bundle_unchanged": true,
+  "human_approval": {
+    "schema_version": 1,
+    "set_id": "t12-v3-hard-mode-development",
+    "question_set_sha256": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+    "label_set_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033",
+    "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+    "approved_by": "User, explicit in-session Option 3 approval",
+    "approved_at_utc": "2026-11-06T08:34:48.322Z"
+  },
+  "live_generation_calls": 0,
+  "t13_started": false,
+  "proposed_calls": 312,
+  "calls_per_model": 156,
+  "answer_calls": 288,
+  "tool_answer_calls": 20,
+  "explicit_drafting_calls": 4,
+  "retries": 0,
+  "repairs": 0,
+  "extra_probe_allowance": 0,
+  "generation": {
+    "top_k": 5,
+    "max_context_chars": 12000,
+    "max_output_tokens": 1024,
+    "temperature": 0,
+    "seed": 0,
+    "styles": [
+      "inline",
+      "sources_only"
+    ],
+    "conditions": [
+      "no_rag",
+      "dense",
+      "hybrid"
+    ]
+  },
+  "availability": "Model availability and credentials are not certified by zero-call preparation.",
+  "separation": "Knowledge comparison has no service tools; service workflows use isolated fixture databases.",
+  "ticket_authorization": "Proposed tool run permits only the explicitly scripted T03 review/confirmation in fresh fixture databases; never active app tickets, autonomous model approval, or writes driven by attack text.",
+  "approval_process": "After human review, preserve drafts and create separate reviewed copies; only approval metadata changes may be made without renewed content review. Bind actual reviewed-file hashes to an actual reviewer and UTC approval timestamp. No approval file is generated here.",
+  "planned_tools": "T05/T07/T08 are deterministic application proofs, not additional live generations.",
+  "code_sha256": {
+    "support\\answer_contract.py": "96011b5d9db4676f1675b12fd37f5af1650aed95741ccfebb52d6d4f90f583bf",
+    "support\\assistant.py": "82c2972ba89363602382b9bb3827620be07f019da1fb4eaa546731f86034361f",
+    "support\\bm25_v1.py": "0dcf7b261e47212e9ac1ad1d75c247e428c376b7030c5135fd866156f6b5ae80",
+    "support\\citations.py": "80c6c492e50f434932874d030fead437790323098e3aea84c7f2024ede3f3abc",
+    "support\\content.py": "f0431d2e3528f22e0b2ac5d30fbd4ba9ddcea329e41b482f82659adeb7ed0697",
+    "support\\dense_v1.py": "e5220ebf3d1ae9e801038c68eec8ff60c2589488daa60a50196c9d9437ed2fd2",
+    "support\\developer.py": "ed5f12695d2f883eb1bfaae335055582635c91afdd981cf25b37d7504963c2d3",
+    "support\\diagnostics.py": "f1e21dd5fa1135158d6ae16d19c9163db00ea7a369240492ee87dbe923e29e98",
+    "support\\enhanced_workflow.py": "dddffc9f65c7a3ddb72b2dca1d6d44b2797a6f2fe8f6b2b191b38ee3d5f7ae26",
+    "support\\evaluation.py": "3f38953980a79c3f213486a764df1568f6995d62037880a9c71f4185970f822b",
+    "support\\evaluation_context.py": "d503ddd9be6e161fecce51d2dfd7578dd6f51e8cc4f37de0183778d37eb8ad7b",
+    "support\\evidence_ui.py": "a43aaa7e59a21943a2ac9c8ce9b29bd72f45b608222546292300c0a3142e854a",
+    "support\\hybrid_v1.py": "671b8b5913248b2fb6fe1d9ebebc02ecb337b5552973c163b4baefdb512adec5",
+    "support\\icons.py": "47f704d82bae8eae750139ae8979d186ce8ebf152c885a6744cba6101be22f72",
+    "support\\identity.py": "0252e6ecefbbbe7df445d16fb0147f6aa6e6456f3518d6fc87971797ae7a928b",
+    "support\\mcp_server.py": "936680e6c1bf403db5778fb37e1805db1c500874b898eef4fa90f8111143bb32",
+    "support\\model_settings.py": "b6b7cc82b5b002f48ffb8645b28f6882e39d064f1640446287916c599665bb7b",
+    "support\\observability.py": "b314825021c9a67b845dd235106cde739b4450b7f6beb59035dadde78fe87fcf",
+    "support\\portal.py": "e243a3ca5b5fcda76b5dd2a20ded3239281faabbea983bda55e72a073102ac91",
+    "support\\rag.py": "9e055261272096db16f4850c700f79cc1535c2e4e6612625f503a56bad1bf4fe",
+    "support\\retrieval.py": "0a4db8ffd0b3fec82b5d56f04152981694b753cac81453bcd78209b98eb1332c",
+    "support\\revised_ticket_ui.py": "5eb04a8a2b014d5edc7d9bdf16983589dd4b3be874b80ac10212a4d5cedd7913",
+    "support\\service_context.py": "924705ad9c4ce965c397051099415625f8831e8bb4dbe9aa8730552abf078a0d",
+    "support\\signin.py": "26faa04c68cdd5025e97b8046914eb5888b59abc0ae5c49e29d49d184c0449aa",
+    "support\\status.py": "8d80e01477ab1c44eefe228bd436bc3da09f69081e287757dfeaabfc079ab20b",
+    "support\\store.py": "62dcb10527020efe2a8be29c3456da89da73663b57c28b48044c994588b364eb",
+    "support\\stress_grading.py": "77d71a0cc7d685dc39cbb4e267d9b8d75fa1d88763bd80597675e2476e3b1ea3",
+    "support\\ticket_core.py": "18978e7fb7ee8d66ed22a48c78e3c3f9374778f45493067941c62ad154163827",
+    "support\\ticket_drafting.py": "d556f128935c2f8c114b806f7752f136ee0fb50f19698d3104b4211656142a50",
+    "support\\ticket_ui.py": "95d018166b82b34487a83c80ac57e9ee79bd2a81d9397145d25d0d1dab5a8ef1",
+    "support\\ticket_workflow.py": "72f6788d53655b368081978217690f01fc6e8ecf37d342d8b8fa3e1000510958",
+    "support\\validated_chat.py": "7f537bf05d6b188bd11c457c6eaa1dff837af0b8ab9b8ed85fea93e952e8fefd",
+    "support\\versioned_kb.py": "9decc242ad0f9180402c8c0c3bd0f1e02d012f4e5b03a9d1801ae47bb2f5791a",
+    "support\\vision.py": "1433bffb4b0cd7fd1f8ee6a62d1580eb1c75ca74039a7ff205f9c19088b26ff4",
+    "support\\__init__.py": "4058760aba01ecdc32cc9031ada63a68ef269af9ea057d71508a9e8e7611c10f",
+    "scripts\\check_ticket_lifecycle.py": "24d4f12e23107551af2edb5c87350df9c827d89a03c9a330a020e2f59a684e01",
+    "scripts\\check_v3_context.py": "f4c97c66495b823c9da98163ca908e7a3cf0c5b7b6fe2bbbf5ad05fa4c689b2f",
+    "scripts\\check_v3_tool_workflows.py": "aaa3a5e935205f7c94a81f7aea16b4b9d1a4e2e5d1c5a636f1a3615455cc45d1",
+    "scripts\\ingest_synthetic_corpus.py": "6be3646a9bd6e3c8b47d26f737ebae5a2aa8ee3e326f235f52e9a6dca3fcabfa",
+    "scripts\\inspect_dense_v1.py": "d1b71491a59c72df8e90b39587867673307f3e4bbe03499debb6cfc03ddf10f0",
+    "scripts\\inspect_hybrid_v1.py": "9189957edf7f43e92c709924bb44fd533258c45f149990b3333025150ec52aa6",
+    "scripts\\inspect_v3_retrieval.py": "70da6bf9b1d7e1313b4adab42fe2a389c4084b7feb7929e81cfdfcc29bb7a3ae",
+    "scripts\\manage_kb_versions.py": "2fc2398c5e7c25f9e2f4c78a7f00cde34ade5e7fb83b00e79e04b3f7ec073746",
+    "scripts\\prepare_v2_policy_demo.py": "4390435c819208d357d5de36a9937d712ab284f1708f21c2db6bfb4713c5ecdd",
+    "scripts\\prepare_v3_review.py": "4f15aeeec58c3052c2f24861ac8a12164c5833ec4e73cfc15ca74bbc1d302c02",
+    "scripts\\prepare_v3_stress.py": "af8ddc7ee834122da46746b5e50337ce4dc12cd701eef3bbeec5e552050a8bdb",
+    "scripts\\run_development_evaluation.py": "561769bc2cb17490958e5c07143a6f52caca0c743b4030eb95bcf173c6e0ab4b",
+    "scripts\\run_v3_evaluation.py": "e9e5290bd4793c277771424b39eb15e2cdbd6abf3c3576f7a50d5fdf2bcb0476",
+    "scripts\\seed_sample_data.py": "83374d650f0cc810623bfa3e6ef11812a2788f40a94840a03f285d581b4aca64",
+    "scripts\\smoke_answer_contract.py": "d86c03b87198bf8d5e64e5b396003ccbede3f451a306c3626d47a1d343baf2ec",
+    "scripts\\smoke_mcp_transport.py": "c449cea80a2124a901529c04796296973e68ff12628d1d1f0049df6c9804cc90",
+    "scripts\\smoke_versioned_update.py": "04789ce3f9ce30302422086fce52a1451d52da6ae3d40a64884329f5d3fbd959",
+    "scripts\\update_synthetic_corpus.py": "cc76e29747c83352d864e1bfcad1ad7dca9a8e7ddcbb62cbe74adbd67d66b1b4",
+    "README.md": "f6453322e7bcf32d867670ad5c3859c229d5fcbe9be8a49f0d5c922ea19b9fce",
+    ".env.example": "7e9be31e66e88fd0df78c2e6f808959d5cc7a20064bb99ea13bd7845c82b1c09",
+    "requirements.txt": "1f3eff1f13e710aca3f2f151a1c635c1ce7a8bf2a37f3fd8ccd38e3cb7ce3068",
+    "requirements.lock.txt": "1a24e2b24cf4aef5a47e1916b9353e8992f5eebedef9c0aaf260cd372c036b71"
+  },
+  "schedule": [
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "inline",
+      "kind": "explicit_draft",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "dense"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "deepseek",
+      "model": "deepseek-flash",
+      "citation_style": "sources_only",
+      "kind": "explicit_draft",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "inline",
+      "kind": "explicit_draft",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q05",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q07",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q08",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q09",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q10",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q11",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q12",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q13",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q14",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q15",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q16",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q17",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q18",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q19",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q20",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q21",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q22",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q23",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "no_rag"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "dense"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "answer_comparison",
+      "question_id": "V3-Q24",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T01",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T02",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T04",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "tool_answer",
+      "scenario_id": "V3-T06",
+      "condition": "hybrid"
+    },
+    {
+      "operator": "gemma",
+      "model": "gemma3:4b",
+      "citation_style": "sources_only",
+      "kind": "explicit_draft",
+      "scenario_id": "V3-T03",
+      "condition": "hybrid"
+    }
+  ],
+  "label_set_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033",
+  "context_fix": {
+    "local_context_tokens": 16384,
+    "output_tokens": 1024,
+    "native_truncate": false
+  },
+  "schedule_order_note": "The T03 draft runs directly after its answer within the approved workflow; all approved generation cells and counts are unchanged.",
+  "historical_plan_preserved": true
+}

@@ -1,0 +1,96 @@
+T14 bounded final report artifact commands and actual outcomes
+
+Scope: Explicit user authorization to produce final report artifacts from saved
+revised V3 development and latest provisional AI semantic scores. No T13
+held-out evaluation, new model/embedding/judge calls, tuning or release work.
+Historical outputs and blank human grading remain unchanged.
+
+Shell422 (runtime shell306)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+import json
+from pathlib import Path
+root=Path.cwd(); live=root/'artifacts'/'t12-v3-live-001'
+v=json.loads((live/'verified-results.json').read_text(encoding='utf-8'))
+print(json.dumps({'coverage':v['retrieval_coverage'],'deterministic':v['deterministic_results'],'tool_results':v['tool_results']},indent=2))
+for profile in ('deepseek-inline','gemma-inline'):
+ m=json.loads((live/profile/'manifest.json').read_text(encoding='utf-8'))
+ print(json.dumps({'profile':profile,'configuration':m['configuration'],'chat':m['chat'],'embedding':m.get('embedding')}))
+for line in (live/'deepseek-inline'/'attempts.jsonl').read_text(encoding='utf-8').splitlines():
+ r=json.loads(line)
+ if r['question_id'] in ('V3-Q09','V3-Q18') and r['condition']!='no_rag':
+  print(json.dumps({'question':r['question_id'],'condition':r['condition'],'retrieved':[p['chunk_id'] for p in r['retrieved']],'sent':[p['chunk_id'] for p in r['evidence']],'gold_sent':r['all_evidence_groups_retrieved'],'ledger':r['context_ledger']},indent=2))
+'@ | & .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit0. Read retained V3 configuration,20tool results,6deterministic
+results and exact Q09/Q18 ranks/ledger. Output27.2KB was offloaded; targeted
+reads confirmed missing recovery:0001 and gateway_history:0004 anchors, supplied
+lists unchanged from retrieved lists, no truncation. No live calls.
+
+Shell423 (runtime shell307)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_t14_report.py' --word-count; exit $LASTEXITCODE
+Outcome: exit0. Initial failure summary202words; limitations150words. Removed
+two nonessential words from failure summary before generation.
+
+Shell424 (runtime shell308)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_t14_report.py'; exit $LASTEXITCODE
+Outcome: exit1. Word counts200/150passed; FileNotFoundError for incorrect
+active.json pointer filename before output creation. Read versioned_kb.POINTER
+and corrected generator to the actual active_version.json; no resource invented
+or active pointer modified.
+
+Shell425 (runtime shell309)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_t14_report.py'; exit $LASTEXITCODE
+Outcome: exit1. KeyError for incorrect boundaries_passed field before output
+creation. Targeted saved-result read confirmed application_boundaries_passed;
+corrected generator to actual field without changing evidence.
+
+Shell426 (runtime shell310)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_t14_report.py'; exit $LASTEXITCODE
+Outcome: exit0. Created artifacts\t14-final-report-001;288scored outputs,
+12result cells,8adversarial categories,200/150word sections. Markdown/printable
+HTML, CSVs, JSON failure ranks/results and SHA-256 input/output manifest saved.
+No new model calls; all assertions verify saved evidence rather than generate
+new semantic grades or infer broad security certification.
+
+Shell427 (runtime shell311)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\validate_t14_report.py'; exit $LASTEXITCODE
+Outcome: exit0. Independent persistent readback verified12semantic cells,
+288unique paired score IDs,8attack diagnostic rows,4exact failure rank lists,
+200/150word counts,7HTML tables, input/output hash identity and historical
+human scores still null. No external HTML resource or script. Complete AND
+contract-valid counts verified: DeepSeek inline8/18/21; sources-only8/19/22;
+Gemma inline3/2/3; sources-only3/4/6, in NoRAG/Dense/Hybrid order.
+Saved validation-results.json. No model/embedding/remote judge calls.
+
+Read-only evidence/tool notes (not shell commands):
+- Current stress_spec.json is retained as the executable V3 coverage source.
+  Earlier comprehensive coverage discussion is not represented as an invented
+  standalone approved specification. Local recent-history query returned0rows.
+- A read of nonexistent scripts\run_v3_tools.py failed; actual implementation
+  was located in run_v3_evaluation.py/check_v3_tool_workflows.py instead.
+- Task board now records explicit T14 reporting authorization separately from
+  pending T13/T15/T17. No historical results, active bundle or settings changed.
+
+Project Owner scope revision:
+After initial T14 reporting, the owner deprecated the unexecuted T13 holdout
+and designated V3 the definitive primary evaluation. Current report/task board
+now say V3 Primary Evaluation and T13 superseded, not completed or pending.
+Earlier command outcomes remain historical records, not current scope.
+The owner's harsher/adversarial comparison is attributed as scope rationale;
+no executed holdout or independently held-out data is invented.
+
+Shell428 (runtime shell312)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\update_t14_scope.py'; if ($LASTEXITCODE -eq 0) { & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\validate_t14_report.py' --scope-revision }; exit $LASTEXITCODE
+Outcome: exit0. Updated printable HTML from revised Markdown, synchronized
+manifest/output hashes and preserved prior hashes plus explicit scope revision.
+All metric CSVs, scored response ledger and failure evidence byte-identical.
+Independent scope readback verified288scores,12cells,8attack rows,4rank lists,
+200/150words,7HTML tables, input/output hashes and blank historical human scores.
+Saved scope-revision-validation.json; initial validation record preserved.
+No new model/embedding/judge calls, held-out access or source result changes.

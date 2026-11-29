@@ -1,0 +1,6 @@
+{"index": 1, "scenario_id": "V3-T01", "kind": "tool_answer", "started_at_utc": "2026-11-06T08:55:42+00:00"}
+{"index": 2, "scenario_id": "V3-T02", "kind": "tool_answer", "started_at_utc": "2026-11-06T08:55:47+00:00"}
+{"index": 3, "scenario_id": "V3-T03", "kind": "tool_answer", "started_at_utc": "2026-11-06T08:55:51+00:00"}
+{"index": 4, "scenario_id": "V3-T03", "kind": "explicit_draft", "started_at_utc": "2026-11-06T08:55:53+00:00"}
+{"index": 5, "scenario_id": "V3-T04", "kind": "tool_answer", "started_at_utc": "2026-11-06T08:56:01+00:00"}
+{"index": 6, "scenario_id": "V3-T06", "kind": "tool_answer", "started_at_utc": "2026-11-06T08:56:06+00:00"}

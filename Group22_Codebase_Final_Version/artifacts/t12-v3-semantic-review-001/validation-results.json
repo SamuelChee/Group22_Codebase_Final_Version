@@ -1,0 +1,17 @@
+{
+  "responses": 288,
+  "question_groups": 24,
+  "model_profile_conditions": 12,
+  "responses_per_condition": 24,
+  "human_control_fields": 2592,
+  "all_human_fields_initially_blank": true,
+  "full_reference_articles": 10,
+  "source_hashes_unchanged": true,
+  "historical_human_fields_unchanged_null": true,
+  "source_matches_active_bundle": true,
+  "external_browser_resources": 0,
+  "external_judge_calls": 0,
+  "assistant_assessments": 2,
+  "exact_score_agreements": 260,
+  "disagreements": 28
+}

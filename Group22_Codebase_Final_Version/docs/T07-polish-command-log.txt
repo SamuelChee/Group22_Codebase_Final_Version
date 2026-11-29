@@ -1,0 +1,183 @@
+Bounded UI polish and prompt tuning command/outcome record
+
+Approved scope: adaptive concise answers, citation-free insufficient_evidence,
+readable evidence previews while preserving exact originals, dynamic per-response
+provider/model in collapsed Info, removal of chat hero banner, and native
+quick-request button styling. No T09 work or retrieval/latency changes.
+
+User approved exactly three DeepSeek calls using newly authored fictional
+fixtures: unsupported chair, email clarification, and supported procedure.
+No retries/repairs; no held-out data or corpus transmission for these checks.
+Full original supplied text remains accessible: previews are display-only,
+selected by word overlap and not presented as relevance/entailment proof.
+
+Shell 184
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0, clean worktree before this refinement. Prior T08 artifacts
+already persisted; no prior modifications reverted.
+
+Shell 185
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui tests.test_answer_contract tests.test_validated_chat -v; exit $LASTEXITCODE
+Outcome: exit 1; 44 tests ran in 12.801 s, one failure. New empty-query
+preview test expected trailing whitespace retained in its display preview;
+the helper deliberately trims block-edge whitespace. Corrected the test
+expectation only; exact original text remains available unchanged.
+
+Shell 186
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui tests.test_answer_contract tests.test_validated_chat tests.test_ui tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exit 1; 64 tests ran in 59.936 s, one failure. New quick-request
+prefill test incorrectly asserted session state after Streamlit consumes it.
+Shell 188 and installed widget source show trigger-state reset to None is
+intentional; corrected test to inspect proto.value/proto.set_value, also
+asserting no generation took place. No application workaround added.
+
+Shell 187
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_smoke.py'; exit $LASTEXITCODE
+Outcome: exit 0 for status/word-budget checks only. Exactly three authorized
+DeepSeek calls, no retries/repairs. T07-polish-live-smoke.json preserves all
+fictional input evidence, raw responses, prompt hash, timings, and checks.
+Chair: insufficient_evidence, 36 words, no citations.
+Email: clarify, 13 words, one question, relevant E1 citation.
+Print: answer, 53 words, E1 citations, platform/own-job and shared-service
+safety retained; no destructive step suggested.
+Manual review found chair response has TWO sentences and infers a
+facilities/workplace team not supplied by evidence. This is a partial
+prompt-adherence failure, NOT a fully successful smoke run.
+Reported to user before any additional call. User separately authorized
+strengthening the prompt and exactly ONE new fictional chair revision check,
+with no retries. Strengthened pattern and explicit no-inferred-team rule.
+Original three-call raw outputs remain unchanged.
+
+Shell 188
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -c "import inspect, streamlit; from streamlit.testing.v1.element_tree import ChatInput; print('Streamlit', streamlit.__version__); print(inspect.getsource(ChatInput)); print(inspect.signature(streamlit.chat_input))"; exit $LASTEXITCODE
+Outcome: exit 0; installed Streamlit 1.66.1, text-only ChatInput trigger and
+AppTest state access confirmed. Bounded installed chat.py source inspection
+showed frontend proto.value/set_value emitted, session state reset to None
+until actual submission. This was a test-harness mistake, not a chip bug.
+
+Tool-only checks:
+- Pylance app.py diagnostics empty. evidence_ui.py only unused attrs hint;
+  no errors. One-shot smoke helper diagnostics empty.
+- One patch applied the whitespace expectation fix but failed its UI-test
+  context match; remaining UI-test/script hunks were not applied. Read the
+  actual test section and reapplied only failed/unattempted hunks.
+
+Shell 189
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui tests.test_answer_contract tests.test_validated_chat -v; exit $LASTEXITCODE
+Outcome: exit 1; 44 tests ran in 11.258 s, one failure. New unsupported UI
+assertion guessed "Not covered by the available evidence"; the existing label
+is "Not covered by the knowledge base". Read the actual status mapping and
+corrected the assertion only. Prefill proto/no-generation checks passed.
+
+Shell 190
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_smoke.py'; exit $LASTEXITCODE
+Outcome: exit 0. Script was explicitly revised to the separately authorized
+ONE chair case and new output path before execution; it refused existing
+output and performed no retries/repairs. T07-polish-revised-chair-smoke.json:
+insufficient_evidence, 25 words, one sentence, no citations, generic support
+team only. Raw output and full fictional fixtures/prompt hash persisted.
+Manual review confirms no unrelated document inventory or inferred named team.
+Email/printing were NOT rerun under this final prompt revision.
+
+Shell 191
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui tests.test_answer_contract tests.test_validated_chat tests.test_ui tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exit 0; all 64 tests passed in 57.866 s.
+
+Shell 192
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+Outcome: attached temporary server started on 127.0.0.1:18527. Helper used
+its own preview.sqlite3, mocked retrieval/generation, saved fictional outputs,
+and display-only Markdown/background additions. No additional model calls or
+active knowledge changes. Corrected its session retriever key before the first
+browser request. Read server output once: running, no application traceback.
+Stopped with stop_powershell(shellId="192") after presentation checks.
+
+Shell 193
+Command:
+$response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:18527/_stcore/health'; Write-Output ('Preview health: ' + $response.StatusCode + ' ' + $response.Content); exit 0
+Outcome: exit 0; HTTP 200, body ok.
+
+Shell 194
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui tests.test_answer_contract tests.test_validated_chat tests.test_ui tests.test_versioned_kb tests.test_tool_boundary tests.test_ticket_flow tests.test_requests -v; exit $LASTEXITCODE
+Outcome: exit 0; all 88 related tests passed in 100.137 s. Includes added
+safe-renderer/exact-original AppTest, Markdown list/table/indented-code and HTML
+numbering cases, strict contract, repeated turns, source versions, legacy UI,
+tool boundary, ticket, and requests. Bare-mode/debug warnings were not failures.
+
+Browser tool outcomes:
+- Fresh isolated preview sign-in and Get support navigation succeeded.
+- First automation sequence timed out using a legacy input placeholder. Used
+  the observed validated textbox label instead; no application change made.
+- Email chip computed radius 20px; frontend held "My email is not sending.";
+  message count remained one greeting until Send, then saved concise clarify
+  response displayed. Info started collapsed; opening it showed the exact
+  fictional configured operator and requested deepseek-flash model.
+- Cleared, sent fictional print query, opened source card. Saw source/version,
+  bounded readable relevant paragraph without unrelated background, collapsed
+  full excerpt, preserved article URL. Inspected screenshot of this state.
+- Opened full excerpt: Markdown headings rendered as headings. Opened unchanged
+  original: heading and preview-omitted background both present. Response
+  details count zero in demo. Exact text equality also covered by AppTest.
+- After opening long original, two clear-for-chair screenshot attempts timed
+  out waiting for the offscreen button to be visible/enabled/stable, including
+  one explicit main-container scroll. No extra chair browser success claimed;
+  deterministic AppTest covers citation-free unsupported rendering. No further
+  attempts or speculative application changes. Server output had no traceback.
+- Simplified preview caption to plain audience-facing wording after screenshot:
+  selected paragraphs are not the complete procedure; open full for steps/
+  warnings/qualifications. Selection mechanism documented, not called proof.
+- Added indentation-preserving preview block boundaries and HTML explicit
+  ordered-list numbering before final 88-test run; exact originals untouched.
+
+Shell 195
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_evidence_ui -v; exit $LASTEXITCODE
+Outcome: exit 0; all 9 final renderer/preview tests passed in 0.469 s after
+the caption wording change. One expected bare-mode Streamlit warning.
+
+Shell 196
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & .\.venv\Scripts\python.exe -c "from support import versioned_kb; b=versioned_kb.resolve_active(); assert b.version == 'v2'; assert b.manifest_hash == '712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936'; print('Active bundle retained:', b.version, b.manifest_hash)"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Get-FileHash -LiteralPath '.\docs\smartit-technical-plan-revised.txt' -Algorithm SHA256 | Format-List Path,Hash; git --no-pager diff --quiet -- corpus; if ($LASTEXITCODE -ne 0) { throw 'Unexpected tracked corpus change' }; Get-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_preview.py','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_smoke.py' | Select-Object FullName,Length; Get-ChildItem -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish-preview-data' -Force -Recurse | Select-Object FullName,Length; exit 0
+Outcome: exit 0; whitespace clean, verified active v2 retained with exact
+recorded manifest hash, revised-plan SHA256 unchanged:
+97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45.
+Tracked corpus unchanged. Mixed PowerShell Format-List/Select-Object output
+did not display cleanup inventory, so did not treat that part as evidence;
+reran exact inventory read explicitly in shell 197.
+
+Shell 197
+Command:
+Get-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_preview.py','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_smoke.py' -ErrorAction Stop | ForEach-Object { Write-Output ($_.FullName + ' | bytes=' + $_.Length) }; Get-ChildItem -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish-preview-data' -Force -Recurse -ErrorAction Stop | ForEach-Object { Write-Output ($_.FullName + ' | bytes=' + $_.Length) }; exit 0
+Outcome: exit 0; exact helper files 2765 and 6099 bytes, exact preview subtree
+contained only preview.sqlite3 (131072 bytes). No other files selected.
+
+Final Pylance checks: empty app/answer-contract/evidence-helper diagnostics;
+no dependency changes, no held-out data access, no latency optimization, no
+T09 progression. Four authorized calls total (three initial plus one explicitly
+authorized revised chair check); no hidden retries/repairs.
+
+Shell 198
+Command:
+Remove-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_preview.py','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish_smoke.py','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish-preview-data\preview.sqlite3' -Force -ErrorAction Stop; Remove-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\polish-preview-data' -ErrorAction Stop; Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -c "import socket; from pathlib import Path; s=socket.socket(); s.settimeout(2); code=s.connect_ex(('127.0.0.1',18527)); s.close(); assert code != 0, 'Preview still listening'; root=Path(r'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files'); assert all(not (root / name).exists() for name in ('polish_preview.py','polish_smoke.py','polish-preview-data')); print('Exact temporary files removed; preview port closed:', code)"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager diff --check; exit $LASTEXITCODE
+Outcome: exit 0; exact two helper files, inspected SQLite file, and then empty
+preview directory removed; absence asserted. Final whitespace check clean.
+The socket probe printed 10035 (would-block), NOT definitive closed-port
+evidence despite its overly strong print label. Verified shutdown directly
+against the OS TCP listener table in shell 199 rather than accepting this proxy.
+Persistent raw-response evidence/report/command records remain in docs.
+
+Shell 199
+Command:
+$listeners = @([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object { $_.Port -eq 18527 }); Write-Output ('OS TCP listeners on preview port 18527: ' + $listeners.Count); if ($listeners.Count -ne 0) { throw 'Preview port is still listening' }; exit 0
+Outcome: exit 0; OS TCP listener count on port 18527 is zero. Temporary
+preview stopped, no background helper remains.

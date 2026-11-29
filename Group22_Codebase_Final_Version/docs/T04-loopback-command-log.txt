@@ -1,0 +1,276 @@
+# Ollama IPv4 loopback change: command record
+
+## 1. Inspect worktree and local configuration presence
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short --branch; $code = $LASTEXITCODE; Write-Output ('Git status exit: ' + $code); Write-Output ('Local configuration file present: ' + (Test-Path -LiteralPath (Join-Path $repo '.env') -PathType Leaf)); Write-Output ('Isolated corpus database present: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t03-corpus-v1.sqlite3') -PathType Leaf)); exit $code
+```
+
+Outcome: exit code 0; existing uncommitted T04 changes were present; `.env` and the isolated corpus database existed.
+
+## 2. Classify local endpoint settings without displaying values
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+import os
+import re
+import sqlite3
+from pathlib import Path
+
+root = Path.cwd()
+keys = ('OLLAMA_BASE_URL', 'EMBEDDING_BASE_URL', 'CHAT_BASE_URL')
+def classify(value):
+    value = value.strip().strip('"\'')
+    if not value:
+        return 'empty'
+    if re.match(r'^http://localhost:11434(?:/|$)', value, re.IGNORECASE):
+        return 'localhost Ollama'
+    if re.match(r'^http://127\.0\.0\.1:11434(?:/|$)', value, re.IGNORECASE):
+        return 'IPv4 Ollama'
+    return 'other; value not displayed'
+
+path = root / '.env'
+values = {}
+if path.is_file():
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        if '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip().removeprefix('export ').strip()
+        if key in keys:
+            values[key] = value
+for key in keys:
+    print('.env', key + ':', classify(values[key]) if key in values else 'not present')
+    print('Inherited process', key + ':', classify(os.environ[key]) if key in os.environ else 'not present')
+for label, database in [('default', root.joinpath('data', 'support.db')), ('isolated T03', root.joinpath('data', 't03-corpus-v1.sqlite3'))]:
+    if not database.is_file():
+        print(label, 'database: absent')
+        continue
+    connection = sqlite3.connect(database.as_uri() + '?mode=ro', uri=True)
+    try:
+        exists = connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='model_settings'").fetchone()
+        if not exists:
+            print(label, 'database: model settings table absent')
+            continue
+        rows = dict(connection.execute("SELECT key,value FROM model_settings WHERE key IN ('chat_provider','chat_base_url','embedding_provider','embedding_base_url')").fetchall())
+        for prefix in ('chat', 'embedding'):
+            endpoint = rows.get(prefix + '_base_url')
+            provider = rows.get(prefix + '_provider')
+            print(label, prefix + ' endpoint:', classify(endpoint) if endpoint is not None and provider == 'ollama' else 'not a saved Ollama endpoint')
+    finally:
+        connection.close()
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Endpoint configuration classification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0. `.env` had localhost Ollama values for `OLLAMA_BASE_URL` and `EMBEDDING_BASE_URL`; its chat endpoint was another value and was not displayed. The inherited process had none of the three endpoint variables. The default database had no saved Ollama endpoint among the checked settings. The isolated T03 database had a saved localhost Ollama embedding endpoint. No credentials or endpoint values other than the classification were displayed.
+
+## 3. Reproduce inconsistent loopback settings
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_ollama_loopback.py -v; $code = $LASTEXITCODE; Write-Output ('IPv4 loopback regression baseline exit: ' + $code); exit $code
+```
+
+Outcome: exit code 1; seven tests ran, with four expected failures for the dense inspector endpoint, corpus-ingestion endpoint, example configuration, and inconsistent defaults. The custom-endpoint and existing IPv4 inventory defaults passed.
+
+## 4. Update the isolated database setting
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:LOOPBACK_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; @'
+import os
+import sqlite3
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+
+path = Path(os.environ['LOOPBACK_DB'])
+if not path.is_file():
+    raise SystemExit('The isolated corpus database does not exist.')
+with closing(sqlite3.connect(path.as_uri() + '?mode=rw', uri=True, timeout=15)) as db:
+    db.execute('BEGIN IMMEDIATE')
+    with db:
+        provider = db.execute("SELECT value FROM model_settings WHERE key='embedding_provider'").fetchone()
+        endpoint = db.execute("SELECT value FROM model_settings WHERE key='embedding_base_url'").fetchone()
+        if provider != ('ollama',) or endpoint != ('http://localhost:11434',):
+            raise ValueError('The isolated embedding setting changed since inspection; no update applied.')
+        stamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        result = db.execute("UPDATE model_settings SET value=?, updated_at=? WHERE key='embedding_base_url' AND value=?", ('http://127.0.0.1:11434', stamp, 'http://localhost:11434'))
+        if result.rowcount != 1:
+            raise ValueError('The isolated embedding endpoint was not updated exactly once.')
+    print('Updated isolated Ollama embedding endpoint rows:', result.rowcount)
+    print('Other database records were not targeted.')
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Isolated database loopback update exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; one isolated Ollama embedding endpoint row was updated transactionally. No other database records were targeted.
+
+The local `.env` and `.env.example` were edited with the file-editing tool, changing only `OLLAMA_BASE_URL` and `EMBEDDING_BASE_URL`. The chat endpoint and credentials were not included in the edit.
+
+## 5. Verify the local environment and isolated database
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; @'
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from scripts import ingest_synthetic_corpus as corpus
+from scripts.update_synthetic_corpus import _validate_database
+from support import dense_v1, model_settings, store
+
+root = store.ROOT
+expected = b'http://127.0.0.1:11434'
+required = {b'OLLAMA_BASE_URL': [], b'EMBEDDING_BASE_URL': []}
+for line in root.joinpath('.env').read_bytes().splitlines():
+    if b'=' in line:
+        key, value = line.split(b'=', 1)
+        if key.strip() in required:
+            required[key.strip()].append(value.strip())
+if any(values != [expected] for values in required.values()):
+    raise SystemExit('Local Ollama endpoint lines are missing, duplicated, or not IPv4.')
+manifest = json.loads(root.joinpath('corpus', 'v1', 'manifest.json').read_text(encoding='utf-8'))
+path = root.joinpath('data', 't03-corpus-v1.sqlite3')
+with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
+    db.row_factory = sqlite3.Row
+    _validate_database(db, manifest, {item['doc_id'] for item in manifest['documents']})
+if dense_v1.ENDPOINT != model_settings.DEFAULT_OLLAMA_BASE or corpus.EMBEDDING_ENDPOINT != model_settings.DEFAULT_OLLAMA_BASE:
+    raise SystemExit('Ollama constants are inconsistent.')
+print('Local .env Ollama endpoint lines verified:', len(required))
+print('Isolated database corpus and embedding settings valid:', True)
+print('Dense, corpus, and default Ollama endpoints agree:', True)
+print('Corpus document count:', manifest['document_count'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Local configuration verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; both local endpoint lines were IPv4, isolated database corpus and embedding settings were valid, project constants agreed, and the manifest contained 30 documents. No credentials were displayed.
+
+## 6. Run targeted loopback regressions
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_ollama_loopback.py -v; $code = $LASTEXITCODE; Write-Output ('IPv4 loopback regression exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; seven tests passed, including explicit custom-endpoint preservation.
+
+## 7. Verify live local retrieval and prior result identities
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+import math
+from statistics import mean
+from time import perf_counter
+from scripts import ingest_synthetic_corpus as corpus
+from support import dense_v1, model_settings, rag, store
+
+root = store.ROOT
+corpus_dir = root.joinpath('corpus', 'v1')
+database = root.joinpath('data', 't03-corpus-v1.sqlite3')
+index = root.joinpath('data', 't04-corpus-v1-chroma')
+evidence = json.loads(root.joinpath('docs', 'T04-dense-inspection-final.json').read_text(encoding='utf-8'))
+corpus._verify_embedding_model()
+status = rag.embedding_status()
+settings = model_settings.embedding()
+if not status['available'] or settings['base_url'] != 'http://127.0.0.1:11434':
+    raise SystemExit('Generic embedding configuration or model status is incorrect.')
+vector = model_settings.build_embeddings().embed_query('Synthetic local embedding verification.')
+if len(vector) != 1024 or not all(math.isfinite(value) for value in vector):
+    raise SystemExit('Generic embedding response is invalid.')
+timings = []
+for item in evidence['queries'][:3]:
+    start = perf_counter()
+    results = dense_v1.search(item['original_query'], corpus_dir=corpus_dir, database=database, index_dir=index, top_k=3)
+    elapsed = (perf_counter() - start) * 1000
+    expected = item['results']
+    if len(results) != 3 or [row['chunk_id'] for row in results] != [row['chunk_id'] for row in expected] or any(abs(actual['distance'] - saved['distance']) > 0.00001 for actual, saved in zip(results, expected)):
+        raise SystemExit('Dense result IDs or distances differ from the recorded inspection.')
+    timings.append(elapsed)
+    print(item['id'] + ' elapsed ms:', round(elapsed, 1))
+print('Generic Ollama embedding dimensions:', len(vector))
+print('All recorded top-three IDs and distances matched:', True)
+print('Mean elapsed ms:', round(mean(timings), 1))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Post-fix local retrieval verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; the generic local embedding returned 1,024 finite dimensions; three dense searches matched prior top-three IDs and distances within `0.00001`. Elapsed times were 219.4, 161.1, and 172.2 ms; mean 184.3 ms.
+
+## 8. Run related model, retrieval, ingestion, MCP, and UI regressions
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:CHAT_BASE_URL = 'http://127.0.0.1:1'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_ollama_loopback test_model_environment test_dense_v1 test_dense_inspection test_corpus_v1 test_corpus_update test_rag test_requests test_ui test_developer test_poc test_ticket_flow -v; $code = $LASTEXITCODE; Write-Output ('Global Ollama loopback regression exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 78 tests passed in 71.119 seconds. An unauthorized-ticket test deliberately triggered and caught a server-side `PermissionError`. Full output is retained at `C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T04-loopback-test-output.txt`.
+
+## 9. Verify real IPv4 corpus preparation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; @'
+import json
+from pathlib import Path
+from scripts import ingest_synthetic_corpus as corpus
+from support import store
+
+base = store.ROOT.joinpath('corpus', 'v1')
+manifest = json.loads(base.joinpath('manifest.json').read_text(encoding='utf-8'))
+export = [json.loads(line) for line in base.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines()]
+documents, chunks = corpus.prepare(base / 'documents')
+if documents != manifest['documents'] or chunks != export or len(documents) != 30:
+    raise SystemExit('IPv4 corpus preparation differs from the recorded snapshot.')
+print('Prepared documents:', len(documents))
+print('Prepared chunks:', len(chunks))
+print('Document metadata and chunks match prior snapshot:', True)
+print('Corpus SHA-256:', manifest['corpus_hash'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('IPv4 corpus preparation verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; all 30 documents and chunks matched the existing snapshot, with corpus SHA-256 `115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc`.
+
+## 10. Verify the live inspector UI
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+from streamlit.navigation.page import calc_hash
+from streamlit.testing.v1 import AppTest
+from support import developer, store
+
+record = json.loads(store.ROOT.joinpath('docs', 'T04-dense-inspection-final.json').read_text(encoding='utf-8'))['queries'][0]
+app = AppTest.from_file(str(store.ROOT / 'app.py')).run(timeout=45)
+next(item for item in app.text_input if item.label == 'Username').set_value('alex')
+next(button for button in app.button if button.label == 'Sign in').click().run(timeout=45)
+app._page_hash = calc_hash('developer')
+app.run(timeout=45)
+app.button_group[0].set_value('RAG inspection').run(timeout=45)
+next(item for item in app.selectbox if item.label == 'Retrieval mode').set_value(developer.SNAPSHOT_MODE)
+next(item for item in app.text_input if item.label == 'Test query').set_value(record['original_query'])
+next(button for button in app.button if button.label == 'Inspect retrieval').click().run(timeout=120)
+inspection = app.session_state['retrieval_inspection']
+expected = record['results']
+actual = inspection['results']
+if len(app.exception) or len(app.error) or [row['chunk_id'] for row in actual] != [row['chunk_id'] for row in expected] or any(abs(a['distance'] - b['distance']) > 0.00001 for a, b in zip(actual, expected)):
+    raise SystemExit('Post-fix live inspector UI verification failed.')
+print('Live inspector query ID:', record['id'])
+print('Top-three IDs and distances match prior evidence:', True)
+print('Inspector measured duration ms:', inspection['duration_ms'])
+print('Streamlit exceptions:', len(app.exception))
+print('Streamlit errors:', len(app.error))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Post-fix inspector UI exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; prior top-three IDs and distances matched; measured UI inspection duration was 818.6 ms; zero Streamlit exceptions and errors.
+
+## 11. Check persistent Windows endpoint overrides
+
+```powershell
+foreach ($scope in @('User', 'Machine')) { foreach ($key in @('OLLAMA_BASE_URL', 'EMBEDDING_BASE_URL', 'CHAT_BASE_URL')) { $value = [Environment]::GetEnvironmentVariable($key, $scope); if ([string]::IsNullOrWhiteSpace($value)) { $label = 'not present' } elseif ($value -match '^http://localhost:11434(?:/|$)') { $label = 'localhost Ollama' } elseif ($value -match '^http://127\.0\.0\.1:11434(?:/|$)') { $label = 'IPv4 Ollama' } else { $label = 'other; value not displayed' }; Write-Output ($scope + ' ' + $key + ': ' + $label) } }
+```
+
+Outcome: exit code 0; all three endpoint variables were absent at both user and machine scope. No registry settings were changed.
+
+## 12. Verify `.env` exclusion and retain test output
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $evidence = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T04-loopback-test-output.txt'; git -C $repo check-ignore -q -- .env; if ($LASTEXITCODE -ne 0) { Write-Output 'The local .env is not confirmed ignored.'; exit 1 }; Write-Output 'Local .env is Git-ignored.'; if (Test-Path -LiteralPath $evidence) { Write-Output 'Test evidence destination already exists; no copy performed.'; exit 1 }; Copy-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\1793880932633-copilot-tool-output-3768-9f0270d9-a7cc-4b5e-8708-9566108cea30.txt' -Destination $evidence -ErrorAction Stop; Write-Output ('Regression output saved: ' + $evidence); git -C $repo status --short; $code = $LASTEXITCODE; Write-Output ('Final worktree status exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; `.env` was confirmed Git-ignored, full test output was retained in the session workspace, and worktree status completed successfully.

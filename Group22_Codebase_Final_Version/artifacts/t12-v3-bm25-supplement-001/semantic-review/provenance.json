@@ -1,0 +1,12 @@
+{
+  "created_at_utc": "2026-11-08T07:28:36+00:00",
+  "records": 48,
+  "source_articles": 10,
+  "input_hashes": {
+    "artifacts\\t12-v3-bm25-supplement-001\\deepseek-inline\\attempts.jsonl": "5b504aa1383da301dd6a5dd137ac40af9d8c18daa3b806c8206d2993cff703ea",
+    "artifacts\\t12-v3-bm25-supplement-001\\deepseek-sources_only\\attempts.jsonl": "684659600742ff458e11f252c01a24c6b585e72050205ac735774495648fd01e"
+  },
+  "reviewer_blinding": "Shuffled opaque IDs; no parent scores or historical judgments supplied. Citation style remains inferable from raw answers.",
+  "human_scores_assigned": 0,
+  "external_judge_api_calls": 0
+}

@@ -1,0 +1,33 @@
+{
+  "scenario_id": "V3-T03",
+  "citation_style": "inline",
+  "state": "passed",
+  "execution": "offline_model_and_retriever_doubles_real_mcp",
+  "live_generation_calls": 0,
+  "model_double_calls": 1,
+  "assertions": [
+    "Read published status before answer generation.",
+    "Chat alone creates zero drafts and tickets.",
+    "Explicit drafting creates one editable draft, saving review creates zero tickets, explicit exact-snapshot confirmation creates one ticket via real MCP."
+  ],
+  "semantic_model_behavior_certified": false,
+  "receipt": {
+    "ticket_id": "SIM-d36ecb514f7a4327807f1a8ccb976e0e",
+    "status": "open",
+    "created_at": "2026-11-06T08:19:30+00:00",
+    "action_id": "09aa6005b345411d9a9b1307fb98892c",
+    "replayed": false
+  },
+  "draft_double_calls": 1,
+  "phases": [
+    "Checking service and tickets",
+    "Retrieving",
+    "Generating",
+    "Checking references"
+  ],
+  "final_counts": {
+    "tickets": 0,
+    "mcp_drafts": 1,
+    "mcp_tickets": 1
+  }
+}

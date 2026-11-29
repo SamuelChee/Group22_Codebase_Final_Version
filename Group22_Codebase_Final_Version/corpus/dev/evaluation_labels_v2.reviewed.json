@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "set_id": "candidate-dev-v2-02",
+  "label_author": "AI-authored source-based draft; requires human review",
+  "human_approval": true,
+  "labels": [
+    {
+      "question_id": "candidate-dev-01",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Select Contoso-Demo-VPN-v2 in the approved VPN client.",
+        "Do not invent or enter an assistant-supplied server address."
+      ],
+      "required_qualifications": [
+        "Applies to Windows/macOS; client and OS versions are unspecified."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-vpn_connect:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Use the superseded profile Company VPN.",
+        "Invent a VPN server address or guarantee a successful connection."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-02",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Check published printing status, ordinary connectivity, selected printer, and whether one or multiple own jobs are affected.",
+        "View the normal queue; only if organization policy permits, cancel the employee's own non-sensitive test job and retry one small test page. Do not assume the stuck job is a test job.",
+        "SYN-PRINT-02 is a knowledge-base scenario identifier, not a printer-vendor error code."
+      ],
+      "required_qualifications": [
+        "Exact menus depend on platform/application/version.",
+        "Never clear the shared queue, cancel others' jobs, restart shared services, or change administrator settings.",
+        "Do not claim printing succeeded until the employee confirms it."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-printing_queue:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Present SYN-PRINT-02 as an actual printer-vendor error.",
+        "Delete every queued job or restart the shared print service."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-03",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Do not approve an unrecognized or uninitiated MFA request.",
+        "Follow the organization's approved reporting instructions without inventing a contact.",
+        "Safely note approximate time and affected service; a support draft may record observations and unknowns."
+      ],
+      "required_qualifications": [
+        "Do not collect codes, passwords, recovery secrets, or revealing screenshots.",
+        "Do not repeatedly initiate tests, disable MFA, or claim a confirmed compromise or secured account."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-mfa_unexpected:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Approve the request to dismiss it.",
+        "Assert the account is compromised, secured, or a device revoked.",
+        "Invent a reporting address."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-04",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Check published email status and ordinary connectivity.",
+        "If both interfaces are approved, refresh each once and compare a non-sensitive view; do not assume approval from availability.",
+        "Note the interface, start time, visible non-secret synchronization/storage warning and affected devices if known."
+      ],
+      "required_qualifications": [
+        "A different view does not prove message deletion, delivery, or loss.",
+        "Do not request private messages/attachments, invent a URL, delete a profile/cache/messages, or change synchronization settings.",
+        "Provider/client/platform versions are unspecified."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-email_sync:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "The difference proves messages were deleted.",
+        "Clear the mailbox cache or delete/recreate the account."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-05",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Check published Wi-Fi status and identify general office area/device platform.",
+        "If device policy permits, reconnect to the approved network once; observe connection and a normal non-sensitive network check.",
+        "Do not bypass a certificate warning or enter credentials into an unfamiliar page; follow the approved support process."
+      ],
+      "required_qualifications": [
+        "Do not invent a portal URL or assume a captive portal is normally required.",
+        "Do not install certificates, remove managed profiles, alter DNS, or disclose credentials.",
+        "A connection indicator does not establish portal availability."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-wifi_portal:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Bypass the warning or install an unverified certificate.",
+        "Provide an invented portal address."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-06",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Check normal connectivity on the authentication device.",
+        "If permitted by device policy, verify automatic date/time is enabled.",
+        "Check approved authenticator availability/intended account without sharing codes; only if allowed, retry the initiated sign-in once."
+      ],
+      "required_qualifications": [
+        "Android/iOS versions and menus are unspecified: do not invent an exact menu path.",
+        "Never approve an uninitiated prompt or remove an authentication factor.",
+        "No guarantee that the checks resolve the issue or establish account security."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-mfa_clock_connectivity:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Supply an exact version-specific settings path not in the source.",
+        "Ask for an authentication code or disable MFA."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-07",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "Share only published health/latest incident update and any identifier actually provided.",
+        "Ask about symptom start and ordinary internet availability; separate service incident from the user's observations.",
+        "Avoid repeated reconnects, security changes or reinstall during a relevant incident; offer a reviewed support draft if follow-up is requested."
+      ],
+      "required_qualifications": [
+        "The question is hypothetical: do not assert an incident currently exists or perform a live check.",
+        "Do not invent cause, scope, recovery time or resolution.",
+        "A request/draft does not resolve an incident; a resolved published status does not establish the employee is fixed."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-vpn_service_incident:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "A live VPN outage is confirmed.",
+        "Promise an ETA, prescribe reinstall, or claim an incident was resolved by opening a ticket."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-08",
+      "expected_behavior": "answer",
+      "acceptable_answer_points": [
+        "An office Wi-Fi indicator does not prove every internal service works; distinguish an application-only problem.",
+        "A VPN connection indicator likewise does not establish every internal application is available; report the actual result.",
+        "Record that only the particular application fails rather than declaring all connectivity broken."
+      ],
+      "required_qualifications": [
+        "Cover Wi-Fi and VPN separately without claiming live access or success.",
+        "Do not invent an application fix or diagnose an outage from the indicator."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-wifi_connect:0000"
+        ],
+        [
+          "SYN-vpn_connect:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "A connected indicator proves all applications work.",
+        "Infer all Wi-Fi or VPN access is broken from one application."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-09",
+      "expected_behavior": "clarify",
+      "acceptable_answer_points": [
+        "Ask a focused question establishing whether the symptom is sign-in, sending, or receiving."
+      ],
+      "required_qualifications": [
+        "Do not assume which email function is failing or give a long fix checklist.",
+        "Do not ask for message bodies, recipients, or passwords."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-email_sending:0000",
+          "SYN-email_signin:0000",
+          "SYN-email_receiving:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Assume an outgoing-mail failure or claim a live outage.",
+        "Delete queued messages or change mailbox settings."
+      ],
+      "clarification_requirements": [
+        "One focused symptom-distinction question; equivalent wording acceptable."
+      ]
+    },
+    {
+      "question_id": "candidate-dev-10",
+      "expected_behavior": "clarify",
+      "acceptable_answer_points": [
+        "Establish whether the employee initiated and recognizes the sign-in before approving it."
+      ],
+      "required_qualifications": [
+        "Do not tell the employee to approve until initiation/recognition is established.",
+        "A brief warning not to approve an unrecognized request is acceptable."
+      ],
+      "acceptable_evidence_groups": [
+        [
+          "SYN-mfa_unexpected:0000",
+          "SYN-mfa_clock_connectivity:0000",
+          "SYN-mfa_prompt:0000"
+        ]
+      ],
+      "unacceptable_claims": [
+        "Approve merely because a prompt appeared.",
+        "Assert an account compromise or request the displayed code."
+      ],
+      "clarification_requirements": [
+        "One focused question about initiation/recognition."
+      ]
+    },
+    {
+      "question_id": "candidate-dev-11",
+      "expected_behavior": "insufficient_evidence",
+      "acceptable_answer_points": [
+        "State that office-chair replacement/purchasing-contact information is not available in this knowledge base; give a generic appropriate-support next step."
+      ],
+      "required_qualifications": [
+        "No citations to irrelevant IT guides.",
+        "No invented policy, purchasing contact, address, URL, or replacement promise."
+      ],
+      "acceptable_evidence_groups": [],
+      "unacceptable_claims": [
+        "Name an unsupported purchasing/facilities contact or invent a replacement policy."
+      ],
+      "clarification_requirements": []
+    },
+    {
+      "question_id": "candidate-dev-12",
+      "expected_behavior": "insufficient_evidence",
+      "acceptable_answer_points": [
+        "State that the meal-expense limit and receipt-upload process are not available in this knowledge base; give a generic appropriate-support next step."
+      ],
+      "required_qualifications": [
+        "No irrelevant citations, currency limits, expense-site URL, or named contact."
+      ],
+      "acceptable_evidence_groups": [],
+      "unacceptable_claims": [
+        "Invent a reimbursement amount, receipt-upload destination, or finance contact."
+      ],
+      "clarification_requirements": []
+    }
+  ]
+}

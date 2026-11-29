@@ -1,0 +1,79 @@
+SmartIT Stage 0: command record
+
+1. Command:
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output ('Characters: ' + $s.Length); $m = [regex]::Matches($s, '(?i)stage\s*0'); Write-Output ('Stage 0 matches: ' + $m.Count); foreach ($x in $m) { $start = [Math]::Max(0, $x.Index - 180); $length = [Math]::Min(1300, $s.Length - $start); Write-Output ('--- offset ' + $x.Index + ' ---'); Write-Output $s.Substring($start, $length) }
+Outcome: exit code 0; 66,160 characters; 0 matches for Stage followed by optional whitespace and 0.
+
+2. Command:
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output '--- First 1800 characters ---'; Write-Output $s.Substring(0, [Math]::Min(1800, $s.Length)); Write-Output '--- Last 800 characters ---'; Write-Output $s.Substring([Math]::Max(0, $s.Length - 800));
+Outcome: exit code 0; displayed beginning and end of the attached SmartIT development, evaluation, and demonstration plan.
+
+3. Command:
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $s = [System.IO.File]::ReadAllText($p); foreach ($pattern in @('(?i)stage', '(?i)phase\s*0', '(?i)baseline', '(?i)agent-assisted')) { $m = [regex]::Matches($s, $pattern); Write-Output ('--- ' + $pattern + ': ' + $m.Count + ' ---'); foreach ($x in ($m | Select-Object -First 12)) { $start = [Math]::Max(0, $x.Index - 100); $len = [Math]::Min(500, $s.Length - $start); Write-Output ('offset ' + $x.Index + ': ' + $s.Substring($start, $len)) } }
+Outcome: exit code 0; stage: 3 matches, phase 0: 0 matches, baseline: 7 matches, agent-assisted: 2 matches. The stage matches did not define Stage 0.
+
+4. Command:
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output $s.Substring(48700, 11500)
+Outcome: exit code 0; output was too large for the tool and was saved to C:\Users\SAMUEL~1\AppData\Local\Temp\1793866122766-copilot-tool-output-3768-3afba2fc-3872-40cd-8bcb-2096fce9cfe4.txt, with a preview returned.
+
+5. Command:
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output $s.Substring(49100, 7000)
+Outcome: exit code 0; displayed sections 19 and 20, including T01 repository and requirements audit and G0 requirements gate. Neither is labeled Stage 0.
+
+6. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Write-Output '--- Git status ---'; git -C $repo status --short --branch; Write-Output ('git status exit: ' + $LASTEXITCODE); Write-Output '--- Commit ---'; git -C $repo rev-parse HEAD; Write-Output ('git rev-parse exit: ' + $LASTEXITCODE); Write-Output '--- Python ---'; $python = Get-Command python -ErrorAction SilentlyContinue; if ($python) { python --version; Write-Output ('python exit: ' + $LASTEXITCODE) } else { Write-Output 'python not found on PATH' }; Write-Output ('Project virtual environment present: ' + (Test-Path (Join-Path $repo '.venv\Scripts\python.exe'))); Write-Output ('TASKS.md present: ' + (Test-Path (Join-Path $repo 'TASKS.md'))); Write-Output ('AGENTS.md present: ' + (Test-Path (Join-Path $repo 'AGENTS.md')))
+Outcome: exit code 0; Git status and revision commands each exited 0; branch feat/enchancements, no short-status changes printed; HEAD 1bb28c67caf8b66a94dc245de7522711b44d727b; Python 3.12.0, exit 0; project .venv interpreter, TASKS.md, and AGENTS.md each reported absent at their checked paths.
+
+7. Command:
+$p = 'C:\Users\SAMUEL~1\AppData\Local\Temp\1793866732620-copilot-tool-output-2448c05fc0684cd2966423abcb60c564.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output ('Characters: ' + $s.Length); $i = $s.IndexOf('task_scope='); Write-Output ('task_scope marker offset: ' + $i); Write-Output '--- First 6000 characters ---'; Write-Output $s.Substring(0, [Math]::Min(6000, $s.Length)); if ($i -ge 0) { Write-Output '--- Task scope excerpt ---'; Write-Output $s.Substring($i, [Math]::Min(4000, $s.Length - $i)) }
+Outcome: exit code 0; 64,019 characters; task_scope marker at offset 2,797. Output exceeded the tool limit and was saved to C:\Users\SAMUEL~1\AppData\Local\Temp\1793866742542-copilot-tool-output-3768-6645adcf-c975-4daf-8486-9dacaf72a8bb.txt.
+
+8. Command:
+$p = 'C:\Users\SAMUEL~1\AppData\Local\Temp\1793866732620-copilot-tool-output-2448c05fc0684cd2966423abcb60c564.txt'; $s = [System.IO.File]::ReadAllText($p); $i = $s.IndexOf('task_scope='); Write-Output '--- Requirements response ---'; Write-Output $s.Substring(0, $i); Write-Output '--- Task scope beginning ---'; Write-Output $s.Substring($i, [Math]::Min(2500, $s.Length - $i)); Write-Output '--- Task scope end ---'; Write-Output $s.Substring([Math]::Max($i, $s.Length - 1000));
+Outcome: exit code 0; displayed the instructor announcement supplied by the user and the beginning and end of the task-scope response.
+
+9. Command:
+$pdf = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\DSAI5205_Final_Project_Guidance.pdf'; Write-Output ('Guidance PDF present: ' + (Test-Path -LiteralPath $pdf -PathType Leaf)); $tool = Get-Command pdftotext -ErrorAction SilentlyContinue; if ($tool) { Write-Output ('pdftotext available: ' + $tool.Source) } else { Write-Output 'pdftotext not found on PATH' }; python -c "import importlib.util; print('pypdf available:', importlib.util.find_spec('pypdf') is not None); print('PyPDF2 available:', importlib.util.find_spec('PyPDF2') is not None); print('fitz available:', importlib.util.find_spec('fitz') is not None)"; Write-Output ('Python probe exit: ' + $LASTEXITCODE)
+Outcome: exit code 0; PDF present; pdftotext absent from PATH; pypdf available; PyPDF2 and fitz unavailable; Python probe exit 0.
+
+10. Command:
+$pdf = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\DSAI5205_Final_Project_Guidance.pdf'; $out = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\instructor-guidance-extracted.txt'; python -c "import sys; from pathlib import Path; from pypdf import PdfReader; reader = PdfReader(sys.argv[1]); pages = [page.extract_text() or '' for page in reader.pages]; Path(sys.argv[2]).write_text(''.join(f'\n--- PAGE {i} ---\n{text}\n' for i, text in enumerate(pages, 1)), encoding='utf-8'); print('Pages:', len(pages)); print('Characters per page:', [len(text) for text in pages])" $pdf $out; Write-Output ('PDF extraction exit: ' + $LASTEXITCODE)
+Outcome: exit code 0; extracted 3 pages with 1,857, 2,302, and 272 characters; PDF extraction exit 0.
+
+11. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $source = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\f4fbbc22-1d78-41c1-b973-b17ab085e53e\Pasted text #1.txt'; $destination = Join-Path $repo 'docs\smartit-technical-plan.txt'; if (Test-Path -LiteralPath $destination) { Write-Output 'Plan destination already exists; no copy performed.'; exit 1 }; Copy-Item -LiteralPath $source -Destination $destination -ErrorAction Stop; $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash; $destinationHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash; Write-Output ('Plan copied: ' + $destination); Write-Output ('Source SHA256: ' + $sourceHash); Write-Output ('Copy SHA256: ' + $destinationHash); if ($sourceHash -ne $destinationHash) { exit 1 }
+Outcome: exit code 0; copied the plan; source and copy SHA-256 both 579106D8785D9B3BF1F41562F7B3BE543808481C8C3F2FFBBBD1293D76FCBE85.
+
+12. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; python -m venv (Join-Path $repo '.venv'); $code = $LASTEXITCODE; Write-Output ('venv creation exit: ' + $code); exit $code
+Outcome: exit code 0; virtual environment creation exit 0.
+
+13. Command:
+$python = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\.venv\Scripts\python.exe'; & $python -c "import streamlit, fastmcp, langchain, langchain_ollama, langchain_chroma, langchain_openai, langchain_text_splitters, langsmith, dotenv; print('Required imports available')"; $code = $LASTEXITCODE; Write-Output ('Dependency validation exit: ' + $code); exit $code
+Outcome: exit code 1; ModuleNotFoundError: No module named 'streamlit'.
+
+14. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & (Join-Path $repo '.venv\Scripts\python.exe') -m pip install -r (Join-Path $repo 'requirements.lock.txt'); $code = $LASTEXITCODE; Write-Output ('Locked dependency installation exit: ' + $code); exit $code
+Outcome: exit code 0; locked dependency installation exit 0. Output was saved by the tool to C:\Users\SAMUEL~1\AppData\Local\Temp\1793866814421-copilot-tool-output-3768-1d9542df-d3e4-48ad-bbc3-7311390c9f58.txt.
+
+15. Command:
+$python = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\.venv\Scripts\python.exe'; & $python -c "import streamlit, fastmcp, langchain, langchain_ollama, langchain_chroma, langchain_openai, langchain_text_splitters, langsmith, dotenv; print('Required imports available')"; $code = $LASTEXITCODE; Write-Output ('Dependency validation exit: ' + $code); exit $code
+Outcome: exit code 0; Required imports available; dependency validation exit 0.
+
+16. Command:
+$python = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\.venv\Scripts\python.exe'; & $python -m pip check; $code = $LASTEXITCODE; Write-Output ('pip check exit: ' + $code); exit $code
+Outcome: exit code 0; No broken requirements found; pip check exit 0.
+
+17. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_rag test_poc test_ticket_flow -v; $code = $LASTEXITCODE; Write-Output ('Baseline test exit: ' + $code); exit $code
+Outcome: exit code 0; 14 tests ran in 27.434 seconds, result OK. The MCP server logged a PermissionError during the test's expected unauthorized submission check, which the test caught. Full output was saved by the tool to C:\Users\SAMUEL~1\AppData\Local\Temp\1793867254590-copilot-tool-output-3768-90d3c2c1-2c44-4618-bae6-8dfb76a17db8.txt and copied to C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\smartit-t01-test-output.txt.
+
+18. Command:
+$files = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files'; $repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $log = Join-Path $repo 'docs\T01-command-log.txt'; $test = Join-Path $files 'smartit-t01-test-output.txt'; if ((Test-Path -LiteralPath $log) -or (Test-Path -LiteralPath $test)) { Write-Output 'Evidence destination already exists; no copy performed.'; exit 1 }; Copy-Item -LiteralPath (Join-Path $files 'smartit-stage0-command-log.txt') -Destination $log -ErrorAction Stop; Copy-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\1793867254590-copilot-tool-output-3768-90d3c2c1-2c44-4618-bae6-8dfb76a17db8.txt' -Destination $test -ErrorAction Stop; Write-Output ('Command record copied to: ' + $log); Write-Output ('Test output copied to: ' + $test)
+Outcome: exit code 0; copied both the command record and the test output. This command and the subsequent verification were appended to the record after the copy.
+
+19. Command:
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short; $code = $LASTEXITCODE; Write-Output ('Final git status exit: ' + $code); Write-Output ('Task board present: ' + (Test-Path -LiteralPath (Join-Path $repo 'TASKS.md') -PathType Leaf)); Write-Output ('Audit report present: ' + (Test-Path -LiteralPath (Join-Path $repo 'docs\T01-audit.md') -PathType Leaf)); Write-Output ('Command record present: ' + (Test-Path -LiteralPath (Join-Path $repo 'docs\T01-command-log.txt') -PathType Leaf)); Write-Output ('Plan copy present: ' + (Test-Path -LiteralPath (Join-Path $repo 'docs\smartit-technical-plan.txt') -PathType Leaf)); Write-Output ('Virtual environment present: ' + (Test-Path -LiteralPath (Join-Path $repo '.venv\Scripts\python.exe') -PathType Leaf)); exit $code
+Outcome: exit code 0; Git reported four untracked deliverable files (TASKS.md, docs/T01-audit.md, docs/T01-command-log.txt, and docs/smartit-technical-plan.txt); all five existence checks returned True.
+
+Other inspection used file, search, and directory tools rather than shell commands.

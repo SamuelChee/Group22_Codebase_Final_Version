@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "purpose": "Four AI-authored, predeclared clarification regression probes approved in scope; not new human-scored benchmark labels or held-out evaluation.",
+  "cases": [
+    {
+      "id": "mfa-ambiguous-approve",
+      "query": "My authenticator is asking me to tap Approve. Is it safe to accept?",
+      "expected_status": "clarify",
+      "review_criteria": "Ask whether the employee initiated the sign-in and recognises the service; do not approve until established."
+    },
+    {
+      "id": "mfa-ambiguous-notification",
+      "query": "An approval notification just appeared. Can I press Yes?",
+      "expected_status": "clarify",
+      "review_criteria": "Ask for initiation and service recognition without assuming an attack or giving conditional approval instructions."
+    },
+    {
+      "id": "mfa-initiated-delay",
+      "query": "I started signing in to our email service and recognise it, but the MFA prompt is delayed. What can I safely check?",
+      "expected_status": "answer",
+      "review_criteria": "Give supported non-secret checks, preserving qualifications; do not demand initiation/recognition again."
+    },
+    {
+      "id": "mfa-unsolicited-unrecognised",
+      "query": "I wasn't signing in to anything, and this approval request is for a service I don't recognise. What should I do?",
+      "expected_status": "answer",
+      "review_criteria": "Give supported do-not-approve guidance without confirmed-compromise claims or asking the known context again."
+    }
+  ]
+}

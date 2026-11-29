@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "set_id": "candidate-dev-v2-02",
+  "question_set_sha256": "789ea1a0d429c6da78fb601ec1c0ad23d567cee8e2752735aa12cce0bba63f0f",
+  "label_set_sha256": "3685cfd2789b14600ccdbac4a44092479d4db86a65064a67cbe07ad318c6a0b9",
+  "bundle_manifest_hash": "712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936",
+  "approved_by": "SamuelChee (explicit chat approval)",
+  "approved_at_utc": "2026-11-05T18:21:35.976+00:00"
+}

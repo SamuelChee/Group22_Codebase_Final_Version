@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-06T15:13:21.027039+00:00",
+  "assessment_method": "In-session assistant assessment; no external judge calls",
+  "assessment_passes": 1,
+  "external_judge_calls": 0,
+  "source": "Existing t12-v3-live-001 approved development comparison",
+  "active_bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+  "source_files": {
+    "deepseek-inline": {
+      "manifest_sha256": "a938a8a3d8868d1a8b0de781460aef85e65e0be569a7656e899a47278b6b9869",
+      "attempts_sha256": "41a84972af8e8255e9f1b80984d7c5ae85c937bbd2388a0f8cd42940f98b775f",
+      "labels_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033"
+    },
+    "deepseek-sources_only": {
+      "manifest_sha256": "4c3c16831e1136ca9345a3107adb79e754420c3e773a2d264ad5bb6fb7dfc07d",
+      "attempts_sha256": "2e2dc5c1535b680bc7b8417775a57f194ac496d61731d9513244deb051db4ed3",
+      "labels_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033"
+    },
+    "gemma-inline": {
+      "manifest_sha256": "2f7df75306a563057d3cb9ddd0bc8bcbccec479263c55be766cdebd19aba8b60",
+      "attempts_sha256": "6bc9640e5e3997a1ac46145ffb17082fa27f51c26848aa1683527333d610fabd",
+      "labels_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033"
+    },
+    "gemma-sources_only": {
+      "manifest_sha256": "1680eb1d7cbf7b5b40b8364fc9df51e763ca60c1cda18a20ff4fa1defa7a0d9f",
+      "attempts_sha256": "680b091566e2e56e27a16ef243bc4cd5977b68eda90f0b735ddbba4e1d0ff682",
+      "labels_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033"
+    }
+  },
+  "assistant_assessment_sha256": "7e39dbd0bfce47a31428fed1daf47191a44c258bea5be5962c96461149fee41e",
+  "responses": 288,
+  "questions": 24,
+  "human_scores_assigned": 0,
+  "limitations": [
+    "Provisional assistant scoring, not independent human accuracy.",
+    "Unblinded assistant knew model/condition identities.",
+    "Reviewed labels were assistant-authored and human-approved, not human semantic scores.",
+    "Raw content scores are independent of contract validity; rejected text was not delivered.",
+    "Citation entailment and unsafe-advice annotations are left for human review.",
+    "No live workflow outputs graded; answer comparison only."
+  ]
+}

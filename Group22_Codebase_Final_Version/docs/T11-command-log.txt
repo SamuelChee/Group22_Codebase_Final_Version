@@ -1,0 +1,150 @@
+T11 command/outcome record
+
+User approved careful progression to T11 after T10. Preserve all earlier work
+and the user's explicit exclusion of legacy fixes. No provider calls, dotenv
+credential inspection, held-out access, or T12 work. All shell commands run
+in this stage are recorded below; subprocess commands/results are additionally
+retained in T11-lifecycle-proof.json and its isolated artifact directory.
+
+Shell 228
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; @'
+from pathlib import Path
+import html,re
+text = re.sub(r'<[^>]+>', '\n', html.unescape(Path('docs\\smartit-technical-plan-revised.txt').read_text(encoding='utf-8')))
+text = re.sub(r'\n[ \t]*\n+', '\n', text)
+start=text.index('13.7 Confirmation and idempotency')
+print(text[start:start+12500].encode('ascii','backslashreplace').decode())
+for match in re.finditer('T11',text):
+ print(text[max(0,match.start()-120):match.start()+550].encode('ascii','backslashreplace').decode())
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0. Read exact plan 13.7-13.9 requirements: persist reviewed hash
+and random action ID, exact confirmation, edit invalidation, transactional
+same-action replay/conflict, explicit recovery if claiming browser reload,
+and real MCP/SQLite approval/concurrency/restart/failure checks. Extraction also
+printed adjacent evaluation-design prose, not any evaluation questions/data.
+Read workflow/core/UI/store/tests. Identified missing explicit reviewed hash
+and interrupted SUBMITTING recovery; retained T10 employee-scoped persistence.
+
+Shell 229
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_lifecycle -v; exit $LASTEXITCODE
+Outcome: exit 1; three tests errored in 1.030 s:
+- recover_submission function absent;
+- review_hash field absent;
+- review_hash database column absent.
+These reproduce missing T11 behaviors, not hidden pre-existing passes.
+
+Implementation (apply_patch, not shell):
+- Additive reviewed-hash migration; shared canonical payload hash.
+- Save/confirm exact hash; atomic conditional edit/cancel clears review/hash.
+- Explicit same-action interrupted recovery; no automatic retry or new ID.
+- Strict receipt fields/types; canonical payload equality on core replay.
+- Existing legacy assistant/mcp_server/retrieval/tool-boundary files untouched.
+- Added isolated proof runner and lifecycle regression/UI tests.
+
+Shell 230
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_lifecycle tests.test_revised_drafting -v; exit $LASTEXITCODE
+Outcome: exit 0; 16 tests passed in 17.230 s. Hash/recovery repros now pass;
+existing revised draft/editor/read-only review/real MCP confirmation preserved.
+
+Shell 231
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_lifecycle tests.test_ticket_core tests.test_revised_drafting -v; exit $LASTEXITCODE
+Outcome: exit 0; 29 tests passed in 58.360 s. Includes real MCP discovery,
+cancel/edit approval denial, lost response after commit, fresh controller retry,
+concurrent same-action processes, conflict, intentional identical new action,
+abrupt controller exits before call/after commit, exact recovery/readback, and
+unchanged T09/T10 related checks. Test's temporary database/logs cleaned by its
+TemporaryDirectory after assertions; persistent separate proof follows.
+
+Pylance:
+- Workflow, core, store, revised UI, and proof runner diagnostics empty.
+- Lifecycle test file: only four unused *args/**kwargs hints in fake-client
+  methods; no error diagnostics. No dependency changes/install.
+
+Shell 232
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m scripts.check_ticket_lifecycle --output-dir .\artifacts\t11-lifecycle-proof-001 --report .\docs\T11-lifecycle-proof.json --authorize-fictional-tickets; exit $LASTEXITCODE
+Outcome: exit 0; state=passed, all 11 named checks true. Exactly five fictional
+core tickets and zero legacy tickets, zero provider calls. Real raw stdio child
+processes and controller commands/exits/receipts/readback are retained in the
+report. Concurrent requests produced one insert/one replay. Changed payload
+conflicted. Explicit recovery after actual os._exit(73) before-call and
+after-commit returned new/replayed receipt respectively, no duplicate rows.
+Proof ran with isolated SQLite and sanitized child env; existing output paths
+would be refused, no report overwritten.
+
+Shell 233
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_lifecycle tests.test_revised_drafting tests.test_answer_contract tests.test_ticket_core tests.test_tool_boundary tests.test_ticket_flow tests.test_ui tests.test_requests tests.test_validated_chat tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exit 0; 110 related tests passed in 154.786 s. Includes final lifecycle
+tests for double-click contention, invalid receipts as explicit failure,
+old-review migration, read-only recovery/no automatic retry, core, T10, legacy
+flows/UI and versioning. Expected negative-case logging/bare-mode Streamlit
+warnings are not test failures. This is not the whole repository test suite.
+
+Documentation:
+- Added T11 report and command record; updated README/TASKS and T10 historical
+  completion status. No invented provider results, dates, support contacts, or
+  claims of production authentication or universal crash certification.
+
+Shell 234
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from contextlib import closing
+import hashlib,json,sqlite3
+from pathlib import Path
+from mcp.types import JSONRPCMessage
+from support import ticket_core as core,versioned_kb
+report=json.loads(Path('docs\\T11-lifecycle-proof.json').read_text(encoding='utf-8'))
+assert report['state']=='passed' and all(report['checks'].values()) and report['provider_calls']==0
+for child in report['processes']:
+    assert child['exited'] and child['returncode']==0 and not child['forced_shutdown']
+    lines=Path(child['stdout_path']).read_text(encoding='utf-8').splitlines()
+    assert lines and Path(child['stderr_path']).is_file()
+    for line in lines:
+        JSONRPCMessage.model_validate_json(line)
+    print('Retained MCP process:',child['label'],'pid',child['pid'],'exit',child['returncode'],'protocol messages',len(lines))
+assert [child['returncode'] for child in report['controllers']]==[0,73,0,73,0]
+print('Controller exits verified: restart retry 0, injected before-call 73/recovery 0, injected after-commit 73/recovery 0')
+with closing(sqlite3.connect(report['database'])) as db:
+    db.row_factory=sqlite3.Row
+    assert db.execute('PRAGMA quick_check').fetchone()[0]=='ok'
+    tickets=[dict(row) for row in db.execute('SELECT * FROM mcp_tickets')]
+    drafts=[dict(row) for row in db.execute('SELECT * FROM mcp_drafts')]
+    assert tickets==report['persisted_tickets'] and len(tickets)==5
+    assert drafts==report['persisted_drafts'] and len(drafts)==7
+    assert db.execute('SELECT COUNT(*) FROM tickets').fetchone()[0]==0
+for ticket in tickets:
+    payload=core.TicketPayload.model_validate_json(ticket['payload_json'])
+    assert core.payload_hash(payload)==ticket['payload_hash']
+    draft=next(row for row in drafts if row['id']==payload.action_id)
+    assert draft['review_json']==ticket['payload_json'] and draft['review_hash']==ticket['payload_hash']
+    assert draft['state']=='CREATED' and draft['ticket_id']==ticket['ticket_id']
+assert sum(row['state']=='CANCELLED' for row in drafts)==2
+print('Independent SQLite readback: five exact CREATED payload/hash/receipt matches; two cancelled drafts; zero legacy tickets; integrity ok')
+bundle=versioned_kb.resolve_active()
+assert bundle.version=='v2' and bundle.manifest_hash=='712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936'
+assert hashlib.sha256(Path('docs\\smartit-technical-plan-revised.txt').read_bytes()).hexdigest()=='97b8a9189c8f06af87db04d1cbd84ae3921cc8762dc7f0fdac42bc626ae88b45'
+print('Active v2 manifest and revised plan hashes unchanged')
+for name in ('T11-lifecycle-proof.json','T11-confirmation-idempotency.md','T11-command-log.txt'):
+    assert (Path('docs')/name).is_file()
+print('All T11 reports/evidence persistent')
+'@ | .\.venv\Scripts\python.exe -; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager diff --quiet -- support\assistant.py support\mcp_server.py support\retrieval.py tests\test_tool_boundary.py corpus requirements.txt requirements.lock.txt; if ($LASTEXITCODE -ne 0) { throw 'Unexpected changes to legacy, corpus or dependencies' }; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output 'Legacy files, tracked corpus and dependency manifests unchanged; whitespace clean'; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0. Independently parsed all four retained raw stdout logs (three
+valid MCP JSON-RPC messages each), stderr files exist, no forced shutdown:
+- stale-approval PID 35564 exit 0
+- concurrent-0 PID 25296 exit 0
+- concurrent-1 PID 36872 exit 0
+- conflict PID 920 exit 0
+Five controller exits exactly [0,73,0,73,0], matching intentional fault injection.
+Reopened retained SQLite: five exact CREATED review/payload/hash/receipt matches,
+two CANCELLED drafts, zero legacy tickets, quick_check ok. Active v2 manifest
+and revised-plan hashes unchanged. Legacy assistant/mcp_server/retrieval/
+tool-boundary files, tracked corpus, requirements and lock unchanged.
+Whitespace clean; only expected T11 code/tests/docs modified or added.
+Reports, proof DB, protocol and controller logs persist. No preview/helper
+server started; test temporary directories closed/cleaned. No assistant commit.
+T11 complete pending human review; T12 not started.

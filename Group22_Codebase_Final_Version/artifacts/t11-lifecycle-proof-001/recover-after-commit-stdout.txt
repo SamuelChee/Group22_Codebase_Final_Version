@@ -1,0 +1,1 @@
+{"ticket_id": "SIM-0d152883e8454842b35a52c903a4eb05", "status": "open", "created_at": "2026-11-05T17:23:48+00:00", "action_id": "081bbb278e2948328b36ba627ad08cec", "replayed": true}

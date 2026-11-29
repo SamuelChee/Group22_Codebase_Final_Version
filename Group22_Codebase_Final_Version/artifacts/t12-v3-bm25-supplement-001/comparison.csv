@@ -1,0 +1,17 @@
+model,citation_profile,condition,n,fully_complete,score_sum,mean_score_out_of_2,fully_complete_and_contract_valid,parent_fully_complete,parent_mean_score_out_of_2,strict_three_field_json,valid_contract,expected_status_and_valid_contract,run_period
+DeepSeek,inline,no_rag,24,8,30,1.25,8,8,1.25,23,23,15,historical V3 primary
+DeepSeek,inline,dense,24,19,43,1.791667,18,19,1.75,24,23,23,historical V3 primary
+DeepSeek,inline,hybrid,24,22,46,1.916667,21,22,1.916667,24,23,23,historical V3 primary
+DeepSeek,inline,bm25,24,22,46,1.916667,17,24,2.0,22,19,19,BM25 supplement
+DeepSeek,sources_only,no_rag,24,8,32,1.333333,8,8,1.333333,23,23,15,historical V3 primary
+DeepSeek,sources_only,dense,24,19,43,1.791667,19,19,1.791667,24,24,24,historical V3 primary
+DeepSeek,sources_only,hybrid,24,22,46,1.916667,22,22,1.916667,24,24,24,historical V3 primary
+DeepSeek,sources_only,bm25,24,22,46,1.916667,22,24,2.0,24,24,24,BM25 supplement
+Gemma,inline,no_rag,24,3,14,0.583333,3,3,0.375,24,23,7,historical V3 primary
+Gemma,inline,dense,24,5,26,1.083333,2,5,0.916667,24,13,13,historical V3 primary
+Gemma,inline,hybrid,24,8,30,1.25,3,8,1.083333,24,11,11,historical V3 primary
+Gemma,inline,bm25,,,,,,,,,,,not_run
+Gemma,sources_only,no_rag,24,3,16,0.666667,3,2,0.333333,24,23,10,historical V3 primary
+Gemma,sources_only,dense,24,7,26,1.083333,4,5,0.958333,24,15,14,historical V3 primary
+Gemma,sources_only,hybrid,24,8,30,1.25,6,7,1.125,24,19,18,historical V3 primary
+Gemma,sources_only,bm25,,,,,,,,,,,not_run

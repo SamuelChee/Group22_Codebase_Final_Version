@@ -1,0 +1,54 @@
+{
+  "purpose": "T10 isolated browser replay and local guarded MCP submission evidence",
+  "created_at_utc": "2026-11-05T16:49:53+00:00",
+  "preview_database": "C:\\Users\\SamuelChee\\.copilot\\session-state\\9aefbe73-092d-446e-8be4-68df4ab4ca9f\\files\\t10-preview-data\\preview.sqlite3",
+  "generation": "Saved fictional draft replay; mocked answer/retrieval, zero additional provider calls",
+  "browser_observations": [
+    "Explicit draft button produced an editable form, zero confirm buttons before review",
+    "Save for review produced zero title inputs, read-only snapshot, platform, attempted steps, missing information and durable refs",
+    "Separate Confirm exact snapshot produced the simulated ticket via real local MCP",
+    "My requests showed retained simulated record separately from zero service-linked requests",
+    "After preview restart/sign-in the created ticket remained visible",
+    "Simulated drafting timeout displayed manual fallback, blank unknown platform/steps and no pre-review confirm"
+  ],
+  "created_draft": {
+    "id": "2afedbc97efe4bbb9173edc53943bb5f",
+    "employee_id": "emp-alex",
+    "state": "CREATED",
+    "data_json": "{\"question\": \"In this fictional Demo Mail exercise, I am using Windows 11. I reopened Demo Mail, but my outgoing test message still shows paused.\", \"sources\": [{\"evidence_id\": \"E1\", \"doc_id\": \"T10-demo-mail\", \"chunk_id\": \"T10-demo-mail:0000\", \"source\": \"fictional-mail.md\", \"title\": \"Fictional mail demonstration\", \"text\": \"Newly authored fictional Demo Mail procedure: if a test message remains paused, record the displayed status and the application, platform, and actions the user actually reports for review. Do not disable controls or request message content.\", \"corpus_version\": \"t10-fictional-v1\", \"corpus_hash\": \"t10-fictional-preview\", \"reference\": {\"corpus_version\": \"t10-fictional-v1\", \"doc_id\": \"T10-demo-mail\", \"chunk_id\": \"T10-demo-mail:0000\"}}], \"generation\": {\"raw_output\": \"{\\\"title\\\":\\\"Demo Mail outgoing test message remains paused after reopening\\\",\\\"description\\\":\\\"Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.\\\",\\\"platform\\\":\\\"Windows 11\\\",\\\"steps_attempted\\\":[\\\"I reopened Demo Mail\\\"],\\\"missing_information\\\":[\\\"Exact paused status text displayed\\\",\\\"Any error message shown\\\",\\\"Whether any other actions were taken after reopening Demo Mail\\\"],\\\"evidence_ids\\\":[\\\"E1\\\"]}\", \"error_type\": null, \"provider\": \"openai\", \"provider_label\": \"Fictional preview operator\", \"model\": \"deepseek-flash\"}, \"fields\": {\"title\": \"Demo Mail outgoing test message remains paused after reopening\", \"description\": \"Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.\", \"platform\": \"Windows 11\", \"steps_attempted\": [\"I reopened Demo Mail\"], \"missing_information\": [\"Exact paused status text displayed\", \"Any error message shown\", \"Whether any other actions were taken after reopening Demo Mail\"], \"evidence_ids\": [\"E1\"]}, \"corpus_version\": \"t10-fictional-v1\"}",
+    "review_json": "{\"action_id\":\"2afedbc97efe4bbb9173edc53943bb5f\",\"corpus_version\":\"t10-fictional-v1\",\"description\":\"Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.\\n\\nUser-reported steps attempted:\\n- I reopened Demo Mail\\n\\nMissing information:\\n- Exact paused status text displayed\\n- Any error message shown\\n- Whether any other actions were taken after reopening Demo Mail\",\"evidence_refs\":[{\"chunk_id\":\"T10-demo-mail:0000\",\"corpus_version\":\"t10-fictional-v1\",\"doc_id\":\"T10-demo-mail\"}],\"platform\":\"Windows 11\",\"title\":\"Demo Mail outgoing test message remains paused after reopening\"}",
+    "ticket_id": "SIM-daf773a66fb54c619bdf9b35ec0a6085",
+    "created_at": "2026-11-05T16:46:16+00:00",
+    "updated_at": "2026-11-05T16:46:34+00:00"
+  },
+  "manual_draft": {
+    "id": "c70237dfe85e4a5c9fda31b967d0b870",
+    "employee_id": "emp-alex",
+    "state": "DRAFT",
+    "data_json": "{\"question\": \"Fictional manual fallback exercise: Demo Mail still fails; platform and attempted steps are not provided.\", \"sources\": [{\"evidence_id\": \"E1\", \"doc_id\": \"T10-demo-mail\", \"chunk_id\": \"T10-demo-mail:0000\", \"source\": \"fictional-mail.md\", \"title\": \"Fictional mail demonstration\", \"text\": \"Newly authored fictional Demo Mail procedure: if a test message remains paused, record the displayed status and the application, platform, and actions the user actually reports for review. Do not disable controls or request message content.\", \"corpus_version\": \"t10-fictional-v1\", \"corpus_hash\": \"t10-fictional-preview\", \"reference\": {\"corpus_version\": \"t10-fictional-v1\", \"doc_id\": \"T10-demo-mail\", \"chunk_id\": \"T10-demo-mail:0000\"}}], \"generation\": {\"raw_output\": null, \"error_type\": \"TimeoutError\", \"provider\": \"openai\", \"provider_label\": \"Fictional preview operator\", \"model\": \"deepseek-flash\"}, \"fields\": {\"title\": \"Support request\", \"description\": \"Fictional manual fallback exercise: Demo Mail still fails; platform and attempted steps are not provided.\", \"platform\": null, \"steps_attempted\": [], \"missing_information\": [\"Please complete the manual details.\"], \"evidence_ids\": []}, \"corpus_version\": \"t10-fictional-v1\"}",
+    "review_json": null,
+    "ticket_id": null,
+    "created_at": "2026-11-05T16:49:14+00:00",
+    "updated_at": "2026-11-05T16:49:14+00:00"
+  },
+  "ticket": {
+    "ticket_id": "SIM-daf773a66fb54c619bdf9b35ec0a6085",
+    "action_id": "2afedbc97efe4bbb9173edc53943bb5f",
+    "employee_id": "emp-alex",
+    "payload_json": "{\"action_id\":\"2afedbc97efe4bbb9173edc53943bb5f\",\"corpus_version\":\"t10-fictional-v1\",\"description\":\"Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.\\n\\nUser-reported steps attempted:\\n- I reopened Demo Mail\\n\\nMissing information:\\n- Exact paused status text displayed\\n- Any error message shown\\n- Whether any other actions were taken after reopening Demo Mail\",\"evidence_refs\":[{\"chunk_id\":\"T10-demo-mail:0000\",\"corpus_version\":\"t10-fictional-v1\",\"doc_id\":\"T10-demo-mail\"}],\"platform\":\"Windows 11\",\"title\":\"Demo Mail outgoing test message remains paused after reopening\"}",
+    "payload_hash": "f645092c11d863fb5bf4ba61b97e80b823ea0c039a03753f8d8636f79c20b74d",
+    "status": "open",
+    "created_at": "2026-11-05T16:46:34+00:00"
+  },
+  "checks": {
+    "exact_review_payload_persisted": true,
+    "one_core_ticket": true,
+    "zero_legacy_tickets": true,
+    "manual_draft_did_not_submit": true,
+    "sqlite_quick_check": "ok"
+  },
+  "limitations": [
+    "Display replay is not another live model generation or real corpus retrieval",
+    "Basic restart observation is not T11 full lifecycle/crash/concurrency certification"
+  ]
+}

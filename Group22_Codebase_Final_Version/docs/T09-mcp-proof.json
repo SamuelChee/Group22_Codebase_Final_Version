@@ -1,0 +1,485 @@
+{
+  "purpose": "User-approved T09 local simulated ticket transport/contract proof, not T10/T11 certification.",
+  "created_at_utc": "2026-11-05T16:23:12+00:00",
+  "state": "passed",
+  "versions": {
+    "fastmcp": "3.4.11",
+    "mcp": "1.30.0"
+  },
+  "database": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\transport.sqlite3",
+  "fictional_payload": {
+    "action_id": "1cabc00f427f49b187a762c00e2e4c20",
+    "title": "Fictional T09 printer demonstration",
+    "description": "Newly authored fictional transport fixture: my own demo print job remains paused; no troubleshooting action or real employee incident is claimed.",
+    "platform": "Windows 11 (fictional fixture)",
+    "evidence_refs": [
+      {
+        "corpus_version": "t09-fictional-v1",
+        "doc_id": "T09-fictional-print",
+        "chunk_id": "T09-fictional-print:0000"
+      }
+    ],
+    "corpus_version": "t09-fictional-v1"
+  },
+  "processes": [
+    {
+      "label": "unapproved",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 4920,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\unapproved-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\unapproved-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    },
+    {
+      "label": "approved",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 36992,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\approved-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\approved-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    },
+    {
+      "label": "reopened",
+      "command": [
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\.venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\support\\mcp_server.py"
+      ],
+      "pid": 6164,
+      "transport": "stdio",
+      "stdout_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\reopened-stdout.jsonl",
+      "stderr_path": "C:\\Users\\SamuelChee\\Downloads\\IAI Final Proj\\dsai5205-smartit-ai-assistant\\artifacts\\t09-mcp-proof-001\\reopened-stderr.txt",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": true
+          },
+          "extensions": {
+            "io.modelcontextprotocol/ui": {}
+          }
+        },
+        "serverInfo": {
+          "name": "Contoso Ltd IT Support",
+          "version": "3.4.11"
+        },
+        "instructions": "Contoso service status and employee-scoped ticket tools."
+      },
+      "returncode": 0,
+      "forced_shutdown": false,
+      "exited": true
+    }
+  ],
+  "limitations": [
+    "No LLM/provider calls, held-out data, or approved corpus passages used.",
+    "Evidence IDs are explicitly fictional contract fixtures, not a corpus/retrieval check.",
+    "New core tickets use mcp_tickets; legacy portal tickets/approval remain unchanged.",
+    "New drafting/review UI and full workflow/restart/concurrency certification remain T10/T11."
+  ],
+  "discovery": {
+    "tools": [
+      {
+        "name": "create_ticket",
+        "description": "Create a local SIMULATED ticket only for an explicitly approved exact snapshot.\n\nDurable evidence references contain corpus_version, doc_id, and chunk_id.\nUnknown platform/version must be null; do not infer missing user facts.\nApproval comes from the application process, never from tool arguments.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "action_id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "platform": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_refs": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "corpus_version": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "doc_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "chunk_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "corpus_version",
+                  "doc_id",
+                  "chunk_id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "corpus_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action_id",
+            "title",
+            "description",
+            "platform",
+            "evidence_refs",
+            "corpus_version"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "get_service_status",
+        "description": "Read fresh service health and active incident. IDs: vpn, email, wifi, printing.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "service_id"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "find_existing_ticket",
+        "description": "Find ONLY the current employee's tickets, optionally filtered by service.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "x-fastmcp-wrap-result": true
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "search_knowledge_base",
+        "description": "Retrieve relevant company runbooks. Cite the article title; these are documents, not live status.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "x-fastmcp-wrap-result": true
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "prepare_support_ticket",
+        "description": "Offer an editable chat form for IT follow-up. Return an existing open ticket instead of a duplicate form.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "service_id",
+            "title",
+            "description"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "update_support_ticket_draft",
+        "description": "Save reviewed chat-form values for the bound employee. Submitted drafts remain unchanged.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "draft_id": {
+              "type": "string"
+            },
+            "service_id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "urgency": {
+              "default": "3 - Low",
+              "type": "string"
+            }
+          },
+          "required": [
+            "draft_id",
+            "service_id",
+            "title",
+            "description"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "create_support_ticket",
+        "description": "Submit a draft only inside a UI-authorized confirmation session. Otherwise denied.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "draft_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "draft_id"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      }
+    ]
+  },
+  "unapproved_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error calling tool 'create_ticket': Ticket creation requires explicit approval of this employee/action/payload snapshot."
+      }
+    ],
+    "isError": true
+  },
+  "created": {
+    "ticket_id": "SIM-4296b4686012439f8b513615a1bd7317",
+    "status": "open",
+    "created_at": "2026-11-05T16:23:17+00:00",
+    "action_id": "1cabc00f427f49b187a762c00e2e4c20",
+    "replayed": false
+  },
+  "same_process_replay": {
+    "ticket_id": "SIM-4296b4686012439f8b513615a1bd7317",
+    "status": "open",
+    "created_at": "2026-11-05T16:23:17+00:00",
+    "action_id": "1cabc00f427f49b187a762c00e2e4c20",
+    "replayed": true
+  },
+  "changed_payload_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error calling tool 'create_ticket': Ticket creation requires explicit approval of this employee/action/payload snapshot."
+      }
+    ],
+    "isError": true
+  },
+  "reopened_replay": {
+    "ticket_id": "SIM-4296b4686012439f8b513615a1bd7317",
+    "status": "open",
+    "created_at": "2026-11-05T16:23:17+00:00",
+    "action_id": "1cabc00f427f49b187a762c00e2e4c20",
+    "replayed": true
+  },
+  "persisted_rows": [
+    {
+      "ticket_id": "SIM-4296b4686012439f8b513615a1bd7317",
+      "action_id": "1cabc00f427f49b187a762c00e2e4c20",
+      "employee_id": "emp-alex",
+      "payload_json": "{\"action_id\":\"1cabc00f427f49b187a762c00e2e4c20\",\"corpus_version\":\"t09-fictional-v1\",\"description\":\"Newly authored fictional transport fixture: my own demo print job remains paused; no troubleshooting action or real employee incident is claimed.\",\"evidence_refs\":[{\"chunk_id\":\"T09-fictional-print:0000\",\"corpus_version\":\"t09-fictional-v1\",\"doc_id\":\"T09-fictional-print\"}],\"platform\":\"Windows 11 (fictional fixture)\",\"title\":\"Fictional T09 printer demonstration\"}",
+      "payload_hash": "815f0f7002d90eef7e867711bd5116fc763dca94027610a7b72d0214a721c737",
+      "status": "open",
+      "created_at": "2026-11-05T16:23:17+00:00"
+    }
+  ],
+  "legacy_ticket_count": 0
+}

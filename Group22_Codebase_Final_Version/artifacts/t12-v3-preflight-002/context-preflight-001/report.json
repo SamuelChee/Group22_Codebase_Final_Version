@@ -1,0 +1,27 @@
+{
+  "state": "passed",
+  "created_at_utc": "2026-11-06T08:44:20+00:00",
+  "generation_calls": 0,
+  "ollama_version": {
+    "version": "0.40.14"
+  },
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "native_context_capacity": 131072,
+  "allocated_context_tokens": 16384,
+  "max_output_tokens": 1024,
+  "prompt_cells": 156,
+  "maximum_rendered_prompt_bytes": 13903,
+  "minimum_screening_headroom": 1201,
+  "exact_prompt_token_counts": null,
+  "screening_method": "ASCII rendered Gemma turn-template UTF-8 bytes +256 allowance +1024 output reserve.",
+  "authoritative_overflow_control": "Native truncate=false on every evaluation Ollama chat HTTP request.",
+  "sdk_deviation": "Installed Ollama SDK lacks truncate; public HTTPX AsyncBaseTransport adds native flag.",
+  "installed_server_source": "https://github.com/ollama/ollama/blob/v0.40.14/server/prompt.go",
+  "four_k_overflow_proven": false,
+  "four_k_note": "Character counts are not token counts;4096 was not a certified total prompt/output budget.",
+  "legacy_and_active_application_defaults_unchanged": true,
+  "question_sha256": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+  "label_sha256": "8d3c717a69c558ab382602f979fdf7f4611357234ab13f268bdd7d6758106858",
+  "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+  "protected_state_unchanged": true
+}

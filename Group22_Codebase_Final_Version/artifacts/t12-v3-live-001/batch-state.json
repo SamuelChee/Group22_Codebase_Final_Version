@@ -1,0 +1,52 @@
+{
+  "state": "completed_with_skipped_dependent_calls",
+  "comparisons": [
+    {
+      "operator": "deepseek",
+      "citation_style": "inline",
+      "state": "completed_with_errors",
+      "attempted": 72,
+      "completed": 72,
+      "runtime_errors": 3,
+      "model_invocations": 72,
+      "expected_attempts": 72
+    },
+    {
+      "operator": "deepseek",
+      "citation_style": "sources_only",
+      "state": "completed_with_errors",
+      "attempted": 72,
+      "completed": 72,
+      "runtime_errors": 1,
+      "model_invocations": 72,
+      "expected_attempts": 72
+    },
+    {
+      "operator": "gemma",
+      "citation_style": "inline",
+      "state": "completed_with_errors",
+      "attempted": 72,
+      "completed": 72,
+      "runtime_errors": 25,
+      "model_invocations": 72,
+      "expected_attempts": 72
+    },
+    {
+      "operator": "gemma",
+      "citation_style": "sources_only",
+      "state": "completed_with_errors",
+      "attempted": 72,
+      "completed": 72,
+      "runtime_errors": 15,
+      "model_invocations": 72,
+      "expected_attempts": 72
+    }
+  ],
+  "protected_state_unchanged": true,
+  "planned_generations": 312,
+  "actual_generations": 310,
+  "workflow_generations": 22,
+  "not_attempted_dependent_generations": 2,
+  "t13_started": false,
+  "finished_at_utc": "2026-11-06T09:23:11+00:00"
+}

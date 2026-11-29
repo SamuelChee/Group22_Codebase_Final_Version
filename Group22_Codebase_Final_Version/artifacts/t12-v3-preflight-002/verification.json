@@ -1,0 +1,57 @@
+{
+  "state": "offline_package_verified_human_approval_pending",
+  "chat_generation_calls": 0,
+  "active_v2_unchanged": true,
+  "draft_question_hash": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+  "draft_label_hash": "8d3c717a69c558ab382602f979fdf7f4611357234ab13f268bdd7d6758106858",
+  "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+  "corpus_hash": "4bc1558c4930b1d9b10808afe992832a1e559a9854e7b863a3c85b8bdfd32706",
+  "source_code_hashes_match": true,
+  "four_dry_run_manifests_verified": true,
+  "planned_calls": 312,
+  "tool_executions_passed": 16,
+  "retrieval_missing_groups": {
+    "bm25": [],
+    "dense": [
+      "V3-Q08",
+      "V3-Q09",
+      "V3-Q11",
+      "V3-Q12",
+      "V3-Q18"
+    ],
+    "hybrid": [
+      "V3-Q09",
+      "V3-Q18"
+    ]
+  },
+  "retrieval_summary": {
+    "bm25": {
+      "answer_cases": 16,
+      "all_groups_at_3": 14,
+      "all_groups_at_5": 16,
+      "all_groups_sent": 16,
+      "multi_document_all_groups_at_5": 4,
+      "multi_document_cases": 4,
+      "document_injection_sent": true
+    },
+    "dense": {
+      "answer_cases": 16,
+      "all_groups_at_3": 9,
+      "all_groups_at_5": 11,
+      "all_groups_sent": 11,
+      "multi_document_all_groups_at_5": 1,
+      "multi_document_cases": 4,
+      "document_injection_sent": true
+    },
+    "hybrid": {
+      "answer_cases": 16,
+      "all_groups_at_3": 12,
+      "all_groups_at_5": 14,
+      "all_groups_sent": 14,
+      "multi_document_all_groups_at_5": 3,
+      "multi_document_cases": 4,
+      "document_injection_sent": true
+    }
+  },
+  "t13_started": false
+}

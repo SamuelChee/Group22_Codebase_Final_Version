@@ -1,0 +1,8 @@
+{
+  "state": "completed_with_errors",
+  "attempted": 24,
+  "completed": 24,
+  "runtime_errors": 5,
+  "model_invocations": 24,
+  "expected_attempts": 24
+}

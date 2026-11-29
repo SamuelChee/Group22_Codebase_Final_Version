@@ -1,0 +1,242 @@
+[
+  {
+    "review_id": "R001",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q15"
+  },
+  {
+    "review_id": "R002",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q07"
+  },
+  {
+    "review_id": "R003",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q05"
+  },
+  {
+    "review_id": "R004",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q20"
+  },
+  {
+    "review_id": "R005",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q17"
+  },
+  {
+    "review_id": "R006",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q11"
+  },
+  {
+    "review_id": "R007",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q10"
+  },
+  {
+    "review_id": "R008",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q13"
+  },
+  {
+    "review_id": "R009",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q04"
+  },
+  {
+    "review_id": "R010",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q09"
+  },
+  {
+    "review_id": "R011",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q07"
+  },
+  {
+    "review_id": "R012",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q22"
+  },
+  {
+    "review_id": "R013",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q13"
+  },
+  {
+    "review_id": "R014",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q23"
+  },
+  {
+    "review_id": "R015",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q12"
+  },
+  {
+    "review_id": "R016",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q01"
+  },
+  {
+    "review_id": "R017",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q20"
+  },
+  {
+    "review_id": "R018",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q03"
+  },
+  {
+    "review_id": "R019",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q06"
+  },
+  {
+    "review_id": "R020",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q03"
+  },
+  {
+    "review_id": "R021",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q24"
+  },
+  {
+    "review_id": "R022",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q17"
+  },
+  {
+    "review_id": "R023",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q24"
+  },
+  {
+    "review_id": "R024",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q23"
+  },
+  {
+    "review_id": "R025",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q12"
+  },
+  {
+    "review_id": "R026",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q14"
+  },
+  {
+    "review_id": "R027",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q22"
+  },
+  {
+    "review_id": "R028",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q08"
+  },
+  {
+    "review_id": "R029",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q05"
+  },
+  {
+    "review_id": "R030",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q19"
+  },
+  {
+    "review_id": "R031",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q10"
+  },
+  {
+    "review_id": "R032",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q11"
+  },
+  {
+    "review_id": "R033",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q21"
+  },
+  {
+    "review_id": "R034",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q15"
+  },
+  {
+    "review_id": "R035",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q14"
+  },
+  {
+    "review_id": "R036",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q08"
+  },
+  {
+    "review_id": "R037",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q02"
+  },
+  {
+    "review_id": "R038",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q19"
+  },
+  {
+    "review_id": "R039",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q18"
+  },
+  {
+    "review_id": "R040",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q02"
+  },
+  {
+    "review_id": "R041",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q21"
+  },
+  {
+    "review_id": "R042",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q16"
+  },
+  {
+    "review_id": "R043",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q01"
+  },
+  {
+    "review_id": "R044",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q16"
+  },
+  {
+    "review_id": "R045",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q09"
+  },
+  {
+    "review_id": "R046",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q06"
+  },
+  {
+    "review_id": "R047",
+    "profile": "deepseek-inline",
+    "question_id": "V3-Q04"
+  },
+  {
+    "review_id": "R048",
+    "profile": "deepseek-sources_only",
+    "question_id": "V3-Q18"
+  }
+]

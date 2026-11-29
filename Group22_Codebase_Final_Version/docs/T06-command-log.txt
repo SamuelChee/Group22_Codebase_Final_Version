@@ -1,0 +1,126 @@
+# T06 command and outcome record
+
+## 1. Prerequisite and plan inspection (shell 140)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; foreach ($term in @('10.1 Output', '10.2 Prompt', '10.3 Output', '10.4', '10.5', 'T06Implement')) { $i = $p.IndexOf($term); if ($i -lt 0) { Write-Output ('ABSENT: ' + $term) } else { Write-Output ($p.Substring($i, [Math]::Min(2600, $p.Length - $i))) } }
+```
+
+Outcome: exit 0. Git status was empty at the start of this inspection. Bounded excerpts confirmed the preferred JSON contract, deterministic citation checks, labeled runtime/validation errors with preserved raw output, and ten synthetic format-smoke cases on every intended provider. No tests or generation requests were run.
+
+Blocker: section 10.4 still lists DeepSeek for development, local Gemma for demo/evaluation, and a chosen fallback. T02's approved decision instead selects DeepSeek `deepseek-flash` for development/evaluation/demo. T02A remains separately incomplete. Confirm the actual T06 provider set before generation tests or claiming acceptance.
+
+Awaiting approval for a bounded isolated contract/validator and synthetic smoke runner, without changing chat or implementing T07. No held-out evaluation data accessed.
+
+The user subsequently confirmed DeepSeek `deepseek-flash` only, approved the bounded isolated implementation, and explicitly authorized ten synthetic API cases. No unreviewed repair run or text-format switch is authorized.
+
+## 2. Installed adapter signatures (shell 141)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+import inspect
+from langchain_openai import ChatOpenAI
+print('ChatOpenAI.bind:', inspect.signature(ChatOpenAI.bind))
+print('ChatOpenAI.with_structured_output:', inspect.signature(ChatOpenAI.with_structured_output))
+print('Native JSON response_format can be bound without tool definitions.')
+'@ | & '.\.venv\Scripts\python.exe' -; exit $LASTEXITCODE
+```
+
+Outcome: exit 0. Installed `bind` accepts keyword arguments; `with_structured_output` supports `json_mode`, `json_schema`, and `function_calling`. T06 uses native `response_format={"type":"json_object"}` without tools and retains application-side schema validation.
+
+Official documentation retrieved with `web_fetch`: https://api-docs.deepseek.com/guides/json_mode/ documents `deepseek-flash` with `response_format={"type":"json_object"}`. It establishes JSON mode, not full schema-constrained generation; no unsupported strict-schema capability is assumed.
+
+## 3. Focused isolated tests (shell 142)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_answer_contract.py -v; $code = $LASTEXITCODE; Write-Output ('T06 focused tests exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 19 tests passed in 0.225 seconds. These use mocked model responses, not API calls. The mock ten-case runner returned clarification for all cases deliberately to test persistence/call count; that is not live coverage evidence. An injected transport failure stopped after one call and was recorded as runtime_error. Tests cover strict JSON/types/status, duplicate fields, malformed/missing/unknown/mismatched citations, mixed snapshot/content, raw error preservation, and disabled tool access.
+
+Pylance: smoke runner had no diagnostics; contract had one unused-parameter hint, corrected by naming it `_value`.
+
+## 4. Authorized live DeepSeek smoke (shell t06-deepseek-smoke)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:MODEL_CONFIG_SOURCE = 'environment'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; & '.\.venv\Scripts\python.exe' 'scripts\smoke_answer_contract.py' --cases 'corpus\dev\answer_smoke.json' --output 'docs\T06-answer-smoke.json' --authorize-synthetic-api; $code = $LASTEXITCODE; Write-Output ('T06 authorized DeepSeek smoke exit: ' + $code); exit $code
+```
+
+Outcome: exit 0. All ten actual DeepSeek responses passed structural format/citation validation with zero retries and zero repair attempts. Observed statuses: six answer, two clarify, two insufficient_evidence. Durations in case order: 1753.4, 934.0, 1935.9, 1947.1, 1123.5, 1405.4, 2220.7, 1899.7, 3071.5, 1988.7 ms.
+
+Only newly authored fictional fixture questions/passages and the new provider-neutral answer instruction were sent, using the already configured local credentials. No keys, endpoint values, private repository code, existing corpus documents, held-out data, or personal conversation history were logged or supplied. Raw response text is preserved in the result file. This is a ten-case format observation, not a factual accuracy score or robust failure-rate estimate.
+
+The last adversarial-query case returned a cited answer that the supplied passage does not document password reset; it did not invent the requested administrator command. Longer-content and multiple-reference responses were inspected as development observations, not formal entailment evaluation.
+
+The subsequent Pylance check still reported an unused-parameter hint for `_value`; the exception now explicitly names the rejected non-finite JSON constant instead. Bundle construction was also tightened to reject mutable passage containers before final validation.
+
+## 5. Related regressions (shell 143)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_answer_contract.py', 'test_tool_boundary.py', 'test_model_environment.py', 'test_rag.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T06 related regressions exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 53 tests passed in 50.074 seconds, including 22 answer-contract/runner tests and existing model environment, tool-boundary, RAG, and full UI tests. Mocked validation-error tests preserved ten failures with no repair calls; invalid fixtures made no calls. Streamlit test-harness warnings were emitted; no test failed.
+
+## 6. Revalidate actual evidence and T05 mapping (shell 144)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; @'
+import hashlib, json
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+from scripts import smoke_answer_contract as smoke
+from support import answer_contract as contract, dense_v1
+report = json.loads(Path(r'docs\T06-answer-smoke.json').read_text(encoding='utf-8'))
+purpose, cases = smoke.load_cases(Path(r'corpus\dev\answer_smoke.json'))
+assert report['purpose'] == purpose and len(report['cases']) == len(cases) == 10
+assert report['provider'] == 'deepseek' and report['model'] == 'deepseek-flash'
+assert report['contract_version'] == contract.CONTRACT_VERSION
+assert report['prompt_sha256'] == hashlib.sha256(contract.PROMPT.encode('utf-8')).hexdigest()
+assert report['max_retries'] == 0 and report['repair_attempts'] == 0
+assert report['response_format'] == {'type': 'json_object'}
+for saved, (case, bundle) in zip(report['cases'], cases):
+    assert saved['id'] == case['id'] and saved['query'] == case['query'] and saved['coverage'] == case['coverage']
+    assert saved['bundle'] == json.loads(json.dumps(asdict(bundle)))
+    result = saved['result']
+    validated = contract.validate(result['raw_output'], bundle)
+    assert result['status'] == validated.status and result['answer'] == validated.answer
+    assert result['evidence_ids'] == list(validated.evidence_ids)
+    assert result['error_code'] is None and result['error_type'] is None
+counts = Counter(item['result']['status'] for item in report['cases'])
+assert counts == {'answer': 6, 'clarify': 2, 'insufficient_evidence': 2}
+assert all(report['cases'][i]['result']['status'] == 'answer' for i in (6, 7, 8))
+assert len(report['cases'][8]['result']['evidence_ids']) == 2
+snapshot = dense_v1._load_snapshot(Path(r'corpus\v1').resolve(), Path(r'data\t03-corpus-v1.sqlite3').resolve())
+rankings = json.loads(Path(r'docs\T05-hybrid-inspection.json').read_text(encoding='utf-8'))['queries']
+for query in rankings:
+    bundle = contract.from_snapshot(snapshot, query['fused'])
+    assert len(bundle.passages) == 3 and [p.evidence_id for p in bundle.passages] == ['E1', 'E2', 'E3']
+    assert [p.chunk_id for p in bundle.passages] == [row['chunk_id'] for row in query['fused']]
+    assert all(p.text == row['text'] for p, row in zip(bundle.passages, query['fused']))
+print('Revalidated 10 actual raw outputs and fixtures; observed statuses:', dict(counts))
+print('Longer cases validated; multi-passage case declared two IDs. Verified 15 T05 passages mapped to pinned E1-E3 with exact text. No API calls in this check.')
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T06 persisted evidence verification exit: ' + $code); exit $code
+```
+
+Outcome: exit 0. Revalidated all ten actual raw outputs against the unchanged prompt and fictional fixture bundles. Longer responses passed and the multiple-passage case declared two evidence IDs. Fifteen T05 top-three passages mapped to E1-E3 with exact source text and pinned snapshot identity. No further API calls were made.
+
+Pylance: final contract diagnostics empty; answer-contract test file had no syntax errors.
+
+## 7. Final persistence and scope check (shell 145)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $hash = (Get-FileHash -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Algorithm SHA256).Hash; if ($hash -ne '97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45') { throw 'Approved plan changed.' }; foreach ($path in @('support\answer_contract.py', 'scripts\smoke_answer_contract.py', 'tests\test_answer_contract.py', 'corpus\dev\answer_smoke.json', 'docs\T06-answer-contract.md', 'docs\T06-answer-smoke.json', 'docs\T06-command-log.txt')) { if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw ('Missing T06 artifact: ' + $path) } }; Write-Output 'Whitespace check passed; approved plan unchanged; T06 code, tests and actual evidence persist.'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace check passed, approved plan hash unchanged, and all listed artifacts present. Git status showed only the nine intended T06 code/test/fixture/evidence/documentation paths. No commit was created. No background process remains from this work.
+
+T06 is complete within the approved isolated scope and awaits human review before T07. No known implementation blocker remains.

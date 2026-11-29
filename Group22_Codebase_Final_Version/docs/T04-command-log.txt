@@ -1,0 +1,475 @@
+# T04 command record
+
+## 1. Check worktree, isolated database, and local embedding service
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short --branch; $code = $LASTEXITCODE; Write-Output ('Git status exit: ' + $code); Write-Output ('Isolated corpus database exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t03-corpus-v1.sqlite3') -PathType Leaf)); try { $response = Invoke-RestMethod -Uri 'http://localhost:11434/api/tags' -TimeoutSec 5; $matches = @($response.models | Where-Object { $_.name -eq 'qwen3-embedding:0.6b' }); Write-Output ('Matching local embedding models: ' + $matches.Count); if ($matches.Count -eq 1) { Write-Output ('Embedding digest: ' + $matches[0].digest) } } catch { Write-Output ('Local embedding service unavailable: ' + $_.Exception.GetType().Name); exit 1 }; exit $code
+```
+
+Outcome: exit code 0; branch `feat/enchancements`, no short-status changes printed. The isolated T03 database exists. The local embedding service returned one `qwen3-embedding:0.6b` model with digest `ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d`.
+
+## 2. Read dense-retrieval requirements and T04 acceptance criteria
+
+```powershell
+$p = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\docs\smartit-technical-plan-revised.txt'; $s = [System.IO.File]::ReadAllText($p); foreach ($term in @('9.1 Dense retrieval', '9.2 Lexical retrieval', '9.3', '9.4', 'T04Implement', '8.5 Freeze policy')) { $i = $s.IndexOf($term); Write-Output ('--- ' + $term + ' at ' + $i + ' ---'); if ($i -ge 0) { Write-Output $s.Substring($i, [Math]::Min(1100, $s.Length - $i)) } }
+```
+
+Outcome: exit code 0; the requested plan sections were found. T04 calls for dense retrieval with inspector results on development examples. Section 9.1 specifies a pinned embedding model, consistent document/query encoding, a recorded similarity metric, suitable normalization, persistent index storage, and source mapping.
+
+## Human decisions
+
+The user approved the T03 corpus for T04 development, authorized synthetic development inspection queries based only on that corpus, and selected a separate T04 index location to preserve existing shared Chroma data. This does not constitute a corpus freeze or authorization to access held-out data.
+
+## 3. Verify the approved corpus snapshot
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:T04_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; @'
+import hashlib
+import json
+import os
+import sqlite3
+from pathlib import Path
+from support import rag
+
+base = Path.cwd().joinpath('corpus', 'v1')
+manifest = json.loads(base.joinpath('manifest.json').read_text(encoding='utf-8'))
+chunks = [json.loads(line) for line in base.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines()]
+database = Path(os.environ['T04_DB'])
+if not database.is_file():
+    raise SystemExit('Isolated corpus database not found.')
+connection = sqlite3.connect(database.as_uri() + '?mode=ro', uri=True)
+try:
+    rows = connection.execute('SELECT id,source,title,body,topic,visibility FROM knowledge WHERE published=1').fetchall()
+    settings = dict(connection.execute('SELECT key,value FROM rag_settings').fetchall())
+    embedding = dict(connection.execute("SELECT key,value FROM model_settings WHERE key IN ('embedding_provider','embedding_model','embedding_base_url')").fetchall())
+    integrity = connection.execute('PRAGMA quick_check').fetchone()[0]
+finally:
+    connection.close()
+by_id = {row[0]: row for row in rows}
+hashes = all(hashlib.sha256((base / item['source_uri']).read_bytes()).hexdigest() == item['content_hash'] for item in manifest['documents'])
+records = all(item['doc_id'] in by_id and by_id[item['doc_id']][1] == Path(item['source_uri']).name and by_id[item['doc_id']][2] == item['title'] and hashlib.sha256(by_id[item['doc_id']][3].encode('utf-8')).hexdigest() == item['content_hash'] and by_id[item['doc_id']][4] == item['topic'] and by_id[item['doc_id']][5] == 'internal' for item in manifest['documents'])
+runtime = sorted((row[0], index, text) for row in rows for index, text in enumerate(rag.split_text(row[3], 4000, 300)))
+export = sorted((item['doc_id'], item['chunk_index'], item['text']) for item in chunks)
+ids = all(item['chunk_id'] == item['doc_id'] + ':' + str(item['chunk_index']).zfill(4) for item in chunks)
+if not (integrity == 'ok' and hashes and records and runtime == export and ids and len(rows) == len(chunks) == manifest['document_count'] == 30 and settings.get('chunk_size') == '4000' and settings.get('chunk_overlap') == '300' and embedding == {'embedding_provider': 'ollama', 'embedding_model': 'qwen3-embedding:0.6b', 'embedding_base_url': 'http://localhost:11434'}):
+    raise SystemExit('T03 snapshot verification failed.')
+print('SQLite integrity:', integrity)
+print('Published documents and chunks:', len(rows), len(chunks))
+print('Source hashes, database records and chunk identities match:', hashes and records and runtime == export and ids)
+print('Corpus SHA-256:', manifest['corpus_hash'])
+print('Embedding configuration matches T03:', True)
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T03 snapshot prerequisite exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; SQLite integrity `ok`; 30 published documents and 30 chunks; source hashes, database records, and chunk identities matched; corpus hash `115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc`; embedding configuration matched T03.
+
+## 4. Measure local document/query encoding
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+import math
+from importlib.metadata import version
+from langchain_ollama import OllamaEmbeddings
+
+model = OllamaEmbeddings(model='qwen3-embedding:0.6b', base_url='http://localhost:11434')
+texts = ['Synthetic retrieval encoding check.', 'Synthetic support passage for a local embedding check.']
+documents = model.embed_documents(texts)
+query = model.embed_query(texts[0])
+if len(documents) != 2 or len(query) != 1024 or any(len(vector) != 1024 for vector in documents):
+    raise SystemExit('Unexpected embedding shape.')
+norms = [math.sqrt(sum(value * value for value in vector)) for vector in documents + [query]]
+difference = max(abs(a - b) for a, b in zip(documents[0], query))
+if not all(math.isfinite(norm) and abs(norm - 1.0) < 0.0001 for norm in norms) or difference > 0.000001:
+    raise SystemExit('Embedding normalization or document/query consistency check failed.')
+print('Chroma version:', version('chromadb'))
+print('LangChain Chroma version:', version('langchain-chroma'))
+print('LangChain Ollama version:', version('langchain-ollama'))
+print('Embedding dimension:', len(query))
+print('Document/query norms:', [round(norm, 8) for norm in norms])
+print('Identical-input maximum difference:', difference)
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Local embedding consistency exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; Chroma 1.5.9, LangChain Chroma 1.1.0, LangChain Ollama 1.1.0; vectors had 1,024 dimensions; observed norms were approximately 1 and identical input produced identical document/query embeddings. This is a bounded sample, not a guarantee for every input.
+
+## 5. Verify Chroma L2 behavior
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import chromadb
+from chromadb.config import Settings
+
+client = chromadb.EphemeralClient(settings=Settings(anonymized_telemetry=False))
+collection = client.create_collection('t04-metric-check', metadata={'hnsw:space': 'l2'})
+collection.add(ids=['origin', 'offset'], embeddings=[[0.0, 0.0], [3.0, 4.0]], documents=['synthetic origin', 'synthetic offset'])
+result = collection.query(query_embeddings=[[0.0, 0.0]], n_results=2, include=['distances'])
+if result['ids'][0] != ['origin', 'offset'] or any(abs(actual - expected) > 0.000001 for actual, expected in zip(result['distances'][0], [0.0, 25.0])):
+    raise SystemExit('Chroma L2 metric did not match the expected squared distances.')
+print('Collection metadata:', collection.metadata)
+print('Squared L2 distances:', result['distances'][0])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Chroma metric behavior exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; collection metadata reported `hnsw:space: l2`, and distances for the synthetic vectors were 0 and 25, consistent with squared L2.
+
+## 6. Check the isolated index destination
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $isolated = Join-Path $repo 'data\t04-corpus-v1-chroma'; Write-Output ('Proposed isolated dense index exists: ' + (Test-Path -LiteralPath $isolated)); Write-Output ('Proposed isolated dense index path: ' + $isolated)
+```
+
+Outcome: exit code 0; the proposed isolated dense-index path did not exist.
+
+## 7. Run dense regressions before implementation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_dense_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Dense retrieval baseline exit: ' + $code); exit $code
+```
+
+Outcome: exit code 1; the test module could not import `support.dense_v1` because the new implementation did not yet exist.
+
+## 8. Run initial dense implementation tests
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_dense_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Dense retrieval tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 1; seven tests ran, with one cleanup error because a Chroma client retained a Windows file handle. The implementation was changed to close its own Chroma clients explicitly.
+
+## 9. Inspect the failed-test temporary directory
+
+```powershell
+$path = 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpphjexsgt'; if (Test-Path -LiteralPath $path -PathType Container) { Write-Output ('Resolved failed-test directory: ' + (Resolve-Path -LiteralPath $path).Path); Get-ChildItem -LiteralPath $path -Force -Recurse | Select-Object FullName,Mode,Length } else { Write-Output 'Failed-test directory is already absent.' }
+```
+
+Outcome: exit code 0; the named test directory contained its test-created isolated database and Chroma files.
+
+## 10. Clean the inspected test directory
+
+```powershell
+$path = 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpphjexsgt'; if (Test-Path -LiteralPath $path -PathType Container) { Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop; Write-Output 'Removed the inspected dense-test temporary directory.' } else { Write-Output 'Dense-test temporary directory is already absent.' }
+```
+
+Outcome: exit code 0; removed the specific inspected test-created directory.
+
+## 11. Rerun tests with explicit Chroma client cleanup
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_dense_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Dense retrieval tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; seven tests passed in 2.349 seconds using synthetic embeddings.
+
+## 12. Verify dense integrity and partial-index rejection
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_dense_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Dense integrity tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; nine tests passed in 3.378 seconds using synthetic embeddings.
+
+## 13. Read inspector output requirements
+
+```powershell
+$p = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\docs\smartit-technical-plan-revised.txt'; $s = [System.IO.File]::ReadAllText($p); $i = $s.IndexOf('9.6 Retrieval inspector'); if ($i -lt 0) { Write-Output 'Retrieval inspector section not found.'; exit 1 }; Write-Output $s.Substring($i, [Math]::Min(1150, $s.Length - $i))
+```
+
+Outcome: exit code 0; the plan lists original/resolved query, corpus version, passages, titles, chunk IDs, ranks, and retrieval duration. Hybrid/fused ranks belong to later work.
+
+## 14. Test dense indexing and inspector integration
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_dense_v1 test_dense_inspection test_rag test_ui.UITests.test_isolated_dense_inspector_guard_and_results -v; $code = $LASTEXITCODE; Write-Output ('Dense inspector focused tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 20 tests passed in 7.432 seconds. Embeddings and the UI result were synthetic or mocked; this did not prove live retrieval.
+
+## 15. Build and inspect the initial isolated dense index
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\inspect_dense_v1.py') --queries (Join-Path $repo 'corpus\dev\dense_inspection.json') --output (Join-Path $repo 'docs\T04-dense-inspection.json') --corpus-dir (Join-Path $repo 'corpus\v1') --database (Join-Path $repo 'data\t03-corpus-v1.sqlite3') --index-dir (Join-Path $repo 'data\t04-corpus-v1-chroma') --top-k 3; $code = $LASTEXITCODE; Write-Output ('T04 live dense inspection exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five synthetic queries returned three results each. The first created the index and took 44,103.3 ms; later calls reused it and took 6,696.3–7,001.8 ms. Results are saved in `docs\T04-dense-inspection.json` and are not benchmark scores.
+
+## 16. Verify the persisted index and preliminary evidence
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+from pathlib import Path
+from support import dense_v1, store
+
+root = store.ROOT
+corpus = root.joinpath('corpus', 'v1')
+database = root.joinpath('data', 't03-corpus-v1.sqlite3')
+index = root.joinpath('data', 't04-corpus-v1-chroma')
+evidence = json.loads(root.joinpath('docs', 'T04-dense-inspection.json').read_text(encoding='utf-8'))
+inputs = json.loads(root.joinpath('corpus', 'dev', 'dense_inspection.json').read_text(encoding='utf-8'))
+marker = json.loads(index.joinpath(dense_v1.MARKER).read_text(encoding='utf-8'))
+if len(evidence['queries']) != 5 or len(inputs['queries']) != 5:
+    raise SystemExit('Unexpected development query count.')
+for item, source in zip(evidence['queries'], inputs['queries']):
+    if item['id'] != source['id'] or item['original_query'] != source['query'] or item['resolved_query'] is not None or len(item['results']) != 3:
+        raise SystemExit('Development evidence shape or query mapping is invalid.')
+    if [row['dense_rank'] for row in item['results']] != [1, 2, 3] or any(row['metric'] != 'squared_l2' for row in item['results']):
+        raise SystemExit('Dense ranks or metric are invalid.')
+repeat = dense_v1.search(inputs['queries'][0]['query'], corpus_dir=corpus, database=database, index_dir=index, top_k=3)
+original = evidence['queries'][0]['results']
+if [(item['chunk_id'], item['text']) for item in repeat] != [(item['chunk_id'], item['text']) for item in original] or any(abs(a['distance'] - b['distance']) > 0.00001 for a, b in zip(repeat, original)):
+    raise SystemExit('Reopened index results differ from the recorded inspection.')
+if marker['metric'] != 'squared_l2' or marker['normalization'] != 'l2_unit' or marker['embedding_model'] != 'qwen3-embedding:0.6b' or marker['embedding_dimensions'] != 1024:
+    raise SystemExit('Persisted index metadata is invalid.')
+print('Development queries and results:', len(evidence['queries']), sum(len(item['results']) for item in evidence['queries']))
+print('Reopened index matches first query:', True)
+print('Persisted metric and normalization:', marker['metric'], marker['normalization'])
+print('Persisted embedding dimensions:', marker['embedding_dimensions'])
+print('Corpus SHA-256:', marker['corpus_hash'])
+print('Reopened result chunk IDs:', [item['chunk_id'] for item in repeat])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T04 persisted index verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five queries and 15 rows verified; a new process reproduced the first query's top-three IDs and distances; metadata recorded squared L2, L2-unit normalization, and 1,024 dimensions.
+
+## 17. Verify the preliminary inspector UI
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+from streamlit.navigation.page import calc_hash
+from streamlit.testing.v1 import AppTest
+from support import developer, store
+
+record = json.loads(store.ROOT.joinpath('docs', 'T04-dense-inspection.json').read_text(encoding='utf-8'))['queries'][0]
+app = AppTest.from_file(str(store.ROOT / 'app.py')).run(timeout=45)
+next(item for item in app.text_input if item.label == 'Username').set_value('alex')
+next(button for button in app.button if button.label == 'Sign in').click().run(timeout=45)
+app._page_hash = calc_hash('developer')
+app.run(timeout=45)
+app.button_group[0].set_value('RAG inspection').run(timeout=45)
+next(item for item in app.selectbox if item.label == 'Retrieval mode').set_value(developer.SNAPSHOT_MODE)
+next(item for item in app.text_input if item.label == 'Test query').set_value(record['original_query'])
+next(button for button in app.button if button.label == 'Inspect retrieval').click().run(timeout=120)
+expected = record['results'][0]['chunk_id']
+if len(app.exception) or len(app.error) or not any(expected in item.value for item in app.caption) or not any('squared L2' in item.value for item in app.caption):
+    raise SystemExit('Live isolated inspector UI verification failed.')
+print('Live inspector query ID:', record['id'])
+print('Recorded top chunk ID shown:', expected)
+print('Squared L2 metric shown:', True)
+print('Streamlit exceptions:', len(app.exception))
+print('Streamlit errors:', len(app.error))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T04 live inspector UI exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; the actual isolated inspector displayed `SYN-mfa_clock_connectivity:0000` and squared L2 for `dense-dev-01`; zero Streamlit exceptions and errors.
+
+## 18. Verify persisted Chroma configuration
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import json
+from pathlib import Path
+import chromadb
+from chromadb.config import Settings
+
+index = Path.cwd().joinpath('data', 't04-corpus-v1-chroma')
+marker = json.loads(index.joinpath('dense-snapshot.json').read_text(encoding='utf-8'))
+with chromadb.PersistentClient(path=str(index / 'chroma'), settings=Settings(anonymized_telemetry=False, chroma_otel_collection_endpoint='')) as client:
+    collection = client.get_collection(marker['collection'])
+    configuration = collection.configuration_json
+    space = configuration.get('hnsw', {}).get('space')
+    count = collection.count()
+    if space != 'l2' or count != 30:
+        raise SystemExit('Persisted Chroma configuration or count is incorrect.')
+    print('Persisted HNSW space:', space)
+    print('Persisted collection count:', count)
+    print('Marker metric:', marker['metric'])
+    print('Marker normalization:', marker['normalization'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T04 persisted metric configuration exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; persisted HNSW space `l2`, 30 vectors, marker metric `squared_l2`, and normalization `l2_unit`.
+
+## 19. Verify no-truncation encoder compatibility on a synthetic input
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+import json
+import math
+import urllib.request
+from langchain_ollama import OllamaEmbeddings
+
+text = 'Synthetic no-truncation embedding consistency check.'
+payload = json.dumps({'model': 'qwen3-embedding:0.6b', 'input': [text], 'truncate': False}).encode('utf-8')
+request = urllib.request.Request('http://localhost:11434/api/embed', data=payload, headers={'Content-Type': 'application/json'}, method='POST')
+with urllib.request.urlopen(request, timeout=120) as response:
+    result = json.load(response)
+raw = result['embeddings'][0]
+wrapped = OllamaEmbeddings(model='qwen3-embedding:0.6b', base_url='http://localhost:11434').embed_documents([text])[0]
+if result['model'] != 'qwen3-embedding:0.6b' or len(raw) != len(wrapped) or not raw:
+    raise SystemExit('Embedding response shape is invalid.')
+difference = max(abs(a - b) for a, b in zip(raw, wrapped))
+if not math.isfinite(difference) or difference > 0.000001:
+    raise SystemExit('No-truncation and existing embedding paths differ.')
+print('Embedding dimensions:', len(raw))
+print('No-truncation flag:', False)
+print('Maximum difference from existing document encoding:', difference)
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('No-truncation compatibility check exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 1,024 dimensions and maximum difference 0.0 on the synthetic input.
+
+## 20. Test no-truncation encoding and inspector behavior
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_dense_v1 test_dense_inspection test_rag test_ui.UITests.test_isolated_dense_inspector_guard_and_results -v; $code = $LASTEXITCODE; Write-Output ('No-truncation dense tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 22 focused tests passed in 6.642 seconds.
+
+## 21. Compare all stored vectors with no-truncation embeddings
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import json
+from pathlib import Path
+import chromadb
+from chromadb.config import Settings
+from support import dense_v1, store
+
+root = store.ROOT
+corpus = root.joinpath('corpus', 'v1')
+database = root.joinpath('data', 't03-corpus-v1.sqlite3')
+index = root.joinpath('data', 't04-corpus-v1-chroma')
+snapshot = dense_v1._load_snapshot(corpus, database)
+marker = json.loads(index.joinpath(dense_v1.MARKER).read_text(encoding='utf-8'))
+model = dense_v1.LocalOllamaEmbeddings(dense_v1.MODEL, dense_v1.ENDPOINT)
+maximum = 0.0
+with chromadb.PersistentClient(path=str(index / 'chroma'), settings=Settings(anonymized_telemetry=False, chroma_otel_collection_endpoint='')) as client:
+    collection = client.get_collection(marker['collection'])
+    dense_v1._validate_collection(collection, snapshot, dense_v1._metadata(snapshot, marker['embedding_dimensions']))
+    stored = collection.get(include=['embeddings'])
+    vectors = dict(zip(stored['ids'], stored['embeddings']))
+    ordered = [snapshot['chunks'][key] for key in sorted(snapshot['chunks'])]
+    for start in range(0, len(ordered), dense_v1.BATCH_SIZE):
+        batch = ordered[start:start + dense_v1.BATCH_SIZE]
+        dense_v1._verify_embedding_digest()
+        encoded = model.embed_documents([item['text'] for item in batch])
+        dense_v1._verify_embedding_digest()
+        for item, vector in zip(batch, encoded):
+            normalized = dense_v1._normalize(vector)
+            saved = vectors[item['chunk_id']]
+            if len(normalized) != len(saved):
+                raise SystemExit('Stored embedding dimension differs.')
+            maximum = max(maximum, max(abs(float(a) - float(b)) for a, b in zip(normalized, saved)))
+if len(ordered) != 30 or maximum > 0.000001:
+    raise SystemExit('Stored vectors do not match no-truncation embeddings.')
+print('Stored documents compared:', len(ordered))
+print('No-truncation embeddings match stored vectors:', True)
+print('Maximum absolute difference:', maximum)
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Stored vector encoding verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; all 30 stored document vectors matched their local no-truncation embeddings within the `0.000001` tolerance. Maximum absolute difference: `6.672736557744585e-09`.
+
+## 22. Run final no-truncation development inspection
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\inspect_dense_v1.py') --queries (Join-Path $repo 'corpus\dev\dense_inspection.json') --output (Join-Path $repo 'docs\T04-dense-inspection-final.json') --corpus-dir (Join-Path $repo 'corpus\v1') --database (Join-Path $repo 'data\t03-corpus-v1.sqlite3') --index-dir (Join-Path $repo 'data\t04-corpus-v1-chroma') --top-k 3; $code = $LASTEXITCODE; Write-Output ('T04 final no-truncation inspection exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five queries returned three results each, all reusing the index. Durations were 6,441.7, 6,286.8, 6,325.6, 6,306.8, and 6,350.3 ms respectively. Results are in `docs\T04-dense-inspection-final.json` and are not benchmark scores.
+
+## 23. Verify the final live inspector UI
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+from streamlit.navigation.page import calc_hash
+from streamlit.testing.v1 import AppTest
+from support import developer, store
+
+record = json.loads(store.ROOT.joinpath('docs', 'T04-dense-inspection-final.json').read_text(encoding='utf-8'))['queries'][0]
+app = AppTest.from_file(str(store.ROOT / 'app.py')).run(timeout=45)
+next(item for item in app.text_input if item.label == 'Username').set_value('alex')
+next(button for button in app.button if button.label == 'Sign in').click().run(timeout=45)
+app._page_hash = calc_hash('developer')
+app.run(timeout=45)
+app.button_group[0].set_value('RAG inspection').run(timeout=45)
+next(item for item in app.selectbox if item.label == 'Retrieval mode').set_value(developer.SNAPSHOT_MODE)
+next(item for item in app.text_input if item.label == 'Test query').set_value(record['original_query'])
+next(button for button in app.button if button.label == 'Inspect retrieval').click().run(timeout=120)
+expected = record['results'][0]['chunk_id']
+if len(app.exception) or len(app.error) or not any(expected in item.value for item in app.caption) or not any('squared L2' in item.value for item in app.caption):
+    raise SystemExit('Final live isolated inspector UI verification failed.')
+print('Live inspector query ID:', record['id'])
+print('Recorded top chunk ID shown:', expected)
+print('Squared L2 metric shown:', True)
+print('Streamlit exceptions:', len(app.exception))
+print('Streamlit errors:', len(app.error))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T04 final live inspector UI exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; the actual inspector displayed the final run's `SYN-mfa_clock_connectivity:0000` result and squared L2, with no Streamlit exceptions or errors.
+
+## 24. Run final dense, inspector, and UI regressions
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:CHAT_BASE_URL = 'http://127.0.0.1:1'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_dense_v1 test_dense_inspection test_rag test_ui test_developer -v; $code = $LASTEXITCODE; Write-Output ('T04 final regression suite exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 32 tests passed in 34.250 seconds. Full output was retained at `C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T04-final-test-output.txt`.
+
+## 25. Compile changed files
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; & (Join-Path $repo '.venv\Scripts\python.exe') -m compileall -q support\dense_v1.py support\developer.py scripts\inspect_dense_v1.py tests\test_dense_v1.py tests\test_dense_inspection.py tests\test_ui.py; $code = $LASTEXITCODE; Write-Output ('T04 compile validation exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0. Pylance also reported no syntax errors in the new dense implementation, inspection script, and developer UI.
+
+## 26. Verify final result mappings and shapes
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+import json
+import math
+from pathlib import Path
+
+root = Path.cwd()
+base = root.joinpath('corpus', 'v1')
+evidence = json.loads(root.joinpath('docs', 'T04-dense-inspection-final.json').read_text(encoding='utf-8'))
+inputs = json.loads(root.joinpath('corpus', 'dev', 'dense_inspection.json').read_text(encoding='utf-8'))
+manifest = json.loads(base.joinpath('manifest.json').read_text(encoding='utf-8'))
+chunks = {row['chunk_id']: row for row in (json.loads(line) for line in base.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines())}
+if len(evidence['queries']) != 5 or len(inputs['queries']) != 5 or len(chunks) != 30:
+    raise SystemExit('Unexpected development query or corpus count.')
+for item, source in zip(evidence['queries'], inputs['queries']):
+    if item['id'] != source['id'] or item['original_query'] != source['query'] or item['resolved_query'] is not None or len(item['results']) != 3:
+        raise SystemExit('Development evidence shape or query mapping is invalid.')
+    distances = []
+    for rank, result in enumerate(item['results'], 1):
+        chunk = chunks.get(result['chunk_id'])
+        distance = result['distance']
+        if not chunk or result['dense_rank'] != rank or result['metric'] != 'squared_l2' or result['corpus_hash'] != manifest['corpus_hash'] or result['doc_id'] != chunk['doc_id'] or result['source'] != chunk['source'] or result['title'] != chunk['title'] or result['text'] != chunk['text'] or not math.isfinite(distance) or distance < 0 or abs(result['score'] - 1.0 / (1.0 + distance)) > 1e-12:
+            raise SystemExit('A dense result does not match the recorded corpus and metric.')
+        distances.append(distance)
+    if distances != sorted(distances):
+        raise SystemExit('Dense distances are not in ascending rank order.')
+print('Development queries:', len(evidence['queries']))
+print('Verified result rows:', sum(len(item['results']) for item in evidence['queries']))
+print('All source mappings, ranks, distances and display scores verified:', True)
+print('Resolved queries applied:', 0)
+print('Corpus SHA-256:', manifest['corpus_hash'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T04 final evidence shape exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five queries and 15 rows matched the approved corpus, source mapping, ranks, distances, and display-score formula. No resolved queries were applied.
+
+## 27. Persist test evidence and inspect T04 file status
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $evidence = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T04-final-test-output.txt'; if (Test-Path -LiteralPath $evidence) { Write-Output 'Final test evidence destination already exists; no copy performed.'; exit 1 }; Copy-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\1793879558214-copilot-tool-output-3768-3dc5c358-a4fb-4747-80fc-46c4b76de0d1.txt' -Destination $evidence -ErrorAction Stop; Write-Output ('Final test output saved: ' + $evidence); git -C $repo status --short; $code = $LASTEXITCODE; Write-Output ('T04 worktree status exit: ' + $code); Write-Output ('Isolated dense index marker present: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t04-corpus-v1-chroma\dense-snapshot.json') -PathType Leaf)); Write-Output ('Final development results present: ' + (Test-Path -LiteralPath (Join-Path $repo 'docs\T04-dense-inspection-final.json') -PathType Leaf)); exit $code
+```
+
+Outcome: exit code 0; test output saved, worktree status returned successfully, and both the isolated index marker and final results existed.

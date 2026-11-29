@@ -1,0 +1,96 @@
+{
+  "purpose": "Exactly two user-authorized fictional tool-free draft checks; no retrieval or ticket submission.",
+  "created_at_utc": "2026-11-05T16:41:49+00:00",
+  "identity": {
+    "provider": "openai",
+    "provider_label": "API \u00b7 api.deepseek.com",
+    "model": "deepseek-flash"
+  },
+  "max_retries": 0,
+  "repair_attempts": 0,
+  "prompt_sha256": "29864eb22a4e84f2f595b64e89e5d6bb74b6e8c56def9635128b0ffa4939758a",
+  "cases": [
+    {
+      "id": "reported-platform-and-step",
+      "question": "In this fictional Demo Mail exercise, I am using Windows 11. I reopened Demo Mail, but my outgoing test message still shows paused.",
+      "sources": [
+        {
+          "evidence_id": "E1",
+          "text": "Newly authored fictional Demo Mail procedure: if a test message remains paused, record the displayed status and the application, platform, and actions the user actually reports for review. Do not disable controls or request message content.",
+          "reference": {
+            "corpus_version": "t10-fictional-v1",
+            "doc_id": "T10-demo-mail",
+            "chunk_id": "T10-demo-mail:0000"
+          }
+        }
+      ],
+      "attempted": true,
+      "result": {
+        "fields": {
+          "title": "Demo Mail outgoing test message remains paused after reopening",
+          "description": "Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.",
+          "platform": "Windows 11",
+          "steps_attempted": [
+            "I reopened Demo Mail"
+          ],
+          "missing_information": [
+            "Exact paused status text displayed",
+            "Any error message shown",
+            "Whether any other actions were taken after reopening Demo Mail"
+          ],
+          "evidence_ids": [
+            "E1"
+          ]
+        },
+        "raw_output": "{\"title\":\"Demo Mail outgoing test message remains paused after reopening\",\"description\":\"Fictional Demo Mail exercise on Windows 11. The user reopened Demo Mail, and their outgoing test message still shows paused. This is a simulated IT support request for review.\",\"platform\":\"Windows 11\",\"steps_attempted\":[\"I reopened Demo Mail\"],\"missing_information\":[\"Exact paused status text displayed\",\"Any error message shown\",\"Whether any other actions were taken after reopening Demo Mail\"],\"evidence_ids\":[\"E1\"]}",
+        "error_type": null,
+        "provider": "openai",
+        "provider_label": "API \u00b7 api.deepseek.com",
+        "model": "deepseek-flash"
+      },
+      "checks": {
+        "automated_not_fallback": true,
+        "expected_evidence": true,
+        "platform_known_or_explicitly_unknown": true,
+        "reported_steps_only": true,
+        "missing_information_visible": true
+      }
+    },
+    {
+      "id": "unknown-platform-no-attempts",
+      "question": "This is a fictional exercise: the office demo Wi-Fi is not connecting. I have not tried any fixes and I have not provided a device or platform.",
+      "sources": [],
+      "attempted": true,
+      "result": {
+        "fields": {
+          "title": "Demo Wi-Fi not connecting in office (simulated request)",
+          "description": "Draft simulated IT support request for a fictional exercise. The user reports that the office demo Wi-Fi is not connecting. The user states they have not tried any fixes and have not provided a device or platform. No troubleshooting has been performed, and no error details, device information, or scope of impact are known. A human should review and complete this draft before any action is taken.",
+          "platform": null,
+          "steps_attempted": [],
+          "missing_information": [
+            "Device type and operating system",
+            "Exact error message or symptom shown when attempting to connect",
+            "Which Wi-Fi network name (SSID) is involved",
+            "Whether other networks or devices connect successfully",
+            "When the problem started and whether it is recurring",
+            "Whether anyone else is affected"
+          ],
+          "evidence_ids": []
+        },
+        "raw_output": "{\n  \"title\": \"Demo Wi-Fi not connecting in office (simulated request)\",\n  \"description\": \"Draft simulated IT support request for a fictional exercise. The user reports that the office demo Wi-Fi is not connecting. The user states they have not tried any fixes and have not provided a device or platform. No troubleshooting has been performed, and no error details, device information, or scope of impact are known. A human should review and complete this draft before any action is taken.\",\n  \"platform\": null,\n  \"steps_attempted\": [],\n  \"missing_information\": [\n    \"Device type and operating system\",\n    \"Exact error message or symptom shown when attempting to connect\",\n    \"Which Wi-Fi network name (SSID) is involved\",\n    \"Whether other networks or devices connect successfully\",\n    \"When the problem started and whether it is recurring\",\n    \"Whether anyone else is affected\"\n  ],\n  \"evidence_ids\": []\n}",
+        "error_type": null,
+        "provider": "openai",
+        "provider_label": "API \u00b7 api.deepseek.com",
+        "model": "deepseek-flash"
+      },
+      "checks": {
+        "automated_not_fallback": true,
+        "expected_evidence": true,
+        "platform_known_or_explicitly_unknown": true,
+        "reported_steps_only": true,
+        "missing_information_visible": true
+      }
+    }
+  ],
+  "limitation": "Small generation-adherence sample, not factuality/entailment or other-provider certification."
+}

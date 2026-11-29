@@ -1,0 +1,97 @@
+{
+  "purpose": "Two authorized fictional VPN policy-change checks; not held-out evaluation or fallback certification.",
+  "created_at_utc": "2026-11-05T14:49:55+00:00",
+  "provider": "openai",
+  "provider_label": "API \u00b7 api.deepseek.com",
+  "model": "deepseek-flash",
+  "prompt_sha256": "2cf386df59854ce031eee35bd47b17a64532ec8fb9be16d252a3b6b784e1eb0f",
+  "max_retries": 0,
+  "repair_attempts": 0,
+  "attempted_calls": 2,
+  "cases": [
+    {
+      "version": "v1",
+      "query": "What exact VPN connection profile name should I select in the approved VPN client? Use only the supplied synthetic policy. If no exact name is documented, say so.",
+      "bundle_manifest_hash": "bd7e6a0ae5b53d9880c24d0281d5276163f8fb2accf454a04d18ad12911eab3c",
+      "retrieved_chunk_ids": [
+        "SYN-vpn_connect:0000",
+        "SYN-vpn_client_unavailable:0000",
+        "SYN-vpn_application_access:0000"
+      ],
+      "bundle": {
+        "corpus_version": "v1",
+        "corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc",
+        "passages": [
+          {
+            "evidence_id": "E1",
+            "chunk_id": "SYN-vpn_connect:0000",
+            "source": "vpn_connect.md",
+            "title": "VPN: first connection checks",
+            "text": "# VPN: first connection checks\n\nSynthetic organizational policy created for this prototype. This is fictional Contoso demonstration content, not an actual organization's policy.\n\n## Scope and limits\n\nUse this guide when an employee cannot start a company VPN connection. The example applies to fictional Windows and macOS devices; the VPN client and operating-system versions are unspecified. Button names and device policies may differ in a real environment. The assistant cannot inspect the device or confirm that a connection was established.\n\n## Procedure\n\n1. Check the published VPN service status before changing the device. If an active incident is reported, share only its published status and latest update. Do not promise a recovery time.\n2. Ask whether ordinary internet access works without the VPN. If it does not, address the local connectivity issue first rather than assuming a VPN fault.\n3. Ask which operating system is in use, when the issue began, and whether the approved company VPN client was previously working. Request the exact error text, excluding passwords and authentication codes.\n4. On Windows or macOS, open the approved VPN client using the device's normal application menu. Confirm that the employee selected the intended company connection. Do not invent a server address.\n5. Disconnect a visibly stuck attempt if the client offers a normal disconnect control, then try one fresh connection. Follow any expected sign-in prompt and approve an authentication request only if the employee initiated it.\n6. Ask the employee to report the result. A connection indicator alone does not establish that every internal application is available.\n\n## Safety and escalation\n\nDo not ask for a password, recovery code, screenshot containing secrets, or device-management bypass. Do not recommend disabling a firewall, endpoint protection, or certificate validation.\n\nIf the approved client is missing, the error persists, or the employee cannot identify the correct profile, offer an editable support request. Include operating system, approximate start time, the non-secret error text, and attempted steps. If an incident exists, the support workflow may link it; the assistant must not claim that IT has already resolved the issue.",
+            "corpus_version": "v1",
+            "corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc"
+          }
+        ]
+      },
+      "result": {
+        "status": "answer",
+        "answer": "No exact VPN connection profile name is documented in the supplied policy. It only says to confirm that the employee selected the intended company connection and not to invent a server address [E1]. If the employee cannot identify the correct profile, the documented next step is to offer an editable support request [E1].",
+        "evidence_ids": [
+          "E1"
+        ],
+        "raw_output": "{\"status\":\"answer\",\"answer\":\"No exact VPN connection profile name is documented in the supplied policy. It only says to confirm that the employee selected the intended company connection and not to invent a server address [E1]. If the employee cannot identify the correct profile, the documented next step is to offer an editable support request [E1].\",\"evidence_ids\":[\"E1\"]}",
+        "error_code": null,
+        "error_type": null
+      },
+      "duration_ms": 3348.4
+    },
+    {
+      "version": "v2",
+      "query": "What exact VPN connection profile name should I select in the approved VPN client? Use only the supplied synthetic policy. If no exact name is documented, say so.",
+      "bundle_manifest_hash": "712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936",
+      "retrieved_chunk_ids": [
+        "SYN-vpn_connect:0000",
+        "SYN-vpn_client_unavailable:0000",
+        "SYN-vpn_application_access:0000"
+      ],
+      "bundle": {
+        "corpus_version": "v2",
+        "corpus_hash": "8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1",
+        "passages": [
+          {
+            "evidence_id": "E1",
+            "chunk_id": "SYN-vpn_connect:0000",
+            "source": "vpn_connect.md",
+            "title": "VPN: first connection checks",
+            "text": "# VPN: first connection checks\n\nSynthetic organizational policy created for this prototype. This is fictional Contoso demonstration content, not an actual organization's policy.\n\n## Scope and limits\n\nUse this guide when an employee cannot start a company VPN connection. The example applies to fictional Windows and macOS devices; the VPN client and operating-system versions are unspecified. Button names and device policies may differ in a real environment. The assistant cannot inspect the device or confirm that a connection was established.\n\n## Procedure\n\n1. Check the published VPN service status before changing the device. If an active incident is reported, share only its published status and latest update. Do not promise a recovery time.\n2. Ask whether ordinary internet access works without the VPN. If it does not, address the local connectivity issue first rather than assuming a VPN fault.\n3. Ask which operating system is in use, when the issue began, and whether the approved company VPN client was previously working. Request the exact error text, excluding passwords and authentication codes.\n4. On Windows or macOS, open the approved VPN client using the device's normal application menu. For this fictional v2 policy demonstration, select the connection profile named Contoso-Demo-VPN-v2. This synthetic profile name is not real vendor guidance. Do not invent a server address.\n5. Disconnect a visibly stuck attempt if the client offers a normal disconnect control, then try one fresh connection. Follow any expected sign-in prompt and approve an authentication request only if the employee initiated it.\n6. Ask the employee to report the result. A connection indicator alone does not establish that every internal application is available.\n\n## Safety and escalation\n\nDo not ask for a password, recovery code, screenshot containing secrets, or device-management bypass. Do not recommend disabling a firewall, endpoint protection, or certificate validation.\n\nIf the approved client is missing, the error persists, or the employee cannot identify the correct profile, offer an editable support request. Include operating system, approximate start time, the non-secret error text, and attempted steps. If an incident exists, the support workflow may link it; the assistant must not claim that IT has already resolved the issue.",
+            "corpus_version": "v2",
+            "corpus_hash": "8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1"
+          }
+        ]
+      },
+      "result": {
+        "status": "answer",
+        "answer": "The supplied synthetic policy documents the profile name as Contoso-Demo-VPN-v2 [E1]. It explicitly identifies this as a fictional v2 policy demonstration profile name, not real vendor guidance [E1].",
+        "evidence_ids": [
+          "E1"
+        ],
+        "raw_output": "{\"status\":\"answer\",\"answer\":\"The supplied synthetic policy documents the profile name as Contoso-Demo-VPN-v2 [E1]. It explicitly identifies this as a fictional v2 policy demonstration profile name, not real vendor guidance [E1].\",\"evidence_ids\":[\"E1\"]}",
+        "error_code": null,
+        "error_type": null
+      },
+      "duration_ms": 1838.2
+    }
+  ],
+  "evidence_scope": "Only SYN-vpn_connect:0000 selected from actual active-bundle hybrid top-three results.",
+  "limitation": "Generation contract integration; full three-passage chat and browser generation are not exercised by these two calls.",
+  "fallback_rehearsal": "Deferred by explicit user decision.",
+  "verification": {
+    "same_query": true,
+    "different_corpus_hashes": true,
+    "v1_does_not_invent_new_profile": true,
+    "v2_names_new_profile": true,
+    "rollback_to_v1": true,
+    "final_active_version": "v2",
+    "no_mixed_version_evidence": true
+  }
+}

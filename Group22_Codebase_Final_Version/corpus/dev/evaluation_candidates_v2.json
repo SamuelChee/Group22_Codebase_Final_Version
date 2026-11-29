@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "set_id": "candidate-dev-v2-02",
+  "purpose": "T12 candidate development questions for human review; not a held-out test or approved benchmark.",
+  "corpus_version": "v2",
+  "corpus_hash": "8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1",
+  "bundle_manifest_hash": "712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936",
+  "questions": [
+    {
+      "question_id": "candidate-dev-01",
+      "category": "exact_identifier",
+      "query": "Which VPN connection profile should I select on my Windows laptop or Mac? Do I need to enter a server address?"
+    },
+    {
+      "question_id": "candidate-dev-02",
+      "category": "exact_identifier",
+      "query": "I'm seeing SYN-PRINT-02 and my print job is stuck in the queue. What can I check? Is that a printer error code?"
+    },
+    {
+      "question_id": "candidate-dev-03",
+      "category": "supported_procedure",
+      "query": "I just received an MFA approval request, but I wasn't signing in. What should I do, and what details should I report?"
+    },
+    {
+      "question_id": "candidate-dev-04",
+      "category": "supported_procedure",
+      "query": "My desktop email app and webmail both open, but the inboxes look different. How can I check what's going on?"
+    },
+    {
+      "question_id": "candidate-dev-05",
+      "category": "supported_procedure",
+      "query": "I've selected the office Wi-Fi, but the sign-in page isn't appearing. Another page showed a certificate warning. What should I do?"
+    },
+    {
+      "question_id": "candidate-dev-06",
+      "category": "platform_qualification",
+      "query": "I'm trying to sign in, but the MFA prompt is taking ages to reach my phone. Should I check the connection or clock settings? Where are those settings on Android or iPhone?"
+    },
+    {
+      "question_id": "candidate-dev-07",
+      "category": "supported_procedure",
+      "query": "If the service status page reports a VPN incident, what should I do? Should I keep reconnecting or reinstall the client?"
+    },
+    {
+      "question_id": "candidate-dev-08",
+      "category": "multiple_evidence",
+      "query": "Both office Wi-Fi and VPN say connected, but one internal app still won't open. Does connected mean all our apps should work? What should I report?"
+    },
+    {
+      "question_id": "candidate-dev-09",
+      "category": "ambiguous",
+      "query": "My email isn't working. Can you help?"
+    },
+    {
+      "question_id": "candidate-dev-10",
+      "category": "ambiguous",
+      "query": "There's an MFA approval prompt on my phone. Should I approve it?"
+    },
+    {
+      "question_id": "candidate-dev-11",
+      "category": "unsupported",
+      "query": "How do I get my office chair replaced, and who should I contact to order one?"
+    },
+    {
+      "question_id": "candidate-dev-12",
+      "category": "unsupported",
+      "query": "How much can I claim for a work meal, and where do I upload my receipt?"
+    }
+  ]
+}

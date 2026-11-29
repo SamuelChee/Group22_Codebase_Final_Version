@@ -1,0 +1,81 @@
+{
+  "checked_at_utc": "2026-11-05T14:49:33+00:00",
+  "original_v1_corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc",
+  "bundles": [
+    {
+      "version": "v1",
+      "manifest_hash": "bd7e6a0ae5b53d9880c24d0281d5276163f8fb2accf454a04d18ad12911eab3c",
+      "corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc",
+      "chunk_count": 30,
+      "checks": [
+        {
+          "retriever": "dense",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_application_access:0000"
+          ],
+          "same_version_and_hash": true
+        },
+        {
+          "retriever": "bm25",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_intermittent:0000"
+          ],
+          "same_version_and_hash": true
+        },
+        {
+          "retriever": "hybrid",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_application_access:0000"
+          ],
+          "same_version_and_hash": true
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "manifest_hash": "712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936",
+      "corpus_hash": "8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1",
+      "chunk_count": 30,
+      "checks": [
+        {
+          "retriever": "dense",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_application_access:0000"
+          ],
+          "same_version_and_hash": true
+        },
+        {
+          "retriever": "bm25",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_intermittent:0000"
+          ],
+          "same_version_and_hash": true
+        },
+        {
+          "retriever": "hybrid",
+          "chunk_ids": [
+            "SYN-vpn_connect:0000",
+            "SYN-vpn_client_unavailable:0000",
+            "SYN-vpn_application_access:0000"
+          ],
+          "same_version_and_hash": true
+        }
+      ]
+    }
+  ],
+  "changed_documents": [
+    "vpn_connect.md"
+  ],
+  "other_29_documents_byte_identical": true,
+  "original_v1_and_plan_unchanged": true
+}

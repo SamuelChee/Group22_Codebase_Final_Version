@@ -1,0 +1,25 @@
+{
+  "purpose": "Synthetic development-only retrieval inspection; no gold labels or benchmark scores.",
+  "queries": [
+    {
+      "id": "dense-dev-01",
+      "query": "I started signing in but my authentication prompt is missing. Could the phone connection or clock be involved?"
+    },
+    {
+      "id": "dense-dev-02",
+      "query": "There is a published VPN incident. What should I tell an employee before suggesting device changes?"
+    },
+    {
+      "id": "dense-dev-03",
+      "query": "My desktop email and approved webmail show different results. What can I compare without sharing messages?"
+    },
+    {
+      "id": "dense-dev-04",
+      "query": "Office Wi-Fi connects but the expected network sign-in page does not appear. What should I check safely?"
+    },
+    {
+      "id": "dense-dev-05",
+      "query": "My print job stays in the queue. How can I check my own job without affecting other people's jobs?"
+    }
+  ]
+}

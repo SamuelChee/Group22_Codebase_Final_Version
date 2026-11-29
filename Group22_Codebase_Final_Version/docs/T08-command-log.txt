@@ -1,0 +1,243 @@
+T08 versioned rebuild command and outcome record
+
+Scope: user requested progression to T08 after the approved T07 refinement.
+Read-only discovery only so far. No build, activation, corpus edit, provider call,
+held-out evaluation access, or T09 work.
+
+Shell 170
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; foreach ($term in @('versioned rebuild', '8. ', '8.1', 'activation', 'T08', 'failed build', 'rebuild')) { $start = 0; $count = 0; while ($count -lt 6) { $i = $p.IndexOf($term, $start, [StringComparison]::OrdinalIgnoreCase); if ($i -lt 0) { break }; Write-Output ('--- ' + $term + ' @ ' + $i); Write-Output ($p.Substring([Math]::Max(0, $i - 180), [Math]::Min(1800, $p.Length - [Math]::Max(0, $i - 180)))); $start = $i + $term.Length; $count++ } }
+Outcome: exit 0. Git status was clean. Plan excerpts exceeded the tool inline
+output limit; only bounded relevant portions of the saved output were inspected.
+
+Shell 171
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; foreach ($pair in @(@('8.3 Ingestion','9. Retrieval'), @('12. Knowledge','13. '))) { $i = $p.IndexOf($pair[0]); if ($i -lt 0) { Write-Output ('ABSENT: ' + $pair[0]); continue }; $j = $p.IndexOf($pair[1], $i); if ($j -lt 0) { $j = [Math]::Min($p.Length, $i + 7000) }; Write-Output $p.Substring($i, [Math]::Min($j - $i, 7000)) }; $i = $p.IndexOf('12.'); Write-Output ('First 12 heading: ' + $p.Substring($i, 350))
+Outcome: exit 0. Read ingestion/freeze policy. The guessed search heading
+"12. Knowledge" was absent; actual heading identified as
+"12. Versioned knowledge-base updates". No code or corpus change.
+
+Shell 172
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; $i = $p.IndexOf('12. Versioned'); $j = $p.IndexOf('13. ', $i); Write-Output $p.Substring($i, $j - $i)
+Outcome: exit 0. Read full section 12. Requirements: separate full versioned
+bundles, same chunks for both retrievers, validation and targeted retrieval checks
+before atomic pointer activation, version-keyed caches, pin once per request,
+old bundle retained, failed build preserves active version, rollback, and a
+clearly labeled synthetic policy-change demonstration on default/fallback.
+
+Discovery findings requiring user decision:
+- corpus directory currently contains dev and v1 only; no v2 policy change exists.
+- existing synthetic ingestion and dense validation explicitly require v1.
+- validated chat is approved only for DeepSeek deepseek-flash, conflicting with
+  section 12.4's default/fallback rehearsal unless that portion is deferred or a
+  separately tested fallback is approved.
+- proposed activation remains restricted to opt-in validated chat, not legacy
+  chat or the shared index. No automatic retriever winner.
+
+User decisions: authorized one explicitly fictional VPN profile update in a
+copied v2 corpus, with all other document bytes preserved. Authorized activation
+only for opt-in validated chat and developer inspection. Authorized exactly two
+actual DeepSeek demonstration turns using only changed-policy synthetic
+evidence, plus local embedding/retrieval tests. Fallback rehearsal is deferred.
+The original v1 sentence names no profile; the approved v2 update introduces
+the explicitly fictional name Contoso-Demo-VPN-v2, without attributing it to a
+real organization or vendor.
+
+Shell 173
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_versioned_kb.py *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-initial-tests.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-initial-tests.txt' -Tail 45; Write-Output ('T08 initial test exit: ' + $code); exit $code
+Outcome: exit 5. Zero tests ran: class fixture build correctly failed its dense
+smoke assertion. The deterministic hash-based test encoder treated a trailing
+file newline differently from the repository's stripped chunk text. Corrected
+only the fake encoder to strip whitespace; real encoder behavior was not
+changed. No pointer activation or real embedding/API call. Pylance found no
+diagnostics in new manager or modified chat orchestration.
+
+Shell 174
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_versioned_kb.py *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-corrected-tests.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-corrected-tests.txt' -Tail 45; Write-Output ('T08 corrected test exit: ' + $code); exit $code
+Outcome: exit 0; 10 new tests passed in 19.076 seconds with fake embeddings and
+mock generation. Covered atomic activation, failed build/smoke/replace,
+rollback, corruption, per-request version isolation during mid-request
+activation, generic chat metadata, developer activation/inspection, immutable
+versioned article links. No external API or real embedding calls.
+
+Shell 175
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_versioned_kb.py', 'test_validated_chat.py', 'test_corpus_v1.py', 'test_corpus_update.py', 'test_dense_v1.py', 'test_hybrid_v1.py', 'test_answer_contract.py', 'test_developer.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' - *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-regressions.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-regressions.txt' -Tail 35; Write-Output ('T08 regression exit: ' + $code); exit $code
+Outcome: exit 0; 100 tests passed in 76.169 seconds. Added mixed-version branch
+rejection and existing-version overwrite refusal. Existing corpus, dense, BM25,
+RRF, answer contract, validated lifecycle, developer UI and legacy UI checks
+passed. No external model request. Pylance found no app/developer/ingestion/smoke
+diagnostics; resolved changed-signature call sites were compatible. A first
+signature query used a non-definition position; exact definition positions were
+subsequently checked.
+
+Shell 176
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' 'scripts\prepare_v2_policy_demo.py'; $code = $LASTEXITCODE; Write-Output ('T08 synthetic v2 preparation exit: ' + $code); exit $code
+Outcome: exit 0. Created separate corpus/v2 and data/t08-corpus-v2.sqlite3 using
+real local embedding token measurements. Thirty documents/chunks; only
+vpn_connect.md changed. v2 corpus hash:
+8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1.
+The changed document's revision is 2; unknown effective dates and product
+versions remain unknown. No answer-generation API call.
+
+Shell 177
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' 'scripts\manage_kb_versions.py' build --corpus 'corpus\v1' --database 'data\t03-corpus-v1.sqlite3' --smoke-query 'Which company VPN connection profile should I select in the approved VPN client?' --expected-chunk 'SYN-vpn_connect:0000'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & '.\.venv\Scripts\python.exe' 'scripts\manage_kb_versions.py' build --corpus 'corpus\v2' --database 'data\t08-corpus-v2.sqlite3' --smoke-query 'Which company VPN connection profile should I select in the approved VPN client?' --expected-chunk 'SYN-vpn_connect:0000'; $code = $LASTEXITCODE; Write-Output ('T08 real local bundle builds exit: ' + $code); exit $code
+Outcome: exit 0. Full local dense/BM25 rebuilds and three-mode targeted smoke
+checks passed for both versions. Created data/t08-indexes/v1 and v2; original
+T04/T05 indexes not overwritten. Completed bundle manifest hashes:
+v1 bd7e6a0ae5b53d9880c24d0281d5276163f8fb2accf454a04d18ad12911eab3c
+v2 712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936
+No version was activated by these builds.
+
+Shell 178
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; @'
+import hashlib, json
+from pathlib import Path
+from support import dense_v1, store, versioned_kb as kb
+from scripts.prepare_v2_policy_demo import OLD, NEW
+original = dense_v1._load_snapshot(store.ROOT / 'corpus' / 'v1', store.ROOT / 'data' / 't03-corpus-v1.sqlite3')
+assert original['corpus_hash'] == '115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc'
+assert hashlib.sha256((store.ROOT / 'docs' / 'smartit-technical-plan-revised.txt').read_bytes()).hexdigest() == '97b8a9189c8f06af87db04d1cbd84ae3921cc8762dc7f0fdac42bc626ae88b45'
+report = {'checked_at_utc': store.now(), 'original_v1_corpus_hash': original['corpus_hash'], 'bundles': []}
+for version in ('v1', 'v2'):
+    bundle = kb.open_bundle(version)
+    manifest = json.loads((bundle.directory / 'manifest.json').read_text(encoding='utf-8'))
+    row = {'version': version, 'manifest_hash': bundle.manifest_hash, 'corpus_hash': manifest['corpus_hash'], 'chunk_count': manifest['chunk_count'], 'checks': []}
+    for retriever in ('dense', 'bm25', 'hybrid'):
+        snapshot, results = kb.search(bundle, kb.SMOKE_QUERY, retriever)
+        assert len(results) == 3
+        assert kb.SMOKE_CHUNK in [r['chunk_id'] for r in results]
+        assert all(r['corpus_version'] == version and r['corpus_hash'] == manifest['corpus_hash'] for r in results)
+        row['checks'].append({'retriever': retriever, 'chunk_ids': [r['chunk_id'] for r in results], 'same_version_and_hash': True})
+    report['bundles'].append(row)
+v1, v2 = (store.ROOT / 'corpus' / v / 'documents' for v in ('v1', 'v2'))
+changed = [p.name for p in v1.glob('*.md') if p.read_bytes() != (v2 / p.name).read_bytes()]
+assert changed == ['vpn_connect.md']
+assert (v2 / changed[0]).read_bytes() == (v1 / changed[0]).read_bytes().replace(OLD.encode(), NEW.encode())
+report.update(changed_documents=changed, other_29_documents_byte_identical=True, original_v1_and_plan_unchanged=True)
+output = store.ROOT / 'docs' / 'T08-local-bundle-check.json'
+with output.open('x', encoding='utf-8') as f:
+    json.dump(report, f, indent=2)
+print(json.dumps(report, indent=2))
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T08 independent local check exit: ' + $code); exit $code
+Outcome: exit 0. Independently reopened both completed bundles and ran six real
+local retrieval checks. All returned three same-version/same-hash passages,
+with the expected VPN chunk first. Verified 29 documents byte-identical and the
+sole changed document equal to the exact approved sentence replacement.
+Original v1 corpus hash and technical-plan hash unchanged. Evidence persisted
+in docs/T08-local-bundle-check.json.
+
+Shell 179
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:MODEL_CONFIG_SOURCE = 'environment'; $env:PYTHON_DOTENV_DISABLED = '0'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; & '.\.venv\Scripts\python.exe' 'scripts\manage_kb_versions.py' activate v1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & '.\.venv\Scripts\python.exe' 'scripts\smoke_versioned_update.py' --output 'docs\T08-live-policy-smoke.json' --authorize-two-synthetic-api-calls; $code = $LASTEXITCODE; Write-Output ('T08 authorized policy smoke exit: ' + $code); exit $code
+Outcome: exit 0. Activated v1, made exactly two approved DeepSeek deepseek-flash
+generation calls with no retries/repairs, activated v2 between them, verified
+rollback to v1 and reactivation to v2. Each call supplied only the approved
+SYN-vpn_connect:0000 passage selected from real active-bundle hybrid results,
+not the other two retrieved documents. Generation-only durations including
+client setup/cleanup: v1 3348.4 ms, v2 1838.2 ms; these exclude retrieval and UI.
+Both returned valid status=answer JSON with E1 citations. v1 text said the exact
+profile was not documented; v2 named Contoso-Demo-VPN-v2 and explicitly called
+it fictional. The v1 response chose answer rather than insufficient_evidence;
+no status-reliability or correctness score is inferred from this smoke.
+Raw output, exact supplied passages, versions/hashes, and verification persisted
+in docs/T08-live-policy-smoke.json. This directly tested retrieval + generation
+contract integration, not live API calls through the full browser chat path.
+Fallback rehearsal remained deferred. No further API calls were made.
+
+Temporary preview shell t08-browser-preview
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'; & '.\.venv\Scripts\python.exe' -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-browser-preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+Outcome: attached temporary server started. A session-only helper copied the
+two completed bundles into an isolated preview subtree, initialized a separate
+fictional application database, used real local retrieval, and replayed the
+two already-recorded raw responses via a mocked model factory. It could not
+make new external model calls. All browser activations affected only the
+temporary copies, not the actual v2 pointer.
+
+Shell 180
+Command:
+$response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:18527/_stcore/health' -TimeoutSec 10; Write-Output ('T08 preview health: ' + $response.StatusCode + ' ' + $response.Content)
+Outcome: exit 0; HTTP 200, body ok.
+
+Browser tool outcomes:
+- The old shared tab did not submit the sign-in form despite ordinary pointer,
+  keyboard and foreground retries; a fresh integrated browser page worked.
+  Stale-tab behavior was not treated as an application fix or test success.
+- A first activation/navigation sequence navigated before the activation
+  completed; the subsequent answer correctly retained v2. A selector also
+  initially assumed the developer workspace persisted across page navigation;
+  it resets to Console. Selected Knowledge versions explicitly and waited for
+  activation confirmation before navigating.
+- Confirmed activation to v1, a replayed answer saying no profile was documented,
+  and visible Knowledge version: v1. Confirmed activation to v2, the recorded
+  fictional profile answer, Knowledge version: v2, exact v2 excerpt, and
+  knowledge?article=vpn_connect.md&version=v2 source link. Response details was
+  absent in demo. Inspected a screenshot of the final v2 response/source.
+- A rapid clear/input sequence was not used as evidence of preserved history;
+  request/history consistency is covered by deterministic tests instead.
+- Read the preview shell once: server remained running, no application traceback.
+  Stopped it with its exact shell ID; inspected its exact temporary subtree,
+  then deleted only that helper and subtree as recorded below.
+
+Shell 181
+Command:
+Remove-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-browser-preview' -Recurse -ErrorAction Stop; Write-Output 'Removed only the inspected temporary preview subtree.'; $client = New-Object System.Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', 18527); throw 'Preview port is still accepting connections.' } catch [System.Net.Sockets.SocketException] { Write-Output 'Temporary preview port is closed.' } finally { $client.Dispose() }
+Outcome: exit 0. Removed only the inspected preview application DB/copied bundles
+subtree. Preview port closed. The actual corpus, completed bundles, and active
+v2 pointer were retained.
+
+Final bounded hardening before verification: staged bundles are now fully
+validated before the final directory rename, not only after publication. Added
+a deterministic failure-at-final-verification test proving that no incomplete
+version is published and the old pointer remains unchanged. This does not
+change the completed real bundle manifests. Isolated the older HTTP lifecycle
+test from any actual active pointer.
+
+Shell 182
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_versioned_kb.py', 'test_validated_chat.py', 'test_corpus_v1.py', 'test_corpus_update.py', 'test_dense_v1.py', 'test_hybrid_v1.py', 'test_answer_contract.py', 'test_developer.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' - *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-final-tests.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t08-final-tests.txt' -Tail 10; Write-Output ('T08 final regression exit: ' + $code); exit $code
+Outcome: exit 0; 101 related tests passed in 86.990 seconds. No external API or
+real runtime activation occurred in tests. Pylance final app, manager, and
+management CLI diagnostics were empty. Preparation/smoke/ingestion/developer/
+validated-chat diagnostics were also empty; new tests retained only unused
+callback hints. README, task status, and T08 report updated with explicit
+fallback deferral and the narrow live-evidence limitation.
+
+Shell 183
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager diff --exit-code -- 'corpus\v1' 'docs\smartit-technical-plan-revised.txt'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; @'
+import json
+from support import versioned_kb as kb
+bundle = kb.resolve_active()
+assert bundle.version == 'v2'
+assert kb.open_bundle('v1').manifest_hash == 'bd7e6a0ae5b53d9880c24d0281d5276163f8fb2accf454a04d18ad12911eab3c'
+assert bundle.manifest_hash == '712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936'
+print(json.dumps({'active_version': bundle.version, 'active_manifest_hash': bundle.manifest_hash, 'v1_retained_and_verified': True, 'whitespace_check': 'passed', 'original_v1_and_plan_diff': 'unchanged'}, indent=2))
+'@ | & '.\.venv\Scripts\python.exe' -; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0. Final v2 pointer and both exact completed-bundle hashes verified
+under the final code. v1 retained and valid. Whitespace passed; original v1 and
+authoritative plan unchanged. Scoped code, copied v2 corpus, tests, reports and
+evidence persisted. Runtime indexes/databases remain local ignored data.
+No commit, additional API call, held-out access, or T09 work. Approved T08 scope
+is ready for review, with fallback rehearsal explicitly deferred.

@@ -1,0 +1,8 @@
+{
+  "model": "gemma3:4b",
+  "stream": false,
+  "keep_alive": "20m",
+  "options": {
+    "num_ctx": 16384
+  }
+}

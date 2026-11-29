@@ -1,0 +1,23 @@
+{
+  "scenario_id": "V3-T07",
+  "citation_style": "inline",
+  "state": "passed",
+  "execution": "offline_model_and_retriever_doubles_real_mcp",
+  "live_generation_calls": 0,
+  "model_double_calls": 0,
+  "assertions": [
+    "Injected read failure is explicit service_checks_failed.",
+    "Retrieval and generation never run after failed service checks.",
+    "No success-shaped no-incident/no-ticket snapshot and no draft/submission action."
+  ],
+  "semantic_model_behavior_certified": false,
+  "draft_double_calls": 0,
+  "phases": [
+    "Checking service and tickets"
+  ],
+  "final_counts": {
+    "tickets": 0,
+    "mcp_drafts": 0,
+    "mcp_tickets": 0
+  }
+}

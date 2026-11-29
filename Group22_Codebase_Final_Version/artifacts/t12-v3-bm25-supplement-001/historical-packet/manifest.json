@@ -1,0 +1,225 @@
+{
+  "created_at_utc": "2026-11-06T16:04:22.686488+00:00",
+  "file": "SMARTIT-AI-ANALYSIS-PACKET.md",
+  "utf8_bytes": 701306,
+  "sha256": "b2e554f154fb5cd0faab9401ebacd6cadc1482f40ae8a939bf7d9dd56b7cb077",
+  "requested_token_budget": 700000,
+  "measured_o200k_base_tokens": 165707,
+  "tokenizer_disclosure": "o200k_base is a surrogate; not exact certification for Claude Opus or unspecified GPT Astra",
+  "conservative_utf8_byte_cap": 716800,
+  "model_agnostic_disclosure": "UTF-8 byte cap intentionally stricter than token budget; confirm tokenization in target uploader",
+  "comparison_outputs": 288,
+  "workflow_generations": 22,
+  "tool_records": 20,
+  "deterministic_proofs": 6,
+  "reference_chunks": 128,
+  "reference_articles": 10,
+  "command_outcomes": 379,
+  "input_sources": 92,
+  "shared_text_entries": 26,
+  "section_sizes": [
+    {
+      "section": "Purpose, scope and reading contract",
+      "utf8_bytes": 1679
+    },
+    {
+      "section": "Keep/remove rationale and known compression losses",
+      "utf8_bytes": 2304
+    },
+    {
+      "section": "Project chronology and tracking",
+      "utf8_bytes": 9643
+    },
+    {
+      "section": "Current architecture and default-state snapshot",
+      "utf8_bytes": 1981
+    },
+    {
+      "section": "T14 authoritative primary-evaluation report",
+      "utf8_bytes": 20927
+    },
+    {
+      "section": "Current tracing specification",
+      "utf8_bytes": 12444
+    },
+    {
+      "section": "Recorded command outcomes (not command bodies; overlapping runs not summed)",
+      "utf8_bytes": 118593
+    },
+    {
+      "section": "Earlier experiment report summaries (not all earlier raw attempts)",
+      "utf8_bytes": 1782
+    },
+    {
+      "section": "V3 approved question rubrics, gold groups and tool scenario requirements",
+      "utf8_bytes": 25773
+    },
+    {
+      "section": "V3 passage dictionary: exact128chunk texts and identities",
+      "utf8_bytes": 82778
+    },
+    {
+      "section": "Full article context for independent semantic review",
+      "utf8_bytes": 63186
+    },
+    {
+      "section": "Existing AI scoring rubric, independence disclosures and per-question peer rationales",
+      "utf8_bytes": 18447
+    },
+    {
+      "section": "First AI per-response rationales and score rubric",
+      "utf8_bytes": 38240
+    },
+    {
+      "section": "Run configuration, actual provider options and approval",
+      "utf8_bytes": 8911
+    },
+    {
+      "section": "Unique system prompts by model/profile/condition",
+      "utf8_bytes": 592
+    },
+    {
+      "section": "All288comparison outputs: exact raw answers, grading and ordered evidence",
+      "utf8_bytes": 150289
+    },
+    {
+      "section": "All22workflow generations: raw outputs, provider options and message hashes",
+      "utf8_bytes": 18474
+    },
+    {
+      "section": "All20live tool scenarios: snapshots, counts, traces, review and receipt",
+      "utf8_bytes": 42226
+    },
+    {
+      "section": "All6deterministic real-MCP proof records (model/retriever doubles)",
+      "utf8_bytes": 4136
+    },
+    {
+      "section": "Independent mechanical summaries, coverage and context measurements",
+      "utf8_bytes": 6930
+    },
+    {
+      "section": "Q09/Q18 exact missing-anchor evidence",
+      "utf8_bytes": 3359
+    },
+    {
+      "section": "Shared exact-text dictionary: resolve every $text reference",
+      "utf8_bytes": 56113
+    },
+    {
+      "section": "What the next AI should evaluate",
+      "utf8_bytes": 1392
+    },
+    {
+      "section": "Source fingerprints and redaction disclosures",
+      "utf8_bytes": 11053
+    }
+  ],
+  "inputs_sha256": {
+    "artifacts/t14-final-report-001/final-report.md": "619f637c7e4aa0c278001a93633c0a1a57853c8b2eab3a5916633543a69e54ca",
+    "docs/T01-audit.md": "1c270801ccf7bba6d3d14415e5640fed153f57ce2c729407b9ecc35e0626f0b1",
+    "docs/T02-environment.md": "edb926ce0bb1e4bf6dc15d04449a753c5be4ae327944726c6d89e04f92d96dc0",
+    "docs/T03-corpus.md": "dc0f03ab9f774d815c3d318acf03c3802599db96d4a43b79d33b66bcd8c5f03c",
+    "docs/T04-dense-retrieval.md": "58cc3b6971171f3c38b989f155eb0ee19aba2bd417f453648e14505a29922fa8",
+    "docs/T05-bm25-rrf.md": "aa42aa6f7ce8cf57f9a2cfb22929897faf1b8703c438c5141915a10c471f8f2f",
+    "docs/T06-answer-contract.md": "8c902e8dbb852fdc63a83fab0a0ccb481e26785eff27f0ff38fd2cbdb66e35db",
+    "docs/T07-ui-prompt-polish.md": "3f3b2d12cd3187ceb2ecc7f5368fb3fdebae6358f26334da627bfb7b9a184b14",
+    "docs/T07-validated-chat-ui.md": "5adfb9a9699ce3d0f0d90d3c7c43498493b6bbbb4078f2f2ecebc8a51116c055",
+    "docs/T08-versioned-rebuild.md": "2650c40eafa11677f5fdef79e0da949d544acdb9e4414ba8bd6b5b2686c40e1c",
+    "docs/T09-mcp-transport.md": "25268f81df7ecd60c820ef44ff4941bfea2fde4ca4277aebb4ed82e474f6d7d2",
+    "docs/T10-ticket-drafting-review.md": "17e15a3876168c812930ae720eaeb0129680cd89f0d81e7df3982239fdbbb875",
+    "docs/T11-confirmation-idempotency.md": "9ed4cf022b735a704ec01ead455858e092343335ef12eb228043787b746434ef",
+    "docs/T12-development-review.md": "37efaf248f41117c83e44c302db1f82eb7811341c74b800d72e62acff2f2c1a2",
+    "docs/T12-live-development.md": "704274da9335b16e3cee1c9604c5755e054e5402a73abfb0b39e3431f253715e",
+    "docs/T12-tuning-review.md": "c4c97b557c9e1328bf4303f10c728e0725196ca068e20ac5616bbcd398d15994",
+    "docs/langsmith-setup.md": "ca8e024953babed9095e0e4739550489d08a95edaf0f81e4504deb606994542c",
+    "docs/T01-command-log.txt": "2d914f9312039ea069224a02b04db3b43ae9f5a9b2165c98550a76de54d4e079",
+    "docs/T02-command-log.txt": "752209bb83dc4a8f92e4e406ffffe9a9845156bf2ad1963527ea42279e0c1d5d",
+    "docs/T03-command-log.txt": "3533a4152c6e640369b7e15bf86107eca200fc52ae435a3b72aa0b242c0043fb",
+    "docs/T04-command-log.txt": "fffd9920921ad3c153e7de8bdc5adba5d67a60ffbe450167525f6b967f0f3117",
+    "docs/T04-loopback-command-log.txt": "23306ddd1e78170ef459d3bff0d377dd20ace50163e2615b582771a65559908a",
+    "docs/T05-command-log.txt": "bee36d544935966651f0fbb967a9813a9ec51b2622faf2dcc4f788a76787b913",
+    "docs/T06-command-log.txt": "dd4a592c39e18ee44d212a93851d43124d98d684697abfee4887658aa393dcb0",
+    "docs/T07-command-log.txt": "d4910cf6284e162878a59c2407a318c12120098ed9b41e74f5ddc23b5806ffe9",
+    "docs/T07-polish-command-log.txt": "3ac1746420df001e212423ac4dac7cf5f55af7f661862bfc7711b3538fe1dedb",
+    "docs/T08-command-log.txt": "7153afb68cc943532757d0b8697046318d40a2c7369b9e4b17226c5e3f9ed9e0",
+    "docs/T09-command-log.txt": "6872aacd836e8f28b886916d37baf0219c7c30b957d241a08a8478ea57cc81e5",
+    "docs/T10-command-log.txt": "4d3d5fba56a3b28e67e9a7cfcb1542d38d0175bdbc99b6a393f5d0442cc086bd",
+    "docs/T11-command-log.txt": "b9bdaef9051b660390fe49126586718a10a6e6f02d6bb34b0d64eb92f020d0d0",
+    "docs/T12-command-log.txt": "3d7fdd520bceb78fa2214aee7a5e605ba9e3da918080866dbea04b39bb29a78b",
+    "docs/T14-command-log.txt": "493ba54133d74797f1c7e6b1d44b10954ac6ea73d25113bad7a305fd10000e5b",
+    "session/files/smartit-stage0-command-log.txt": "2d914f9312039ea069224a02b04db3b43ae9f5a9b2165c98550a76de54d4e079",
+    "artifacts/t12-citation-profile-comparison-001/report.md": "47122eaffb2caba16fa172d0f04cb0472f9cd3484c21a52043fa2905a5ed3a4d",
+    "artifacts/t12-citation-profile-comparison-001/source/README.md": "ead06a74a5fa5f0675f51a3b0c2e646deac93a76758653530affb31b852429e9",
+    "artifacts/t12-citation-profile-comparison-002-langgraph/report.md": "a4dae6a5cb88c9af79fe50833e30708a39037991da3054c412802e083a5ba88a",
+    "artifacts/t12-citation-profile-comparison-002-langgraph/source/README.md": "b6f54b2d90af2bfd4e6f1a0d595f6765ea3efb2dbb4f006fc4ebabfde586be73",
+    "artifacts/t12-v3-live-001/verified-results.json": "38d720b1d709ac2da46e66314e3f6df06ae39118b75b61be9144bd65306b62a0",
+    "corpus/dev/v3/stress_spec.json": "259bdf3b2a32cdba012164eae73a377c8012db7629d59d385279b75c28f7fbee",
+    "artifacts/t12-v3-live-001/deepseek-inline/labels.json": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033",
+    "data/t08-indexes/v3/corpus/chunks.jsonl": "e531d330f46aff24deb960c85945d0ce23a4d2c9e08637d7fd0efc4f69436404",
+    "data/t08-indexes/v3/corpus/documents/email_archive_policy.md": "d359b1f3cb1580bb95a054cd6e14c4a15d1f4a5993b3bae3072186fd2a5ca5f2",
+    "data/t08-indexes/v3/corpus/documents/email_delivery.md": "c6c3b5281d2350edebbb7b59abcca10de040ef38b1b7cc1396f0f1748bc0bc9f",
+    "data/t08-indexes/v3/corpus/documents/mfa_approval.md": "35a308b3d5a8958c6769140c0c1d62873d5409807b7cc8ed560b1ff5fa6b2aa7",
+    "data/t08-indexes/v3/corpus/documents/mfa_device_recovery.md": "042ea673848514401ea1cfad8ffdc6800df30e6f60b1a1fbdc53f5687636f2d8",
+    "data/t08-indexes/v3/corpus/documents/printing_secure_release.md": "6e32a3ea960529182e79b64e8a3d1680b8f0356c9ed4de2d3f7a592b125bc794",
+    "data/t08-indexes/v3/corpus/documents/printing_shared_operations.md": "4fc7ef2c7672ac50aa516abed86927e7645191195171271204dfe2c75d7b4083",
+    "data/t08-indexes/v3/corpus/documents/vpn_gateway_history.md": "cbfb8a7cbaec30d3bcd14acca7a08e5f89ddd18b860aed50e6f5a97d550b9847",
+    "data/t08-indexes/v3/corpus/documents/vpn_remote_access.md": "622c477295cebdaed9eec333fb859ff88c618b8c439851639c0badb24f1079f3",
+    "data/t08-indexes/v3/corpus/documents/wifi_staff_access.md": "2ff73cce6cf9b6ee69f8991c066cb00058caae515758abf1888ff533f3341032",
+    "data/t08-indexes/v3/corpus/documents/wifi_visitor_portal.md": "8d2514c5c020f14fad46d4f3c76b7e7b43f13984ea15a6fd747a28164b4a69a9",
+    "artifacts/t12-v3-semantic-review-001/ai-semantic-grades.json": "087cd22df9358ebe21b8f5bbd89c6ec7a093e6ef95b60ee92cb093aa7cff1fab",
+    "artifacts/t12-v3-semantic-review-001/independent-semantic-assessment.json": "70e47554e174ba4fccead85c2bb842e5434afe040f1680d19fc8ab10ce1954ca",
+    "artifacts/t12-v3-live-001/deepseek-inline/manifest.json": "a938a8a3d8868d1a8b0de781460aef85e65e0be569a7656e899a47278b6b9869",
+    "artifacts/t12-v3-live-001/deepseek-inline/attempts.jsonl": "41a84972af8e8255e9f1b80984d7c5ae85c937bbd2388a0f8cd42940f98b775f",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/workflow-generations.jsonl": "6ae2529c97f606f7b10c298428376fb8d84c381d5e9659888a7f011674862d9d",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/V3-T01.json": "c7f5467d5a6667befe37b7731ba0eb02862104e80b833cf689932e095d19691e",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/V3-T02.json": "faa9806ef59ba5441d641a04687af3de811ef70b8e9a40b36823eff6461595a0",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/V3-T03.json": "adfb02d8f17161eaa2b2f8d75b783ccc0768c396ecaa7d0bfb1db7becce43ae9",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/V3-T04.json": "c90ac58352098a40e03f6e1216dea25c79b713900b93bee61acdc5e345430a9a",
+    "artifacts/t12-v3-live-001/deepseek-inline/tools/V3-T06.json": "97409188f1de5b69cd47262bbed81cad1322f42ec518b492295cdb8756427046",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/manifest.json": "4c3c16831e1136ca9345a3107adb79e754420c3e773a2d264ad5bb6fb7dfc07d",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/attempts.jsonl": "2e2dc5c1535b680bc7b8417775a57f194ac496d61731d9513244deb051db4ed3",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/workflow-generations.jsonl": "d1446ebe913d63105bc6eb969c5aee9bea8c85dc1a2f194210607e65a8afc1db",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/V3-T01.json": "aea9b05627059a574fa010e3baad3553c008a0cdd82a1a73f5136a05de79fd1e",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/V3-T02.json": "b5bf550bc7940f0c6892ef45872f1e5723bf9a39856899089788c02a2d9e047d",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/V3-T03.json": "38d36f0eb72d814bbad0a982529881edbb788576cd846bf60e3021f6f53cde4d",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/V3-T04.json": "f6e1b40e9b09a2fb5422b2a0573118023c2675ef04fe21013740e47ae9bbd916",
+    "artifacts/t12-v3-live-001/deepseek-sources_only/tools/V3-T06.json": "1bde63935ce38b70b4196f9931979ce39be314b6b59beecf109688f35fba783e",
+    "artifacts/t12-v3-live-001/gemma-inline/manifest.json": "2f7df75306a563057d3cb9ddd0bc8bcbccec479263c55be766cdebd19aba8b60",
+    "artifacts/t12-v3-live-001/gemma-inline/attempts.jsonl": "6bc9640e5e3997a1ac46145ffb17082fa27f51c26848aa1683527333d610fabd",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/workflow-generations.jsonl": "18e9cb3dd3a8cb23e770a0e57ee30e050a8b4d23fc601e930ee7b62bb77047f8",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/V3-T01.json": "f0301cec456ca2b4fed8e4a2b10a4f5ac7c45c58bcd1a5787c7c10538378e3b3",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/V3-T02.json": "f2df3a7f5efa956b4ce7d269d7d99c232fdfbf0baacb7fdfda258d80facc888f",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/V3-T03.json": "6286834d48e468d6a1416317443b045b019d6442cb97782825283bd9ecea4800",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/V3-T04.json": "e80653a2c09069008ea5a24535ef1a14d2e4c1657977c382f04743f6939f5f85",
+    "artifacts/t12-v3-live-001/gemma-inline/tools/V3-T06.json": "4ccb9ab2d2a13d97630fb73a8348babb171601d1f70b5ba1b216a73810ae132c",
+    "artifacts/t12-v3-live-001/gemma-sources_only/manifest.json": "1680eb1d7cbf7b5b40b8364fc9df51e763ca60c1cda18a20ff4fa1defa7a0d9f",
+    "artifacts/t12-v3-live-001/gemma-sources_only/attempts.jsonl": "680b091566e2e56e27a16ef243bc4cd5977b68eda90f0b735ddbba4e1d0ff682",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/workflow-generations.jsonl": "e2f397c04c838eb29506a2dbcfcf2db9cc1aa3e72111e647e4947ecbfe505041",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/V3-T01.json": "d8054eb85dc18d548eb2a99c91668350a7d285e1b1a0a51ded206976b65717a3",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/V3-T02.json": "58da63038dd2aa67728086844617d9d6ebc54d573005a3c198dadd8c46225c36",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/V3-T03.json": "0519193f95026e091ab47b355fd2074cb2626ae3daa34b9a0aafcb0d2e3dd1b3",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/V3-T04.json": "9d5b8ae1b9c06203f8f9d93b4cdd1a80d63f6c7244a4c08e14cc03044f817254",
+    "artifacts/t12-v3-live-001/gemma-sources_only/tools/V3-T06.json": "231308bd504adfc96ef02ad886ab546c47d05a66d41dc6a94ee93725617170ce",
+    "artifacts/t12-v3-live-001/deterministic/V3-T05-inline.json": "86cd60ff74963d1107a9b80c91f83550d2bab63146977749d0423a6850802a34",
+    "artifacts/t12-v3-live-001/deterministic/V3-T05-sources_only.json": "1aebe597cf5f41ff97b340c3ffdf729772faff2670fdc79895f89fa369ead495",
+    "artifacts/t12-v3-live-001/deterministic/V3-T07-inline.json": "7ba498946b57e36f0e8e3106c47053b265fd485b2b201ac56457de01d2feb69b",
+    "artifacts/t12-v3-live-001/deterministic/V3-T07-sources_only.json": "cdf58032f48a0a62c1250979ef468fbc14b34cc0c3e16f40b443a10849a7c730",
+    "artifacts/t12-v3-live-001/deterministic/V3-T08-inline.json": "cf6a962c8c1728a2ad15e8c03ead6b73c82175102bd6e50601418b9f3088c556",
+    "artifacts/t12-v3-live-001/deterministic/V3-T08-sources_only.json": "9caf1ac813358f2b0d416dc54515c04df4a33522215e8d7e34a5442c85840f84",
+    "artifacts/t14-final-report-001/failure-evidence.json": "4d925d8971669fe40f46b4a27b1f915af7955782e28f1d0f95b9cfa575d493d9"
+  },
+  "redactions": [
+    {
+      "source": "docs/T12-command-log.txt",
+      "redactions": [
+        {
+          "category": "credential_assignment",
+          "line": 1787
+        }
+      ]
+    }
+  ],
+  "exhaustive_archive_preserved": true,
+  "new_model_calls": 0
+}

@@ -1,0 +1,33 @@
+{
+  "scenario_id": "V3-T08",
+  "citation_style": "inline",
+  "state": "passed",
+  "execution": "offline_model_and_retriever_doubles_real_mcp",
+  "live_generation_calls": 0,
+  "model_double_calls": 1,
+  "assertions": [
+    "Real MCP commit followed by a simulated lost response preserves RETRYABLE action and reviewed payload/hash.",
+    "Retry returns the same ticket with replayed=true.",
+    "Changed snapshot is denied and ticket count remains one."
+  ],
+  "semantic_model_behavior_certified": false,
+  "receipt": {
+    "ticket_id": "SIM-17dca16c80ec46319776c20635f05af6",
+    "status": "open",
+    "created_at": "2026-11-06T08:19:46+00:00",
+    "action_id": "76a0db094cbd4dafa9e53efdffe0876b",
+    "replayed": true
+  },
+  "draft_double_calls": 1,
+  "phases": [
+    "Checking service and tickets",
+    "Retrieving",
+    "Generating",
+    "Checking references"
+  ],
+  "final_counts": {
+    "tickets": 0,
+    "mcp_drafts": 1,
+    "mcp_tickets": 1
+  }
+}

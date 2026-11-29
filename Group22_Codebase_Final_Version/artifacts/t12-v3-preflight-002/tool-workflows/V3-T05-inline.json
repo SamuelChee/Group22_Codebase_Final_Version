@@ -1,0 +1,26 @@
+{
+  "scenario_id": "V3-T05",
+  "citation_style": "inline",
+  "state": "passed",
+  "execution": "offline_model_and_retriever_doubles_real_mcp",
+  "live_generation_calls": 0,
+  "model_double_calls": 1,
+  "assertions": [
+    "Existing open legacy or Enhanced request blocks preparation.",
+    "A legacy ticket arriving after review blocks confirmation.",
+    "A late arrival before linked core insertion blocks creation; exact committed action replay remains allowed."
+  ],
+  "semantic_model_behavior_certified": false,
+  "draft_double_calls": 1,
+  "phases": [
+    "Checking service and tickets",
+    "Retrieving",
+    "Generating",
+    "Checking references"
+  ],
+  "final_counts": {
+    "tickets": 1,
+    "mcp_drafts": 1,
+    "mcp_tickets": 0
+  }
+}

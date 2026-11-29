@@ -1,0 +1,410 @@
+# T07 command and outcome record
+
+## 1. Prerequisites and bounded plan excerpts (shell 146)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; foreach ($term in @('10.6 Rendering', '12.1', '12.2', '12.3', 'T07Integrate')) { $i = $p.IndexOf($term); if ($i -lt 0) { Write-Output ('ABSENT: ' + $term) } else { Write-Output ($p.Substring($i, [Math]::Min(1700, $p.Length - $i))) } }
+```
+
+Outcome: exit 0. Git status showed only the nine existing T06 paths, preserved. Requirements include retrieving/generating/checking-references stages, no provisional answer rendering, exact supplied excerpts and version, and provider/model display. T08 atomic version activation remains separate.
+
+T06 explicitly approved by the user for T07. Inspection found the current chat still uses legacy unversioned MCP retrieval, streams unchecked text, and renders title-based references. The pinned dense/hybrid implementations remain inspector-only. Selecting which retrieval path to activate and whether to preserve legacy chat behind an opt-in boundary requires a human decision before implementation.
+
+The user confirmed opt-in validated v1 chat on the isolated corpus database, preserving existing chat by default, with an explicit dense/hybrid development selector and no automatic winner. Approved scope includes progress, validated-only rendering, exact evidence, provider/model metadata, explicit errors and tests. The text-only opt-in path does not use live service checks or ticket drafting; existing screenshot and ticket workflow remains available outside it. One actual API UI generation using only T06 fictional fixture input is authorized.
+
+## 2. Focused integration tests (shell 147)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_validated_chat.py -v; $code = $LASTEXITCODE; Write-Output ('T07 focused integration tests exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 8 tests passed in 9.200 seconds. Mocked provider results, no API calls. Verified phase order before one validated answer, exact evidence, pinned model arguments, zero API retries, invalid/raw-output rejection, empty retrieval, retrieval failure, guards, explicit selection, and preserved default chat. Streamlit emitted bare-mode test-harness warnings; no test failed.
+
+Pylance diagnostics: `validated_chat.py`, `app.py`, and `model_settings.py` had none. Signature compatibility checks found all six `build_chat_model` callers and all eight answer-contract `generate` callers compatible with the added optional keyword parameters.
+
+## 3. Related regressions (shell 148)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_validated_chat.py', 'test_answer_contract.py', 'test_tool_boundary.py', 'test_model_environment.py', 'test_rag.py', 'test_ui.py', 'test_requests.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 related regressions exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 69 tests passed in 62.064 seconds. Covers opt-in dense and hybrid UI turns, error suppression of raw output, exact supplied evidence, current-question-only inputs, defaults, T06 contract, model settings, existing tool boundaries, RAG, full UI, request workflow, and legacy streaming behavior. No API calls in this run; Streamlit emitted test-harness warnings.
+
+## 4. Live local retrieval integration (shell 149)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:SUPPORT_DB = Join-Path (Get-Location) 'data\t03-corpus-v1.sqlite3'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:ANONYMIZED_TELEMETRY = 'False'; @'
+import json
+from pathlib import Path
+from support import validated_chat
+entry = json.loads(Path(r'docs\T05-hybrid-inspection.json').read_text(encoding='utf-8'))['queries'][0]
+for retriever, group in [('dense', 'dense'), ('hybrid', 'fused')]:
+    bundle = validated_chat.retrieve(entry['original_query'], retriever)
+    assert bundle.corpus_version == entry['corpus_version'] and bundle.corpus_hash == entry['corpus_hash']
+    assert len(bundle.passages) == 3
+    for rank, (passage, saved) in enumerate(zip(bundle.passages, entry[group][:3]), 1):
+        assert passage.evidence_id == 'E' + str(rank)
+        assert passage.chunk_id == saved['chunk_id'] and passage.text == saved['text']
+    print(retriever, 'actual pinned retrieval matched persisted T05 top three:', [p.chunk_id for p in bundle.passages])
+print('Six actual passages verified locally; no chat API calls or corpus transmission.')
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 live local retrieval verification exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; six actual passages matched the existing snapshot and T05 evidence.
+Dense: `SYN-mfa_clock_connectivity:0000`, `SYN-mfa_prompt:0000`, `SYN-wifi_portal:0000`.
+Hybrid: `SYN-mfa_clock_connectivity:0000`, `SYN-mfa_prompt:0000`, `SYN-email_signin:0000`.
+Only local retrieval/embedding calls occurred; no corpus documents were sent to a chat API.
+
+Final Pylance diagnostic check of the updated answer contract: empty.
+
+## 5. One authorized live UI generation (shell t07-live-ui)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:MODEL_CONFIG_SOURCE = 'environment'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; @'
+import json, tempfile
+from pathlib import Path
+from unittest.mock import patch
+from dotenv import load_dotenv
+from streamlit.testing.v1 import AppTest
+from streamlit.navigation.page import calc_hash
+from scripts import smoke_answer_contract
+from support import answer_contract, model_settings, store, validated_chat
+output = Path(r'docs\T07-live-ui-check.json')
+if output.exists():
+    raise FileExistsError('Refusing to overwrite existing T07 live UI evidence.')
+load_dotenv(store.ROOT / '.env', override=False)
+settings = model_settings.chat()
+model_settings._validate_connection(settings)
+assert settings['provider'] == 'openai' and settings['model'] == 'deepseek-flash'
+case, bundle = smoke_answer_contract.load_cases(Path(r'corpus\dev\answer_smoke.json'))[1][0]
+phases, captured = [], {}
+original = validated_chat.stream_reply
+def capture(query, retriever, holder, on_phase):
+    def phase(value):
+        phases.append(value)
+        on_phase(value)
+    async def stream():
+        async for text in original(query, retriever, holder, phase):
+            yield text
+        captured.update(holder['result'])
+    return stream()
+report = {'purpose': 'One authorized fictional fixture UI generation; retrieval replaced with T06 fixture only. No T03 corpus or personal history transmitted.', 'created_at_utc': store.now(), 'case_id': case['id'], 'query': case['query'], 'api_retry_limit': 0, 'repair_attempts': 0}
+with output.open('x', encoding='utf-8') as handle:
+    json.dump(report, handle, indent=2)
+with tempfile.TemporaryDirectory() as tmp:
+    database = Path(tmp) / 'ui-check.db'
+    with patch.dict('os.environ', {'SUPPORT_DB': str(database)}), patch.object(validated_chat, 'DATABASE', database), patch.object(validated_chat, 'retrieve', return_value=bundle) as retrieval, patch.object(validated_chat, 'stream_reply', side_effect=capture):
+        app = AppTest.from_file(str(store.ROOT / 'app.py')).run(timeout=45)
+        next(x for x in app.text_input if x.label == 'Username').set_value('alex')
+        next(b for b in app.button if b.label == 'Sign in').click().run(timeout=45)
+        app._page_hash = calc_hash('chat')
+        app.run(timeout=45)
+        next(x for x in app.checkbox if x.label == 'Use validated v1 development chat').check().run(timeout=45)
+        next(x for x in app.selectbox if x.label == 'Validated development retriever').set_value('dense').run(timeout=45)
+        app.chat_input[0].set_value(case['query']).run(timeout=240)
+        report.update({'phases': phases, 'result': captured, 'ui_exception_count': len(app.exception), 'ui_error_count': len(app.error), 'fixture_retrieval_calls': retrieval.call_count, 'rendered_captions': [x.value for x in app.caption], 'rendered_passages': [x.value for x in app.text]})
+        with output.open('w', encoding='utf-8', newline='\n') as handle:
+            json.dump(report, handle, ensure_ascii=True, indent=2)
+            handle.write('\n')
+        assert not app.exception and not app.error
+        retrieval.assert_called_once_with(case['query'], 'dense')
+        assert phases == ['Retrieving', 'Generating', 'Checking references']
+        assert captured['status'] == 'answer' and captured['error_code'] is None
+        checked = answer_contract.validate(captured['raw_output'], bundle)
+        assert checked.answer == captured['answer']
+        assert any(captured['answer'] == x.value for x in app.markdown)
+        assert any('model deepseek-flash' in x.value for x in app.caption)
+        assert any('chunk format-vpn:0000' in x.value for x in app.caption)
+        assert any(x.value == bundle.passages[0].text for x in app.text)
+        assert store.list_tickets() == []
+        print('One actual DeepSeek UI generation validated and rendered; exact fixture passage, IDs/version, provider/model and all three phases verified.')
+        print('Status:', captured['status'], '; duration:', captured['duration_ms'], 'ms; zero UI errors and no tickets created.')
+print('Actual raw output and UI observations persisted. Fixture substitution is explicit; live local retrieval was checked separately.')
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 authorized live UI check exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; one actual DeepSeek generation returned a validated answer, rendered after all three phases. Exact T06 fixture passage, IDs/version, provider/model and displayed answer matched. Duration 3336.9 ms; no UI errors/exceptions, no tickets, zero API retries or repairs.
+
+The actual model client was used; only the retrieval bundle was replaced with the approved fictional T06 fixture. This is not a claim of an unmocked T03-corpus-to-API run. Live local retrieval was verified separately in command 4. Inputs did not include the local username, personal history, T03 corpus, credentials, or private repository code. Raw model output and UI observations persist in `T07-live-ui-check.json`. The temporary UI database was cleaned up by its context manager.
+
+## 6. Final persistence and scope check (shell 150)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $hash = (Get-FileHash -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Algorithm SHA256).Hash; if ($hash -ne '97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45') { throw 'Approved plan changed.' }; foreach ($path in @('support\validated_chat.py', 'tests\test_validated_chat.py', 'docs\T07-validated-chat-ui.md', 'docs\T07-live-ui-check.json', 'docs\T07-command-log.txt')) { if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw ('Missing T07 deliverable: ' + $path) } }; Write-Output 'Whitespace check passed; approved plan unchanged; T07 deliverables persist.'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace check passed, approved plan hash unchanged, and T07 code/tests/evidence persisted. Status contained the preserved T06 paths plus intended T07 changes. No commit was created. Subsequent documentation-only edits removed a duplicate README heading and repeated forward-looking text; no tested code changed.
+
+T07 is complete within the approved opt-in development scope, awaiting human review. No known implementation blocker remains, no held-out evaluation data was accessed, and no T08 work or additional API check was started.
+
+## 7. User-reported repeated-turn runtime error diagnosis
+
+The user reported `generation_failed` for an unsupported office-chair question and authorized diagnosis/fix. No new external API calls were authorized or made.
+
+### Shell 151: read-only diagnostic schema
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; @'
+import sqlite3
+from pathlib import Path
+path = Path(r'data\t03-corpus-v1.sqlite3').resolve()
+with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+    schema = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name LIKE '%event%'").fetchall()
+    for row in schema:
+        print(row[0])
+'@ | & '.\.venv\Scripts\python.exe' -; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; worktree status empty, diagnostic table `runtime_events` found. No content/credentials read.
+
+### Shell 152: bounded diagnostic outcomes
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+import sqlite3
+from pathlib import Path
+path = Path(r'data\t03-corpus-v1.sqlite3').resolve()
+with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+    rows = db.execute("SELECT created_at, operation, state, duration_ms, detail FROM runtime_events WHERE operation='validated_support_turn' ORDER BY id DESC LIMIT 12").fetchall()
+    for row in rows:
+        print(row)
+'@ | & '.\.venv\Scripts\python.exe' -; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; two rows: first successful hybrid answer (9449.8 ms), then `generation_failed / RuntimeError` (1193.1 ms). No prompts, raw output, keys, or personal data read. Console rendered the separator imperfectly, but diagnostic identifiers were readable.
+
+### Shell 153: local-only failing reproduction
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_validated_chat.py -k ClientLifecycleTests -v; $code = $LASTEXITCODE; Write-Output ('T07 client lifecycle reproduction exit: ' + $code); exit $code
+```
+
+Outcome: exit 1; one test failed in 1.894 seconds. Real HTTP client against a test-owned `127.0.0.1` keep-alive HTTP server: first separate-loop turn succeeded; second returned `generation_failed / RuntimeError` instead of the server's valid insufficient-evidence response. Server stopped/closed by test cleanup. No external API.
+
+### Shell 154: exact local exception
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; @'
+import asyncio, sys, unittest
+from unittest.mock import patch
+sys.path.insert(0, 'tests')
+from test_validated_chat import ClientLifecycleTests
+original = asyncio.wait_for
+async def diagnostic_wait(*args, **kwargs):
+    try:
+        return await original(*args, **kwargs)
+    except RuntimeError as exc:
+        print('Local-only reproduction exception:', type(exc).__name__, str(exc))
+        raise
+with patch('support.answer_contract.asyncio.wait_for', side_effect=diagnostic_wait):
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ClientLifecycleTests))
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; exit $LASTEXITCODE
+```
+
+Outcome: exit 1; same test failure in 2.031 seconds; captured exact local exception `RuntimeError: Event loop is closed`.
+
+Installed `langchain_openai` source inspection showed the default async HTTP client is cached. Validated chat now explicitly owns one async HTTP client per turn, closes it within that turn's event loop, and passes it through the model factory. Existing callers retain their default client behavior. No retry, arbitrary relevance threshold, failure-to-abstention conversion, or provider-format change was added.
+
+### Shell 155: post-fix lifecycle and related regression checks
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_validated_chat.py', 'test_answer_contract.py', 'test_model_environment.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 lifecycle fix regression exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 46 tests passed in 30.590 seconds. The previously failing real local HTTP reproduction passed all three separate-event-loop turns as insufficient_evidence. The success-path unit test also verifies the explicit per-turn HTTP client is closed after returning. Existing contract/model/UI behavior passed. All local test-owned servers and temporary files were closed/cleaned by context/finally cleanup. No external API calls.
+
+Pylance: updated validated chat had no diagnostics; all six model-factory callers remain signature-compatible.
+
+### Shell 156: final scoped persistence check
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; $code = $LASTEXITCODE; Write-Output ('T07 runtime-error fix whitespace exit: ' + $code); if ($code -ne 0) { exit $code }; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace passed. Only five intended files changed: model settings, validated chat, lifecycle tests, T07 evidence, and this command record. Final model-settings Pylance diagnostics were empty. No commit, provider call, or later-stage work was performed.
+
+## 8. Approved bounded UI/timing refinement
+
+The user approved compact DeepSeek labeling, collapsed exact evidence/diagnostics, and separate phase timings before any latency optimization. Preserve validated answer text and all safeguards. No new API calls.
+
+### Shell 157: initial refinement worktree
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0. Five prior lifecycle-fix paths remained modified (model settings, validated chat, tests, T07 evidence, command record). Changes preserved; no external user changes were reverted.
+
+### Shell 158: focused refinement checks
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_validated_chat.py -v; $code = $LASTEXITCODE; Write-Output ('T07 refinement focused tests exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 11 tests passed in 11.079 seconds. Includes exact controlled-clock phase durations, failed-phase timing without fabricated later values, collapsed display, prior repeated-event-loop lifecycle reproduction, and existing safeguards. Asyncio slow-task debug messages and Streamlit bare-mode warnings were emitted, without test failures.
+
+Pylance: refined app and validated chat had no diagnostics.
+
+### Temporary browser preview (shell t07-refinement-preview)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'; & '.\.venv\Scripts\python.exe' -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-refinement-preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+```
+
+Outcome: temporary attached preview started and responded in the integrated browser at `http://127.0.0.1:18527`. A session-only helper used an isolated temporary database, T06's saved fictional two-passage response, mocked retrieval and model invocation, and disabled dotenv/tracing. No external API or real corpus generation.
+
+Browser verification: signed in to the synthetic preview, selected hybrid, submitted a fictional question, and inspected the answer screenshot. Default view showed `DeepSeek · deepseek-flash · References checked`, two collapsed citation cards, and collapsed Response details. Answer text was unchanged. Expanding Response details exposed adapter, corpus hash/chunk IDs, and retrieval/generation/validation/setup-cleanup timings. Displayed mock-run timings (226.9 ms total) are not live-provider latency evidence.
+
+Two browser-tool interactions required correction: clicking the checkbox input timed out because Streamlit's styled container intercepted it; clicking its label succeeded. A `:last-of-type` screenshot selector matched two messages; a text-scoped assistant selector succeeded. Neither changed application behavior.
+
+After inspecting the preview, the validated greeting/input placeholder were made text-only rather than advertising unsupported screenshot input. The preview process was stopped with `stop_powershell` using its exact shell ID; the helper source was deleted. Cleanup of its exact temporary database path is recorded below. No persistent server was left running.
+
+### Shell 159: final refinement regressions
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_validated_chat.py', 'test_answer_contract.py', 'test_model_environment.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 refinement regression exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 48 tests passed in 34.483 seconds. Final tests additionally confirm unchanged answer text, collapsed uncited passages, no rerun generation for older messages missing phase timings, the correct visible DeepSeek label, hidden technical error details, and prior lifecycle safeguards. No external API. Streamlit bare-mode/asyncio debug warnings did not fail tests.
+
+Pylance: final app diagnostics empty; test module only had unused callback-parameter hints, no type/syntax errors.
+
+### Shell 160: exact preview cleanup and shutdown verification
+
+```powershell
+$path = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-refinement-preview.sqlite3'; if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path -ErrorAction Stop; Write-Output 'Removed only the synthetic preview database.' }; $client = New-Object System.Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', 18527); throw 'Preview port is still accepting connections.' } catch [System.Net.Sockets.SocketException] { Write-Output 'Temporary preview port is closed.' } finally { $client.Dispose() }
+```
+
+Outcome: exit 0; removed only the named synthetic preview database; preview port no longer accepted connections. No other user process or database touched.
+
+### Shell 161: final refinement scope check
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; $code = $LASTEXITCODE; Write-Output ('T07 refinement whitespace exit: ' + $code); if ($code -ne 0) { exit $code }; $hash = (Get-FileHash -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Algorithm SHA256).Hash; if ($hash -ne '97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45') { throw 'Approved technical plan changed.' }; Write-Output 'Approved plan unchanged; refinement persists with prior lifecycle fix preserved.'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace passed, technical-plan hash unchanged. Eight scoped paths modified, including preserved prior model-settings lifecycle changes. No commit, new API call, held-out data access, integrity-check removal, or T08 work. Refinement ready for review; restart the app for the new display and phase timings. Older responses cannot acquire retrospective timings.
+
+## Approved presentation separation refinement
+
+User confirmed: developer-only session mode override with an environment default; engine/retriever controls move to developer settings without changing their defaults; discreet developer utility link remains in both modes; operations dashboard hidden in demo. User additionally required general dynamic per-response provider/model labels, not a DeepSeek special case.
+
+### Shell 162: baseline and bounded plan read
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $p = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw -Encoding UTF8; foreach ($term in @('10.6 Rendering', '9.6 Retrieval inspector', 'T07Integrate', 'T15Package')) { $i = $p.IndexOf($term); if ($i -lt 0) { Write-Output ('ABSENT: ' + $term) } else { Write-Output ($p.Substring($i, [Math]::Min(800, $p.Length - $i))) } }
+```
+
+Outcome: exit 0. Eight existing modified paths preserved. Plan 10.6 requires exact excerpts/source/version and per-response provider/model. Plan 9.6 separates retrieval inspection and discourages live-demo setting switches. T15 covers clean-start/release packaging; no explicit presentation-mode switch in those sections. No held-out data read.
+
+### Shell 163: initial mode/identity regressions
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; $env:SMARTIT_UI_MODE = 'development'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_validated_chat.py', 'test_answer_contract.py', 'test_model_environment.py', 'test_ui.py', 'test_tool_boundary.py', 'test_ticket_flow.py', 'test_requests.py', 'test_poc.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T07 mode regression exit: ' + $code); exit $code
+```
+
+Outcome: exit 1; 76 tests ran in 87.313 seconds, with two errors in new tests using an unsupported AppTest session-state `filtered_state` attribute. Both replaced by membership checks. Other tests passed. Expected tool-boundary error logging is distinct from these two test failures. No external API.
+
+### Shell 164: corrected focused mode tests
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:SMARTIT_UI_MODE = 'development'; & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -p test_validated_chat.py; $code = $LASTEXITCODE; Write-Output ('T07 focused mode exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 13 tests passed in 10.575 seconds. Bare-mode and asyncio debug warnings were non-failing.
+
+### Temporary browser server (shell t07-modes-preview)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'; & '.\.venv\Scripts\python.exe' -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+```
+
+Outcome: attached temporary server started. Session-only helper pinned an isolated fictional database, mocked retrieval to T06's first fictional bundle, and mocked the model response. It set a deliberately generic configured provider label, Fictional demo operator, not a DeepSeek naming rule. No real API call.
+
+### Shell 165: preview readiness
+
+```powershell
+$response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:18527/_stcore/health' -TimeoutSec 10; Write-Output ('Preview health: ' + $response.StatusCode + ' ' + $response.Content)
+```
+
+Outcome: exit 0; HTTP 200, body `ok`.
+
+Browser tool outcomes: signed in to the fictional preview; Tools initially could not be clicked because the full-bleed masthead overlaid its hit area. Corrected the header container/CSS and verified normal clicks. Reload required sign-in again; an incorrect button selector for the Presentation radio timed out and was corrected to its actual radio role. Selected demo mode, validated chat, and hybrid through the real developer form, then returned to chat and submitted a fictional question. Demo showed the unchanged checked answer and Fictional demo operator/model label; programmatic checks returned zero diagnostic sections, zero checkboxes, and zero Support dashboard links. Opening the source displayed the exact T06 excerpt; Tools retained one Developer portal link in demo. Screenshots inspected both header/navigation and chat. Full-bleed horizontal overflow was corrected. No mock timing was used as latency evidence.
+
+Stopped the exact temporary shell with `stop_powershell`; deleted the exact helper with `apply_patch`. Database/port cleanup follows.
+
+### Shell 166: exact preview cleanup
+
+```powershell
+$path = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-preview.sqlite3'; if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path -ErrorAction Stop; Write-Output 'Removed only the fictional preview database.' }; $client = New-Object System.Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', 18527); throw 'Preview port is still accepting connections.' } catch [System.Net.Sockets.SocketException] { Write-Output 'Temporary preview port is closed.' } finally { $client.Dispose() }
+```
+
+Outcome: exit 0; exact preview database removed, port closed. No unrelated process or file removed.
+
+### Shell 167: related mode/identity regressions
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:LANGCHAIN_TRACING_V2 = 'false'; $env:SMARTIT_UI_MODE = 'development'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_validated_chat.py', 'test_answer_contract.py', 'test_model_environment.py', 'test_ui.py', 'test_tool_boundary.py', 'test_ticket_flow.py', 'test_requests.py', 'test_poc.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' - *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-final-tests.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-final-tests.txt' -Tail 8; Write-Output ('T07 final mode regression exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 78 tests passed in 86.449 seconds. The generic provider tests cover both API and local provider/model configurations and identity pinned at construction; UI history retains old labels after provider-label/endpoint changes. No external model request.
+
+### Shell 168: final source-card and developer checks
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:SMARTIT_UI_MODE = 'development'; @'
+import unittest
+loader = unittest.TestLoader()
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in ['test_validated_chat.py', 'test_developer.py'])
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' - *> 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-final-focused.txt'; $code = $LASTEXITCODE; Get-Content -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t07-modes-final-focused.txt' -Tail 8; Write-Output ('T07 final source-card and developer exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 17 tests passed in 21.009 seconds. Source-card headings omit raw development-version tags; real corpus versions remain visible inside exact-evidence cards. This final heading placement was AppTest-verified after the browser check.
+
+Pylance tool outcomes: no diagnostics in app, developer, assistant, model settings, or validated chat. Test module had only unused callback-parameter hints. All eight resolved `save_chat` call sites were compatible. Existing safeguards and lifecycle fix retained.
+
+### Shell 169: persistent scope and plan-integrity check
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; $code = $LASTEXITCODE; Write-Output ('T07 mode whitespace exit: ' + $code); if ($code -ne 0) { exit $code }; $hash = (Get-FileHash -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Algorithm SHA256).Hash; if ($hash -ne '97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45') { throw 'Approved technical plan changed.' }; Write-Output 'Approved technical plan unchanged.'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace passed, authoritative plan unchanged, fourteen scoped modified paths persisted (including the earlier lifecycle/timing refinement). No commit, external model request, held-out data access, or T08 work. Restart the app, then use Tools → Developer portal → Presentation; configure the explicit retriever/engine and demo mode there. Set SMARTIT_UI_MODE=demo for a demo startup default without automatically changing the selected chat engine.

@@ -1,0 +1,22 @@
+{
+  "validation_passed": true,
+  "sha256": "b2e554f154fb5cd0faab9401ebacd6cadc1482f40ae8a939bf7d9dd56b7cb077",
+  "bytes": 701306,
+  "o200k_base_tokens": 165707,
+  "tokenizer": "o200k_base is a surrogate; not exact certification for Claude Opus or unspecified GPT Astra",
+  "outputs_verified": 288,
+  "score_agreements_verified": 260,
+  "score_disagreements_preserved": 28,
+  "result_and_validity_cells_verified": 12,
+  "chunks_verified": 128,
+  "articles_verified": 10,
+  "workflow_generations_verified": 22,
+  "tool_records_verified": 20,
+  "deterministic_proofs_verified": 6,
+  "command_outcomes_verified": 379,
+  "source_hashes_unchanged": 92,
+  "shared_text_references_resolve": true,
+  "human_fields_still_null": true,
+  "exhaustive_archive_sha256_unchanged": "82bb8b1838a770e136c20105e86c359fd05c2bc8fb3f2bbf52ad442c8a2155dc",
+  "new_model_calls": 0
+}

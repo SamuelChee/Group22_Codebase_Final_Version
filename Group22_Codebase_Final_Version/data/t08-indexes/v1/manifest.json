@@ -1,0 +1,98 @@
+{
+  "bm25_checksum": "866d80d1de70d2405a57dde3568e7687f4e768a1108d9d86f8fa992b7b22bc1d",
+  "built_at_utc": "2026-11-05T14:48:59+00:00",
+  "chunk_count": 30,
+  "chunk_ids": [
+    "SYN-email_attachment:0000",
+    "SYN-email_receiving:0000",
+    "SYN-email_sending:0000",
+    "SYN-email_shared_access:0000",
+    "SYN-email_signin:0000",
+    "SYN-email_sync:0000",
+    "SYN-mfa_accessibility:0000",
+    "SYN-mfa_clock_connectivity:0000",
+    "SYN-mfa_device_recovery:0000",
+    "SYN-mfa_multiple_prompts:0000",
+    "SYN-mfa_prompt:0000",
+    "SYN-mfa_unexpected:0000",
+    "SYN-printing_connect:0000",
+    "SYN-printing_multiple_users:0000",
+    "SYN-printing_output:0000",
+    "SYN-printing_paper_status:0000",
+    "SYN-printing_queue:0000",
+    "SYN-printing_wrong_destination:0000",
+    "SYN-vpn_application_access:0000",
+    "SYN-vpn_authentication:0000",
+    "SYN-vpn_client_unavailable:0000",
+    "SYN-vpn_connect:0000",
+    "SYN-vpn_intermittent:0000",
+    "SYN-vpn_service_incident:0000",
+    "SYN-wifi_connect:0000",
+    "SYN-wifi_intermittent:0000",
+    "SYN-wifi_location:0000",
+    "SYN-wifi_multiple_devices:0000",
+    "SYN-wifi_portal:0000",
+    "SYN-wifi_single_application:0000"
+  ],
+  "chunker": {
+    "effective_overlap": "not applicable: one chunk per document",
+    "implementation": "support.rag.split_text",
+    "overlap_chars": 300,
+    "size_chars": 4000
+  },
+  "chunks_hash": "31bf5c12c2ac1a6f067b45d5090465a5f2a91b452351f4c2fe8ba7abe7e2622d",
+  "configuration_version": "t08-bundle-1",
+  "corpus_hash": "115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc",
+  "corpus_version": "v1",
+  "dense_marker_hash": "bc32e6509f81c0061d72412943ea108f515f480e42b6de064a155c5b727d47e7",
+  "embedding": {
+    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "model": "qwen3-embedding:0.6b",
+    "provider": "ollama",
+    "token_measurement": "Ollama /api/embed prompt_eval_count"
+  },
+  "manifest_hash": "0cdda43999c11198932fc19e771d3bb2df1c50223c54ca8bf24fb1f9b56284c0",
+  "retrieval_configuration": {
+    "bm25_b": 0.75,
+    "bm25_k1": 1.2,
+    "candidate_limit": 20,
+    "heading_boost": 2.0,
+    "metric": "squared_l2",
+    "normalization": "l2_unit",
+    "rrf_constant": 60
+  },
+  "schema_version": 1,
+  "smoke_checks": [
+    {
+      "chunk_ids": [
+        "SYN-vpn_connect:0000",
+        "SYN-vpn_client_unavailable:0000",
+        "SYN-vpn_application_access:0000"
+      ],
+      "expected_chunk": "SYN-vpn_connect:0000",
+      "query": "Which company VPN connection profile should I select in the approved VPN client?",
+      "retriever": "dense"
+    },
+    {
+      "chunk_ids": [
+        "SYN-vpn_connect:0000",
+        "SYN-vpn_client_unavailable:0000",
+        "SYN-vpn_intermittent:0000"
+      ],
+      "expected_chunk": "SYN-vpn_connect:0000",
+      "query": "Which company VPN connection profile should I select in the approved VPN client?",
+      "retriever": "bm25"
+    },
+    {
+      "chunk_ids": [
+        "SYN-vpn_connect:0000",
+        "SYN-vpn_client_unavailable:0000",
+        "SYN-vpn_application_access:0000"
+      ],
+      "expected_chunk": "SYN-vpn_connect:0000",
+      "query": "Which company VPN connection profile should I select in the approved VPN client?",
+      "retriever": "hybrid"
+    }
+  ],
+  "tokenizer": "support_identifiers_v1"
+}

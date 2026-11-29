@@ -1,0 +1,44 @@
+[11/06/26 00:23:17] INFO     Starting MCP server 'Contoso Ltd  transport.py:241
+                             IT Support' with transport                        
+                             'stdio'                                           
+[11/06/26 00:23:17] Error calling tool 'create_ticket'                         
+                    ┌─────────── Traceback (most recent call last) ───────────┐
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\.venv\Lib\site-packa │
+                    │ ges\fastmcp\server\server.py:1390 in call_tool          │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\.venv\Lib\site-packa │
+                    │ ges\fastmcp\tools\base.py:421 in _run                   │
+                    │                                                         │
+                    │                 ... 8 frames hidden ...                 │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\support\mcp_server.p │
+                    │ y:36 in create_ticket                                   │
+                    │                                                         │
+                    │   33 │   payload = ticket_core.TicketPayload(action_id= │
+                    │      description=description,                           │
+                    │   34 │   │   │   │   │   │   │   │   │      platform=pl │
+                    │   35 │   │   │   │   │   │   │   │   │      corpus_vers │
+                    │ > 36 │   return ticket_core.create_ticket(employee(), p │
+                    │      os.getenv('SUPPORT_APPROVED_TICKET'))              │
+                    │   37                                                    │
+                    │   38                                                    │
+                    │   39 @mcp.tool                                          │
+                    │                                                         │
+                    │ C:\Users\SamuelChee\Downloads\IAI Final                 │
+                    │ Proj\dsai5205-smartit-ai-assistant\support\ticket_core. │
+                    │ py:68 in create_ticket                                  │
+                    │                                                         │
+                    │   65 │   expected = approval_digest(employee_id, payloa │
+                    │   66 │   if (not approved_snapshot or not re.fullmatch( │
+                    │   67 │   │   │   or not hmac.compare_digest(expected, a │
+                    │ > 68 │   │   raise PermissionError('Ticket creation req │
+                    │      employee/action/payload snapshot.')                │
+                    │   69 │   serialized = canonical_payload(payload)        │
+                    │   70 │   digest = hashlib.sha256(serialized.encode('utf │
+                    │   71 │   with store.connection() as db:                 │
+                    └─────────────────────────────────────────────────────────┘
+                    PermissionError: Ticket creation requires explicit approval
+                    of this employee/action/payload snapshot.                  

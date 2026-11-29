@@ -1,0 +1,27 @@
+{
+  "state": "completed",
+  "profiles": [
+    {
+      "profile": "deepseek-inline",
+      "state": "completed_with_errors",
+      "attempted": 24,
+      "completed": 24,
+      "runtime_errors": 5,
+      "model_invocations": 24,
+      "expected_attempts": 24
+    },
+    {
+      "profile": "deepseek-sources_only",
+      "state": "completed",
+      "attempted": 24,
+      "completed": 24,
+      "runtime_errors": 0,
+      "model_invocations": 24,
+      "expected_attempts": 24
+    }
+  ],
+  "actual_model_invocations": 48,
+  "protected_original_state_unchanged": true,
+  "finished_at_utc": "2026-11-08T07:27:34+00:00",
+  "dispatch_count_limitation": "Model invocations with retries disabled; not an independently audited wire ledger."
+}

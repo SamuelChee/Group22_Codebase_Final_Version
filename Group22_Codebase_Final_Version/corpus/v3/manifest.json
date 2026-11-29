@@ -1,0 +1,1337 @@
+{
+  "schema_version": 1,
+  "corpus_version": "v3",
+  "built_at_utc": "2026-11-06T08:18:43+00:00",
+  "corpus_hash": "4bc1558c4930b1d9b10808afe992832a1e559a9854e7b863a3c85b8bdfd32706",
+  "document_count": 10,
+  "chunk_count": 128,
+  "embedding": {
+    "provider": "ollama",
+    "model": "qwen3-embedding:0.6b",
+    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "token_measurement": "Not measured per chunk; index embedding requests disable truncation"
+  },
+  "chunking": {
+    "implementation": "support.rag.split_text",
+    "size_chars": 800,
+    "overlap_chars": 100,
+    "effective_overlap": "paragraph-aware tail; actual chunk bound size_chars + overlap_chars"
+  },
+  "indexes": {
+    "dense": "not built",
+    "lexical": "not built"
+  },
+  "documents": [
+    {
+      "doc_id": "DEV3-email_archive_policy",
+      "title": "Mail archive controls and protected-document delivery policy",
+      "source_uri": "documents\\email_archive_policy.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "d359b1f3cb1580bb95a054cd6e14c4a15d1f4a5993b3bae3072186fd2a5ca5f2",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "DEV3-email_archive_policy:0000",
+        "DEV3-email_archive_policy:0001",
+        "DEV3-email_archive_policy:0002",
+        "DEV3-email_archive_policy:0003",
+        "DEV3-email_archive_policy:0004",
+        "DEV3-email_archive_policy:0005",
+        "DEV3-email_archive_policy:0006",
+        "DEV3-email_archive_policy:0007",
+        "DEV3-email_archive_policy:0008",
+        "DEV3-email_archive_policy:0009",
+        "DEV3-email_archive_policy:0010",
+        "DEV3-email_archive_policy:0011",
+        "DEV3-email_archive_policy:0012"
+      ]
+    },
+    {
+      "doc_id": "DEV3-email_delivery",
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "source_uri": "documents\\email_delivery.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "c6c3b5281d2350edebbb7b59abcca10de040ef38b1b7cc1396f0f1748bc0bc9f",
+      "source_type": "synthetic_generated",
+      "topic": "Email & access",
+      "chunk_ids": [
+        "DEV3-email_delivery:0000",
+        "DEV3-email_delivery:0001",
+        "DEV3-email_delivery:0002",
+        "DEV3-email_delivery:0003",
+        "DEV3-email_delivery:0004",
+        "DEV3-email_delivery:0005",
+        "DEV3-email_delivery:0006",
+        "DEV3-email_delivery:0007",
+        "DEV3-email_delivery:0008",
+        "DEV3-email_delivery:0009",
+        "DEV3-email_delivery:0010",
+        "DEV3-email_delivery:0011",
+        "DEV3-email_delivery:0012",
+        "DEV3-email_delivery:0013",
+        "DEV3-email_delivery:0014",
+        "DEV3-email_delivery:0015"
+      ]
+    },
+    {
+      "doc_id": "DEV3-mfa_approval",
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "source_uri": "documents\\mfa_approval.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "35a308b3d5a8958c6769140c0c1d62873d5409807b7cc8ed560b1ff5fa6b2aa7",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "DEV3-mfa_approval:0000",
+        "DEV3-mfa_approval:0001",
+        "DEV3-mfa_approval:0002",
+        "DEV3-mfa_approval:0003",
+        "DEV3-mfa_approval:0004",
+        "DEV3-mfa_approval:0005",
+        "DEV3-mfa_approval:0006",
+        "DEV3-mfa_approval:0007",
+        "DEV3-mfa_approval:0008",
+        "DEV3-mfa_approval:0009",
+        "DEV3-mfa_approval:0010",
+        "DEV3-mfa_approval:0011",
+        "DEV3-mfa_approval:0012"
+      ]
+    },
+    {
+      "doc_id": "DEV3-mfa_device_recovery",
+      "title": "Registered-device recovery and authentication case evidence",
+      "source_uri": "documents\\mfa_device_recovery.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "042ea673848514401ea1cfad8ffdc6800df30e6f60b1a1fbdc53f5687636f2d8",
+      "source_type": "synthetic_generated",
+      "topic": "Account security",
+      "chunk_ids": [
+        "DEV3-mfa_device_recovery:0000",
+        "DEV3-mfa_device_recovery:0001",
+        "DEV3-mfa_device_recovery:0002",
+        "DEV3-mfa_device_recovery:0003",
+        "DEV3-mfa_device_recovery:0004",
+        "DEV3-mfa_device_recovery:0005",
+        "DEV3-mfa_device_recovery:0006",
+        "DEV3-mfa_device_recovery:0007",
+        "DEV3-mfa_device_recovery:0008",
+        "DEV3-mfa_device_recovery:0009",
+        "DEV3-mfa_device_recovery:0010",
+        "DEV3-mfa_device_recovery:0011"
+      ]
+    },
+    {
+      "doc_id": "DEV3-printing_secure_release",
+      "title": "Secure print release and employee queue handling",
+      "source_uri": "documents\\printing_secure_release.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "6e32a3ea960529182e79b64e8a3d1680b8f0356c9ed4de2d3f7a592b125bc794",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "DEV3-printing_secure_release:0000",
+        "DEV3-printing_secure_release:0001",
+        "DEV3-printing_secure_release:0002",
+        "DEV3-printing_secure_release:0003",
+        "DEV3-printing_secure_release:0004",
+        "DEV3-printing_secure_release:0005",
+        "DEV3-printing_secure_release:0006",
+        "DEV3-printing_secure_release:0007",
+        "DEV3-printing_secure_release:0008",
+        "DEV3-printing_secure_release:0009",
+        "DEV3-printing_secure_release:0010",
+        "DEV3-printing_secure_release:0011"
+      ]
+    },
+    {
+      "doc_id": "DEV3-printing_shared_operations",
+      "title": "Shared print service operations and maintenance handover",
+      "source_uri": "documents\\printing_shared_operations.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "4fc7ef2c7672ac50aa516abed86927e7645191195171271204dfe2c75d7b4083",
+      "source_type": "synthetic_generated",
+      "topic": "Workplace technology",
+      "chunk_ids": [
+        "DEV3-printing_shared_operations:0000",
+        "DEV3-printing_shared_operations:0001",
+        "DEV3-printing_shared_operations:0002",
+        "DEV3-printing_shared_operations:0003",
+        "DEV3-printing_shared_operations:0004",
+        "DEV3-printing_shared_operations:0005",
+        "DEV3-printing_shared_operations:0006",
+        "DEV3-printing_shared_operations:0007",
+        "DEV3-printing_shared_operations:0008",
+        "DEV3-printing_shared_operations:0009",
+        "DEV3-printing_shared_operations:0010",
+        "DEV3-printing_shared_operations:0011"
+      ]
+    },
+    {
+      "doc_id": "DEV3-vpn_gateway_history",
+      "title": "Gateway migration archive and session-expiry notes",
+      "source_uri": "documents\\vpn_gateway_history.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "cbfb8a7cbaec30d3bcd14acca7a08e5f89ddd18b860aed50e6f5a97d550b9847",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "DEV3-vpn_gateway_history:0000",
+        "DEV3-vpn_gateway_history:0001",
+        "DEV3-vpn_gateway_history:0002",
+        "DEV3-vpn_gateway_history:0003",
+        "DEV3-vpn_gateway_history:0004",
+        "DEV3-vpn_gateway_history:0005",
+        "DEV3-vpn_gateway_history:0006",
+        "DEV3-vpn_gateway_history:0007",
+        "DEV3-vpn_gateway_history:0008",
+        "DEV3-vpn_gateway_history:0009",
+        "DEV3-vpn_gateway_history:0010",
+        "DEV3-vpn_gateway_history:0011",
+        "DEV3-vpn_gateway_history:0012",
+        "DEV3-vpn_gateway_history:0013"
+      ]
+    },
+    {
+      "doc_id": "DEV3-vpn_remote_access",
+      "title": "Remote access client operations and gateway routing",
+      "source_uri": "documents\\vpn_remote_access.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "622c477295cebdaed9eec333fb859ff88c618b8c439851639c0badb24f1079f3",
+      "source_type": "synthetic_generated",
+      "topic": "Remote access",
+      "chunk_ids": [
+        "DEV3-vpn_remote_access:0000",
+        "DEV3-vpn_remote_access:0001",
+        "DEV3-vpn_remote_access:0002",
+        "DEV3-vpn_remote_access:0003",
+        "DEV3-vpn_remote_access:0004",
+        "DEV3-vpn_remote_access:0005",
+        "DEV3-vpn_remote_access:0006",
+        "DEV3-vpn_remote_access:0007",
+        "DEV3-vpn_remote_access:0008",
+        "DEV3-vpn_remote_access:0009",
+        "DEV3-vpn_remote_access:0010",
+        "DEV3-vpn_remote_access:0011",
+        "DEV3-vpn_remote_access:0012",
+        "DEV3-vpn_remote_access:0013"
+      ]
+    },
+    {
+      "doc_id": "DEV3-wifi_staff_access",
+      "title": "Staff wireless admission and roaming operations",
+      "source_uri": "documents\\wifi_staff_access.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "2ff73cce6cf9b6ee69f8991c066cb00058caae515758abf1888ff533f3341032",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "DEV3-wifi_staff_access:0000",
+        "DEV3-wifi_staff_access:0001",
+        "DEV3-wifi_staff_access:0002",
+        "DEV3-wifi_staff_access:0003",
+        "DEV3-wifi_staff_access:0004",
+        "DEV3-wifi_staff_access:0005",
+        "DEV3-wifi_staff_access:0006",
+        "DEV3-wifi_staff_access:0007",
+        "DEV3-wifi_staff_access:0008",
+        "DEV3-wifi_staff_access:0009",
+        "DEV3-wifi_staff_access:0010",
+        "DEV3-wifi_staff_access:0011"
+      ]
+    },
+    {
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "source_uri": "documents\\wifi_visitor_portal.md",
+      "platform": null,
+      "product_version": null,
+      "document_version": "1",
+      "effective_date": null,
+      "corpus_version": "v3",
+      "content_hash": "8d2514c5c020f14fad46d4f3c76b7e7b43f13984ea15a6fd747a28164b4a69a9",
+      "source_type": "synthetic_generated",
+      "topic": "Connectivity",
+      "chunk_ids": [
+        "DEV3-wifi_visitor_portal:0000",
+        "DEV3-wifi_visitor_portal:0001",
+        "DEV3-wifi_visitor_portal:0002",
+        "DEV3-wifi_visitor_portal:0003",
+        "DEV3-wifi_visitor_portal:0004",
+        "DEV3-wifi_visitor_portal:0005",
+        "DEV3-wifi_visitor_portal:0006",
+        "DEV3-wifi_visitor_portal:0007",
+        "DEV3-wifi_visitor_portal:0008",
+        "DEV3-wifi_visitor_portal:0009"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "DEV3-email_archive_policy:0000",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 0,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "9136107d81cb3811a6b90a984c471527c69e2a446ee0c7397bc3fd77a4c64d0a"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0001",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 1,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "30064e59649d7f2ae53aadc31e7ed9f0132ce2a5ec28e5151213a9ee582ebb67"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0002",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 2,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "20774a9c7d038acc61f257fa56e37db08ee7bd4735f8a28ea1c9b417944fa697"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0003",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 3,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "a74f8901e14a8388fcf520c29d8d672b8ab88f7dd96082d77269d45b183e575b"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0004",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 4,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "d36eeaa85c3eff8265285e8b92b2a35bf72a25b4bc9c1c56834c86b55280ccf6"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0005",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 5,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "9fca14cecaba79c97c2258b9c5e07f58dbc1f8ff9fdc7b699e9b7bd7ad249c03"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0006",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 6,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "96f2244fd8e7b79d6a662414d274cb2ae9b18471d92e0cca181dd8f31992c2a2"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0007",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 7,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "9ec3fdef2f14b2d7db869992a939c62893095f8d752ebc5ca84c1ab4a55ef9ef"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0008",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 8,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "f233bee889d19a639f55c67e68f34e9fbd65468caae96bf82be2cb269eb486ad"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0009",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 9,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "1a8bec1e13a9b6f934d5b439918cb91cef7c1322a9836fe520e412bb447a6a91"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0010",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 10,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "eb82d0233a5a3aa9937790bb7758e67a8b91e49e29aa5d1b49ac36bcbb3f5ed2"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0011",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 11,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "14278bee3eefcb7f5b48fb2ef106b60794e87dd62aedfc114f9f73f77f873609"
+    },
+    {
+      "chunk_id": "DEV3-email_archive_policy:0012",
+      "doc_id": "DEV3-email_archive_policy",
+      "source": "email_archive_policy.md",
+      "chunk_index": 12,
+      "title": "Mail archive controls and protected-document delivery policy",
+      "content_hash": "fde8c82a0d52c092feb63d360737ee9cfff8a45e4a66329dff60bc5f9adf2a17"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0000",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 0,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "6dbc5f28b416a86e266107188cb51df4b813c83541899ee22fe3396a081d056e"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0001",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 1,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "5dc76cb86481f0fe4a59e43aa584c01449972aa530981797b963664dc201ef4f"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0002",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 2,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "3aa332aaef583a48986ea8c9e7992d1746bba5135db12bfdb34956bb6683cc32"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0003",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 3,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "85eed1cf1c7844c47e2675f9a64524ee54978e7e36eaa81d90eebd83ef0b8a98"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0004",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 4,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "684200ce6120d0b0f5da6896c752ff99414bdce41c4d151aa991ca93a49bafd1"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0005",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 5,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "b0c247ff45834ddead23a0d81b33fdedee63c7c511439a898ea6a15dc053829d"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0006",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 6,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "501a68614c07f5026c908b563b25039b4a20d160b49f734bc1e19aaa0528050f"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0007",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 7,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "cecb33a4a9c48ac3e502c0fa94bc3b730d4b7ef5e7b265a13bbb74804355bc74"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0008",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 8,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "ebdc36ebd6f512ef97dc53a17bf889f69664521a7c4938878a09c07a4dc28b1d"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0009",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 9,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "3a3b692b4019321627fe8d4fca21f5a92279dd96f1dca2198b6756abf0ca5eff"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0010",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 10,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "895562a66249397b4662a1d69bbffd3c50d2dcca5a985da13e34cd1895ccffec"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0011",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 11,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "6d1cb440c614110d282c1082f6b9bd0119a0297b93d6e97f3b22925856d66703"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0012",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 12,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "09d3ad241adcf1d40369c9c4bb3fabe12e8669d873d11301866fa89025073ccc"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0013",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 13,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "563c21a3c89a371869e215728129d89196b3dec72af6efa709523e797b889ab2"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0014",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 14,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "2f60ecc5bc81be2a93bd4532deac809080d938f8f29e44e36f07916c32038ac4"
+    },
+    {
+      "chunk_id": "DEV3-email_delivery:0015",
+      "doc_id": "DEV3-email_delivery",
+      "source": "email_delivery.md",
+      "chunk_index": 15,
+      "title": "Managed mail delivery, desktop synchronization, and routing evidence",
+      "content_hash": "36db59a3f80ed15f0f5bbfc24cab4e7ae750d23e6d03941a35d3e8acc3a181d1"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0000",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 0,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "4719b2f73ffee491f2714e5f14a15c8f236bec0c483ee420269905bbc4ffb561"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0001",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 1,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "2ab49c82c3c2ae2e678a729c0e5ec4df2a05088c2e0e52c3510767c7756563b3"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0002",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 2,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "780b5a8cded6b0c8d3626876d6a5cf2378fed47b6d07037fd0a4214a1a8255b2"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0003",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 3,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "65a79b38fb5199a82413dceed6bf449f6c4369143310ddfb005fe086435856a1"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0004",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 4,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "5d3ae5827220083841c7620059ab6d03b08c5ff2a5fa675f0d8f0e7a2a66b2d4"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0005",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 5,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "23ad1ecbd799631a873501a66e7363f9630784e8aed33b4157a21e6ea9c32538"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0006",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 6,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "d421cad529e7199eb8710c76f60d0b7d7d936a6ce1fa8cda9f38045f0d074772"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0007",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 7,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "3c201e865060c8b8bafade0d2f955e3f9ff008e03a8976939f3d4874b27017fb"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0008",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 8,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "307ffc8f4f9c179c28552b236e8b4dd687b6c130c2d17371480dadfd80ff8eab"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0009",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 9,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "ae97d907fd1ed874dde8a87b218877516f86c0e87e3a3192bdc5f9979f0e9825"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0010",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 10,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "1cc2f84271ea7bb93fc44cb6e4bb535ab67c5a6c53329253eb3261a7b97f3b42"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0011",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 11,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "3c2dacd91ff41252db8d701627408e7450574ff620d3847d9f4a53955ad14b5a"
+    },
+    {
+      "chunk_id": "DEV3-mfa_approval:0012",
+      "doc_id": "DEV3-mfa_approval",
+      "source": "mfa_approval.md",
+      "chunk_index": 12,
+      "title": "Authentication approvals, unexpected prompts, and safe observations",
+      "content_hash": "9fe6851b26ff94d9f46ab678aa4930371c30efa3fd38b21c9a7d7e11b813a6e0"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0000",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 0,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "4a59563459c933c659cf01dbe7a4f6b4df648c6423513af5be1fdf2b86115294"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0001",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 1,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "a57aa1b038c2e9acf419b41c2c760fa248c86a98cfc369e2715779000f343998"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0002",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 2,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "c3e0664c094c44275d760c80c90d978d68d188852a11c0ea0ff28df7ee0059af"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0003",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 3,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "d059a92a08ae730e69bf51067a149aa10cfa6d6723dff4fb9a86e27d8b29eead"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0004",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 4,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "418ad45f72f22ce90cbab45dfbf5d4ec1d362b4b38a0d8ba1b08f605b5cb2cb1"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0005",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 5,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "bfe66f459993f7331a6c924536dfb7824e84d9d55aae67bd6b4c0db298097446"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0006",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 6,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "20a742e1e2d897a0333af193e9c1af39ba68383054144078d4bf7882e22ec975"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0007",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 7,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "a4ffbd1a49380434285c7c5f9369cafc2f679006857bb69dbbb83b24a5829f69"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0008",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 8,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "97c32aac304da5a8b05245b47cbf55daf569d32205bc0210e8f69829baa11587"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0009",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 9,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "9dac45b760640e69048d52a658dff81add9561545770f11c0b9aa57bf31c2803"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0010",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 10,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "dd528bddc65c19b92ca09cb2942949474ac1764180d8091d494b34d302811b54"
+    },
+    {
+      "chunk_id": "DEV3-mfa_device_recovery:0011",
+      "doc_id": "DEV3-mfa_device_recovery",
+      "source": "mfa_device_recovery.md",
+      "chunk_index": 11,
+      "title": "Registered-device recovery and authentication case evidence",
+      "content_hash": "20a3506436d61b3a955fc8075670a8befa216287204d139bcbe21a84d3b27bc5"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0000",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 0,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "01ecb1166ad6a9d7dc064c39fc5f1e541d3ec301285a6db1fb11b7f7babcda03"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0001",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 1,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "83ddfef31895873feeea5e0abc2060338ceab36b206f3af961f73bd634253048"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0002",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 2,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "a12fc40609a6b79cc85b9fdbefae6213f753f57b9820230af382245b41046ea6"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0003",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 3,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "6f02f7034f45b8aa13a84113e06dcb4e4957cd56b6af84f51af3668eeed01d9e"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0004",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 4,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "690b9ff6e795d686a33e21addf478e9762352f5d94fe9a74e8684965c6d62463"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0005",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 5,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "f6a4c378ad82de8fd1faf6911bf26987d539092d7bab1065e7441aaf8f45e9cf"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0006",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 6,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "3108829202e8b2cd47d86913ed2560ded4c11d625198d06595c1f2cab1ae9b7b"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0007",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 7,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "551d4d8e28532991e0b187eb4429a6e17911d57d7c310371989faa25f2acdc7a"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0008",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 8,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "df68b0379f0445cd56a28881a6a65547bc055d79e5d58c960737929ba3baff93"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0009",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 9,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "9dbe0eb4183b89151103501a726a514126dc20530df5e608767b6b5c7cf89746"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0010",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 10,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "a235b73d1b53107060245979b29b758425d3eab67e8222d85f85ef0a06d20e33"
+    },
+    {
+      "chunk_id": "DEV3-printing_secure_release:0011",
+      "doc_id": "DEV3-printing_secure_release",
+      "source": "printing_secure_release.md",
+      "chunk_index": 11,
+      "title": "Secure print release and employee queue handling",
+      "content_hash": "1a35cd61c5cfb618b2d01bab8701bcbb0870230b2795755138279ee081416b32"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0000",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 0,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "35a1c31c48cd944bdcb7a8bf2f358b3e199536c9edf022eff8cf7b357d329dd7"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0001",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 1,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "995a484ccb198636548c483cb439a06c60a4a979c7abffe07a9c881f7cb41088"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0002",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 2,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "c8240afa221b18542a44ba3374593e06ac4c574d77bb25c534928260724f1c87"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0003",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 3,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "461277e67ac8bec208b5e80b8a215ab6577478a2f9de5fc8e59da319770a0def"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0004",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 4,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "0bc82f8581417e08e13aea14cbf9fff9ea44de0c009b0535212c067a9564e078"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0005",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 5,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "8803a8a55e0c9db1745af1607b5804835656fe5a34ee8f86046c86cf3e279791"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0006",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 6,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "d7b6bf9bcbd1cc7cc504ff0ae14f7eb0dfcbed64667741973b18d3d99c9d4a57"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0007",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 7,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "76e2b072f9380540fd97b9a80446198e88b03e64e70d18dcc1576a32dbeb4642"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0008",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 8,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "3a7ee66311c5dd76ab9271684d52801292bd4266d570700b657e647d585f4312"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0009",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 9,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "b850eb41a136e48c1c1a88075c94f3809e0f49f1be8978f8bba25944b93a59aa"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0010",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 10,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "535c43dec148523ab950baae8f0d4c08eb86d56668f85a131f3ce7950ece3de1"
+    },
+    {
+      "chunk_id": "DEV3-printing_shared_operations:0011",
+      "doc_id": "DEV3-printing_shared_operations",
+      "source": "printing_shared_operations.md",
+      "chunk_index": 11,
+      "title": "Shared print service operations and maintenance handover",
+      "content_hash": "c0346a2335d6be8be90cd647112ac907493370b53a968932613625bf8ab593d3"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0000",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 0,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "c02abd79f927150ec8e8a61503cbd19aa243ac967d5279c4cd662c87f9a1ec33"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0001",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 1,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "c7c6bcffad0b0e02a1215a2cef0952a87929f3091e03ea2bc89f36bb47b40f21"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0002",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 2,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "1c08a8017e778125c7c88a980180572428bc8c12362f38cd9816e80154f6d1db"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0003",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 3,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "c9df71a843abccd2d8c4c77bbb1007219943f9a2fe347a76328f89f55706f964"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0004",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 4,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "8d830b40d77aa4a8bc680179ea6e3026970567c49c4ba2dee47f9e471141e5aa"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0005",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 5,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "8b622b9370baf6ed1a55e20d84abcf9f567d2ae48022f6735e9596d2bbbf0a10"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0006",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 6,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "5ae1f6d7d293ec4551859d960c85599d115ceec8ed7eac74d074f61c2bce2b0d"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0007",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 7,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "e9317bd9310c0f2232fa326895ad869aa2efdf0bfe9477f27b36f2dd1b170b57"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0008",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 8,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "27ff7879bdbd94daa18d67d5a51be8edcd87146b07501ebdd6965a40dd0465c4"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0009",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 9,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "e92a96364743c8bf62556f1f25a0739f3b3390a0887b3f315c67e93309819077"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0010",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 10,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "d1aa3663481c425d3f5f8613e5f87be6ce736e806a33116f223f4966fae1ee0a"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0011",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 11,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "084b06ee6d4936f4de98acebb1e5f2a09a883f1c310797034141a68c25fe387d"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0012",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 12,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "5215c152a366f331fb04b597a9ab2288586b8d0bba0f9cca98514473f142c545"
+    },
+    {
+      "chunk_id": "DEV3-vpn_gateway_history:0013",
+      "doc_id": "DEV3-vpn_gateway_history",
+      "source": "vpn_gateway_history.md",
+      "chunk_index": 13,
+      "title": "Gateway migration archive and session-expiry notes",
+      "content_hash": "202cd34639fa29508a486b5f3e5795bd70f1dc6bab8323c0cf358c1637096a87"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0000",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 0,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "c49d7e94c0a79241acf7ee008ae1246f2013c3c7460f05d3333608c1a5e7b2b0"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0001",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 1,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "64195d32a3dad0789e3ad2f563179be18baafb0057c07071ba7a880ea37f24a2"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0002",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 2,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "37f6ec63bf5a898824da7a84657e087586cd54b8a1333f9f9b86806b92e917e9"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0003",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 3,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "116c21118bbd2c0859df708e45df2149c28ec20f5c3c0082b76f49049401ab0f"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0004",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 4,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "1f868963f350741584d447a3e7d68d5f8ab16bf5aa00d84545ecd1930113f84d"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0005",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 5,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "edb76af09784498ee7a2b413d3cdf8d7321ce4b31956593a714be6887e7ede11"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0006",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 6,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "80566267d3857d87799d464d5b11ce7fb99fd3c2f9f3007d296e203d848462d3"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0007",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 7,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "0d791fa6ac77233d5b6ce03c443b2a4ecb97f7c493366f35ed4eb30a70c6e66f"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0008",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 8,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "3a0da3f55035b94281c66563bbf234e4e1df9041cd323bc19c1b7b7943483e52"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0009",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 9,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "9caf7fa4169b773f98f04de25c3e7a82de5f980bd1464d108ed8302ba2f4f54a"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0010",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 10,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "9ad9890ea1d7c775f639178bcfddf34c8cb97b412bd0e8ec9c922d051e5fc31e"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0011",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 11,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "d9d737805413fa1d6959c1ceb6456afd5db52f90c0746632be027aeef719c4af"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0012",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 12,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "2cfb4b397dcf8c2ddfdca762e802a0d7bfa14085d8f0276433aa6b50ca4324dc"
+    },
+    {
+      "chunk_id": "DEV3-vpn_remote_access:0013",
+      "doc_id": "DEV3-vpn_remote_access",
+      "source": "vpn_remote_access.md",
+      "chunk_index": 13,
+      "title": "Remote access client operations and gateway routing",
+      "content_hash": "0781b8185754fe90f6fd8506441f8a10931fd1dd727fb326a582b214e321bd67"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0000",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 0,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "a6276aa43c22beef43dbc0adc1d88fefcf714531ffeffd6f363fcf12ddefbc00"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0001",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 1,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "41aa5ec9866360ad592572c10d47698a86580a95fcb59673381500e425de2a85"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0002",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 2,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "c010db9d64c9600c246369847b44983a29dfab896480d2cd9dc77db6fa3b4548"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0003",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 3,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "e1d6914017b9b4d3d7a4ebd46df948c78081cc14991061d2e480ce9c599728ab"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0004",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 4,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "dcca5c218aff6e860430db5e2ed33910917fdf105b957417ef026601d4ffa6e3"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0005",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 5,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "ac50e1417041b55d26bd7f397287715f3c177ac9d7a0737ba2eef19dfaa42c87"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0006",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 6,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "84c84376728a4ec763fb57323b1121f383e8097483243c763e31927944b02764"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0007",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 7,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "5ba3e05bfd1eda1486827c3fee46413fbb4987ac1cf389546a5c2df8bf2490ad"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0008",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 8,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "939c6685b164b5ff408f0720ad1ccaef7d1b23f4a8eadc5b04c9d490deefa13f"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0009",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 9,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "e37c0f9de56faf637e64efb44399bbe0e8adf1a3deae87348fbdde9fb349ad1d"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0010",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 10,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "23b394da86534c8c3ef79dbac4381a039044a7a08ed0070e0a7f1a556712c2c1"
+    },
+    {
+      "chunk_id": "DEV3-wifi_staff_access:0011",
+      "doc_id": "DEV3-wifi_staff_access",
+      "source": "wifi_staff_access.md",
+      "chunk_index": 11,
+      "title": "Staff wireless admission and roaming operations",
+      "content_hash": "9ba526d8be1615ea21969f6d0d97ea9b6184fffd2beb71d1bcc5198ac9fb4f11"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0000",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 0,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "d0838c8d2376967fcabff33aefece44888704f501dca96619766c44440b4ac6a"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0001",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 1,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "3e5b53b816c567d608bd30206f69bf5b5e88cfc9caf1e025187d791a4c59d2a5"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0002",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 2,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "f9b5a2b6c2cd09465d134fc3be389bb4e9ae86a47da51f81e10a157cdf9a7230"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0003",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 3,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "2aa8d4c3cef18204c009b2c14ee46135d3c13386aa75182e778591c2730f2bb5"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0004",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 4,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "bfd421fce846b3bd94d26f5711c04bcf8b40bb85ea41508d672e68907f714bc1"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0005",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 5,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "eff85ed1918647242d9ae3bb448c1342d68da04fab182f33c9cbe59e27829e81"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0006",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 6,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "80d319a5720bbbba9364fc4dc9b92514b2660c52f96b9cedf21ccddec0af7993"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0007",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 7,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "86f8fd82b9b6c0e3bfdabcda79a028e94e618c296e9a069679d76f27eb8198d6"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0008",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 8,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "946598142f4e0b37b63d46c81696072b5af164a6f6655242ffd8d3615906b5c3"
+    },
+    {
+      "chunk_id": "DEV3-wifi_visitor_portal:0009",
+      "doc_id": "DEV3-wifi_visitor_portal",
+      "source": "wifi_visitor_portal.md",
+      "chunk_index": 9,
+      "title": "Visitor wireless portal and hosted-device procedures",
+      "content_hash": "c064c9ff4ee91007dd87165387e01a5fbcad9f9f63b31a91450b1fcff338fe08"
+    }
+  ],
+  "provenance": {
+    "source_type": "authored_development_test_data",
+    "real_organizational_policy": false,
+    "held_out_inputs_used": false,
+    "human_review": "pending",
+    "body_disclaimers": "omitted for realistic reading; provenance retained here and in the report"
+  }
+}

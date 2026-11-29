@@ -1,0 +1,323 @@
+T10 command/outcome record
+
+User requested careful progression after T09. Readiness assessment only
+until the employee-facing workflow/T11 boundary is clarified. No .env
+inspection, provider calls, held-out access, or runtime knowledge change.
+
+Shell 210
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0; clean worktree before T10.
+
+Shell 211
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from pathlib import Path
+import html, re, sys
+sys.stdout.reconfigure(encoding='utf-8')
+text = re.sub(r'<[^>]+>', '\n', html.unescape(Path('docs\\smartit-technical-plan-revised.txt').read_text(encoding='utf-8')))
+text = re.sub(r'\n[ \t]*\n+', '\n', text)
+start = text.index('13.4 LLM draft')
+end = text.index('13.7 Confirmation and idempotency', start)
+print(text[start:end])
+for term in ('T10Add', 'T11Implement'):
+    start = text.index(term)
+    print(text[max(0,start-80):start+240])
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0. Confirmed model-drafted title/description/user-reported
+platform/attempted steps/relevant evidence/missing information, tool-free
+provider-configurable drafting, explicit editable manual fallback on failure,
+durable evidence version/doc/chunk IDs, and DRAFT -> REVIEW_READY read-only
+snapshot. T10 acceptance: approved draft shown before submission; T11:
+confirmation/idempotency edit/retry/conflict/restart tests.
+
+Read-only findings:
+- T09 new core exists with exact snapshot approval and separate mcp_tickets;
+  legacy UI still uses draft-ID/service workflow.
+- Validated chat currently explicitly promises no ticket drafting/creation;
+  enabling an explicit draft action there is a behavioral scope change.
+- Existing legacy draft only extracts title/description; cannot be relabeled
+  as the revised model-draft contract or silently used as durable evidence.
+- Stopped before edits to ask for UI integration and T11 submission boundary,
+  plus any bounded external fictional prompt-check authorization.
+
+User scope/verification decisions:
+- Approved explicit draft action on completed validated responses; editable
+  draft then read-only review then separate Confirm exact snapshot using T09.
+  Preserve legacy forms; basic safety checks now, full lifecycle in T11.
+- Authorized exactly two drafting calls using newly authored fictional user
+  facts/evidence through existing DeepSeek config, no retries/repairs.
+- Saved drafts and core tickets exposed separately in My requests; no guessed
+  legacy service ID and no model-driven submission or escalation trigger.
+
+Shell 212
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting tests.test_answer_contract tests.test_validated_chat -v; exit $LASTEXITCODE
+Outcome: exit 1; 48 tests ran in 20.996 s, two errors. Old test snapshots
+lacked doc_id, causing KeyError after adding durable doc IDs to saved passages.
+Actual corpus chunks contain doc_id (read one v1 row only); do not infer IDs by
+splitting chunk labels. Updated two synthetic test rows with explicit doc_id,
+asserted its exact preservation/tampering rejection, and made incomplete new
+snapshot metadata an explicit AnswerValidationError rather than a KeyError.
+Historical Passage instances can still omit doc_id for reading; drafting
+rejects cited historical evidence without durable IDs. Existing answers are not
+relabelled. Snapshot-producer metadata is additive; output JSON schema unchanged.
+All new draft/workflow tests passed in this initial attempt.
+
+Tool-only corrections:
+- Initial searches guessed nonexistent requests.py/requests_ui.py; observed
+  app routing uses portal.py instead, then inspected exact relevant functions.
+- A patch applied snapshot/test updates but failed an unused-import cleanup
+  context; reapplied only the unattempted two-line import removal.
+- Pylance ticket_drafting, ticket_workflow, revised_ticket_ui, and app diagnostics
+  empty. Reused existing tool-call rejection/timeout helper and model factory,
+  no new dependencies. New drafting owns/closes its async HTTP client per run.
+
+Shell 213
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting tests.test_answer_contract tests.test_validated_chat -v; exit $LASTEXITCODE
+Outcome: exit 0; all 48 tests passed in 19.439 s. Includes manual fallback for
+invalid JSON/duplicate fields/invented platform or step quotes/unknown refs/
+provider timeout/tool calls; draft/review zero tickets, exact confirmation,
+employee isolation, one real subprocess submission, and readable AppTest review.
+
+Shell 214
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-draft-smoke.py'; exit $LASTEXITCODE
+Outcome: exit 0; exactly TWO authorized fictional drafting calls, no retries,
+repairs, retrieval, corpus passages, ticket submission, or held-out data.
+Full input fixtures/raw responses/provider-model/prompt hash/checks persisted
+in docs/T10-draft-smoke.json. Both automated (not fallback), with expected
+evidence, quoted reported platform/step or null/empty unknown values, and
+visible missing information.
+Manual review: first response quotes Windows 11 / I reopened Demo Mail and
+preserves paused-message symptom, no invented diagnosis/contact/urgency/impact.
+Second has platform=null, steps_attempted=[], evidence_ids=[], acknowledges no
+fixes attempted and missing device/error/scope facts. Missing-info questions are
+not represented as completed troubleshooting. Small adherence sample only,
+not universal factuality, relevance, or alternate-provider certification.
+
+Shell 215
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting tests.test_answer_contract tests.test_ticket_core tests.test_tool_boundary tests.test_ticket_flow tests.test_ui tests.test_requests tests.test_validated_chat tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exit 0; 99 tests passed in 116.964 s. Full-app AppTest proves answer
+alone does not draft, explicit drafting creates editable details, save opens
+read-only review without ticket creation, My requests retains the review,
+separate confirmation invokes real local MCP, persisted core request is visible,
+and legacy ticket count is unchanged. The earlier AppTest attempt used an
+unsupported session-state .filtered_state attribute; corrected to the actual
+membership/indexing API before this successful run.
+
+Shell 216
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+Outcome: attached isolated preview started; readiness checked in shell 217.
+Replayed first saved fictional draft, mocked retrieval/answer and a timeout
+fallback; no extra model/provider call. Explicit confirmation used real local
+MCP against an isolated SQLite database. Stopped via stop_powershell(216)
+after browser checks, then restarted as 218 to load changed imported portal
+code; database deliberately retained until independent readback.
+
+Shell 217
+Command:
+$response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:18527/_stcore/health' -TimeoutSec 10; Write-Output ('T10 preview health: ' + $response.StatusCode + ' ' + $response.Content); exit 0
+Outcome: exit 0; HTTP 200 ok.
+
+Browser tool observations, first preview:
+- Reusing the older browser page timed out clicking an enabled/stable control;
+  switched to a fresh page rather than repeating the same failed attempt.
+- Explicit drafting showed editable fields and no confirm button. Saving
+  showed read-only title/problem/platform, attempted steps/missing information,
+  and durable version/document/chunk references.
+- Separate confirmation created SIM-daf773a66fb54c619bdf9b35ec0a6085.
+- A wait for visible success initially timed out because the Created expander
+  was collapsed; opening it showed the actual receipt. This was not a failed
+  creation or permission to create another request.
+- My requests retained the exact simulated request. Browser inspection exposed
+  misleading legacy "0 request(s)" above the separately listed revised records.
+  Corrected ordering and scoped those labels/filters/counts to Service-linked
+  requests; clarified Home/sidebar captions without merging incompatible data.
+- Screenshot of the review was inspected; raw evidence/receipt state is
+  persisted separately in T10-ui-check.json, not inferred from a screenshot.
+
+Shell 218
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m streamlit run 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview.py' --server.address 127.0.0.1 --server.port 18527 --server.headless true --browser.gatherUsageStats false
+Outcome: attached preview restarted to load final portal module changes.
+Existing isolated database retained. Readiness checked in shell 220.
+Eventually stopped explicitly via stop_powershell(218) before shell 223.
+
+Shell 219
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting tests.test_ui tests.test_requests -v; exit $LASTEXITCODE
+Outcome: exit 0; 28 tests passed in 41.566 s. Includes configured model
+identity, max_retries=0, client closure, visible manual fallback/no-confirm
+before review, and explicit service-linked versus simulated-request counts.
+
+Shell 220
+Command:
+$response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:18527/_stcore/health' -TimeoutSec 10; Write-Output ('Reloaded T10 preview health: ' + $response.StatusCode + ' ' + $response.Content); exit 0
+Outcome: exit 0; reloaded preview HTTP 200 ok.
+
+Browser tool observations, restarted preview:
+- Reloaded My requests and signed in again with fictional seeded username alex.
+  Created request persisted across preview restart.
+- Initial immediate visibility check returned false while the Streamlit rerun
+  was incomplete; waited for exact scoped count. Then separateCounts=true,
+  simulatedRecords=true, and ambiguous "0 request(s) in this view" count=0.
+- Navigated Get support; sent a newly authored fictional "manual fallback"
+  exercise handled by the local replay helper, not a provider.
+- Explicit draft action produced fallbackVisible=true and
+  confirmBeforeReview=0; unknown platform/attempted steps remained blank.
+- Corrected fallback warning wording to say preparing a draft did not submit
+  a ticket, rather than incorrectly suggesting a subsequently confirmed
+  manual request was never submitted. Final tests below cover final code.
+
+Shell 221
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting tests.test_answer_contract tests.test_ticket_core tests.test_tool_boundary tests.test_ticket_flow tests.test_ui tests.test_requests tests.test_validated_chat tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exit 0; 100 tests passed in 114.130 s after final UI/count/fallback
+wording corrections. Expected negative-case warnings are retained in output.
+This is the related regression group, not every repository test.
+
+Final Pylance checks:
+- revised_ticket_ui.py diagnostics empty.
+- portal.py: only two unused callback-parameter hints, chat_page/request_page;
+  no errors. Existing callback signatures preserved.
+- Earlier answer_contract.py and all new draft/workflow/app checks were empty.
+
+Shell 222
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from contextlib import closing
+import json, sqlite3
+from pathlib import Path
+from support import store
+path = Path(r'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview-data\preview.sqlite3')
+with closing(sqlite3.connect(path)) as db:
+    db.row_factory = sqlite3.Row
+    drafts = [dict(row) for row in db.execute('SELECT * FROM mcp_drafts ORDER BY created_at')]
+    tickets = [dict(row) for row in db.execute('SELECT * FROM mcp_tickets')]
+    legacy_count = db.execute('SELECT COUNT(*) FROM tickets').fetchone()[0]
+    assert db.execute('PRAGMA quick_check').fetchone()[0] == 'ok'
+assert len(drafts) == 2 and len(tickets) == 1 and legacy_count == 0
+created = next(row for row in drafts if row['state'] == 'CREATED')
+manual = next(row for row in drafts if row['state'] == 'DRAFT')
+assert created['ticket_id'] == tickets[0]['ticket_id']
+assert created['review_json'] == tickets[0]['payload_json']
+assert json.loads(manual['data_json'])['generation']['error_type'] == 'TimeoutError'
+report = {'purpose':'T10 isolated browser replay and local guarded MCP submission evidence',
+          'created_at_utc':store.now(), 'preview_database':str(path),
+          'generation':'Saved fictional draft replay; mocked answer/retrieval, zero additional provider calls',
+          'browser_observations':['Explicit draft button produced an editable form, zero confirm buttons before review',
+              'Save for review produced zero title inputs, read-only snapshot, platform, attempted steps, missing information and durable refs',
+              'Separate Confirm exact snapshot produced the simulated ticket via real local MCP',
+              'My requests showed retained simulated record separately from zero service-linked requests',
+              'After preview restart/sign-in the created ticket remained visible',
+              'Simulated drafting timeout displayed manual fallback, blank unknown platform/steps and no pre-review confirm'],
+          'created_draft':created, 'manual_draft':manual, 'ticket':tickets[0],
+          'checks':{'exact_review_payload_persisted':True,'one_core_ticket':True,'zero_legacy_tickets':True,
+                    'manual_draft_did_not_submit':True,'sqlite_quick_check':'ok'},
+          'limitations':['Display replay is not another live model generation or real corpus retrieval',
+                         'Basic restart observation is not T11 full lifecycle/crash/concurrency certification']}
+output = Path('docs\\T10-ui-check.json')
+with output.open('x',encoding='utf-8') as handle:
+    json.dump(report,handle,indent=2)
+    handle.write('\n')
+print('Persisted UI evidence:',output,'| exact reviewed payload, one core ticket, two drafts, zero legacy tickets')
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0; independent SQLite checks passed and actual payload/readback
+evidence saved to new docs/T10-ui-check.json without overwriting prior evidence.
+
+Documentation:
+- Added T10-ticket-drafting-review.md and updated README/TASKS/T09 report to
+  distinguish historical T09 completion from the now separately approved UI.
+- No new dependency, fallback-provider certification, latency claim, held-out
+  evaluation, or T11 advancement. Human semantic review remains necessary.
+
+Shell 223
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Remove-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview-data\preview.sqlite3','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview.py','C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-draft-smoke.py' -Force -ErrorAction Stop; Remove-Item -LiteralPath 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\t10-preview-data' -ErrorAction Stop; $listeners = @(Get-NetTCPConnection -LocalPort 18527 -State Listen -ErrorAction SilentlyContinue); if ($listeners.Count -ne 0) { throw 'Preview listener remains' }; Write-Output 'Exact T10 helper scripts/database removed; empty preview directory removed; port 18527 listeners: 0'; @'
+import hashlib
+from pathlib import Path
+from support import versioned_kb
+bundle = versioned_kb.resolve_active()
+assert bundle.version == 'v2'
+assert bundle.manifest_hash == '712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936'
+print('Active v2 bundle unchanged:', bundle.manifest_hash)
+plan_hash = hashlib.sha256(Path('docs\\smartit-technical-plan-revised.txt').read_bytes()).hexdigest()
+assert plan_hash == '97b8a9189c8f06af87db04d1cbd84ae3921cc8762dc7f0fdac42bc626ae88b45'
+print('Revised plan unchanged:', plan_hash)
+for name in ('T10-draft-smoke.json','T10-ui-check.json','T10-ticket-drafting-review.md','T10-command-log.txt'):
+    assert (Path('docs') / name).is_file()
+print('All T10 evidence/report files persist')
+'@ | .\.venv\Scripts\python.exe -; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager diff --quiet -- corpus requirements.lock.txt; if ($LASTEXITCODE -ne 0) { throw 'Unexpected corpus or lock-file changes' }; git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output 'Tracked corpus/lock unchanged; whitespace clean'; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0. Preview 218 stopped first; exact three helper/database files
+and then their empty directory removed without recursive deletion. OS listener
+table reported zero port 18527 listeners. Active v2 manifest hash unchanged;
+revised plan hash unchanged; tracked corpus/lock unchanged; whitespace clean.
+All four T10 evidence/report files persist. Only expected T10 code/tests/docs
+are modified/untracked; no assistant commit. T11 not started.
+
+Post-review diagnosis and wording refinement
+
+User reported a legacy chat MCP search timeout and requested warmer drafting
+button text. Later clarified that the demo should read as a real service desk,
+then explicitly instructed: "no need to fix the legacy, keep the legacy unchanged".
+The unfinished legacy patch and its new regression test were withdrawn.
+The only retained behavior change is the validated-chat button label:
+"Still need help? Draft a ticket for our support team". Tooltip, review and
+confirmation remain unchanged. README/report/test selector updated together.
+The legacy timeout remains unresolved; no T11 work or provider calls.
+
+Shell 224
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; @'
+from contextlib import closing
+import json, sqlite3
+from pathlib import Path
+path = Path('data\\support.db')
+if path.is_file():
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        print('Saved retrieval settings:', db.execute('SELECT key,value FROM rag_settings').fetchall())
+        print('Recent MCP/search event metadata:', db.execute("SELECT component,operation,state,duration_ms,detail FROM runtime_events WHERE component IN ('MCP','Retrieval') ORDER BY rowid DESC LIMIT 12").fetchall())
+else:
+    print('Default runtime database absent; no production DB inspected')
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0. Existing T10 changes present. Default DB had no saved RAG
+settings; recent retrieval event metadata showed earlier lexical/hybrid calls.
+Read-only inspection, no credentials or user ticket text read.
+
+Shell 225
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+for name in ('t03-corpus-v1.sqlite3','t08-corpus-v2.sqlite3'):
+    path = Path('data') / name
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        print(name, 'retrieval settings:', db.execute('SELECT key,value FROM rag_settings').fetchall())
+        print('Recent MCP/search event metadata:', db.execute("SELECT component,operation,state,duration_ms,detail FROM runtime_events WHERE component IN ('MCP','Retrieval') ORDER BY rowid DESC LIMIT 8").fetchall())
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0. Synthetic v1 DB had hybrid saved; recorded
+search_knowledge_base error McpError at 45011.5 ms, following successful status
+and ticket lookup. Synthetic v2 DB had lexical saved. This identifies the
+legacy search timeout but does not establish which dense operation stalled.
+Installed FastMCP source confirmed StdioTransport defaults keep_alive=True.
+
+Shell 226
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_tool_boundary.ToolBoundaryTests.test_stdio_transport_is_not_kept_alive_after_turn -v; exit $LASTEXITCODE
+Outcome: exit 1; one added test failed in 0.212 s: keep_alive was True.
+An initial legacy fix set keep_alive=False and introduced bounded retrieval
+worker/fallback. User then excluded legacy changes; all those edits and the
+new test/worker were removed before completion, not claimed as a tested fix.
+
+Shell 227
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --exit-code -- support\assistant.py support\mcp_server.py support\retrieval.py tests\test_tool_boundary.py; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; if (Test-Path -LiteralPath 'support\retrieval_worker.py') { throw 'Withdrawn legacy worker remains' }; & .\.venv\Scripts\python.exe -m unittest tests.test_revised_drafting -v; exit $LASTEXITCODE
+Outcome: exit 0. All four legacy files have no diff against HEAD; withdrawn
+worker absent. All 13 revised drafting tests passed in 14.309 s, including the
+full-app click on the new empathetic label, unchanged save/review/confirmation,
+and isolated real local MCP submission. Model calls mocked; no external calls.

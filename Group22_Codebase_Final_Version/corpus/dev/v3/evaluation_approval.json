@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "set_id": "t12-v3-hard-mode-development",
+  "question_set_sha256": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+  "label_set_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033",
+  "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+  "approved_by": "User, explicit in-session Option 3 approval",
+  "approved_at_utc": "2026-11-06T08:34:48.322Z"
+}

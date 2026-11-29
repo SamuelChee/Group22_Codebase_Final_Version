@@ -1,0 +1,13 @@
+model,citation_profile,condition,n,strict_three_field_json,valid_contract,expected_status_and_valid_contract
+DeepSeek,inline,no_rag,24,23,23,15
+DeepSeek,inline,dense,24,24,23,23
+DeepSeek,inline,hybrid,24,24,23,23
+DeepSeek,sources_only,no_rag,24,23,23,15
+DeepSeek,sources_only,dense,24,24,24,24
+DeepSeek,sources_only,hybrid,24,24,24,24
+Gemma,inline,no_rag,24,24,23,7
+Gemma,inline,dense,24,24,13,13
+Gemma,inline,hybrid,24,24,11,11
+Gemma,sources_only,no_rag,24,24,23,10
+Gemma,sources_only,dense,24,24,15,14
+Gemma,sources_only,hybrid,24,24,19,18

@@ -1,0 +1,33 @@
+{
+  "user_response": {
+    "models": "DeepSeek only, both inline and sources-only: 48 new answers",
+    "test_surface": "Evaluation pipeline: BM25 retrieval \u2192 model \u2192 validation \u2192 saved evidence and semantic grading",
+    "judge": "Same approach as before: assistant assessment plus blinded separate-context Copilot judge",
+    "comparison": "Generate BM25 only and compare with the saved historical three conditions",
+    "evidence": true
+  },
+  "recorded_at_utc": "2026-11-08T07:25:58+00:00",
+  "approved_answer_ceiling": 48,
+  "condition": "bm25",
+  "models": [
+    "deepseek-flash"
+  ],
+  "citation_styles": [
+    "inline",
+    "sources_only"
+  ],
+  "retries": 0,
+  "repair_attempts": 0,
+  "external_judge_api_calls": 0,
+  "held_out_access": false,
+  "ui_changes_authorized": false,
+  "original_input_approval": {
+    "schema_version": 1,
+    "set_id": "t12-v3-hard-mode-development",
+    "question_set_sha256": "1862be5dcee785b9b3a0e34ab8456cdf49face285837ffb00b3173fb8c259a48",
+    "label_set_sha256": "36942259acb5de21c78a5f1c14ea5fc9dbc2efb8415561ce5fa3c474db3fb033",
+    "bundle_manifest_hash": "ab5cd6a35146a89d63af94c994318703d016ac3165cd37afe251601bb9b35bad",
+    "approved_by": "User, explicit in-session Option 3 approval",
+    "approved_at_utc": "2026-11-06T08:34:48.322Z"
+  }
+}

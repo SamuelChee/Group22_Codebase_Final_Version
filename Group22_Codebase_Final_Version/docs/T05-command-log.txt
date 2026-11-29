@@ -1,0 +1,247 @@
+# T05 command record
+
+## 1. Compare the attached plan and inspect T05 requirements
+
+```powershell
+$attachment = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\33937022-d06f-4ebb-998a-b1fd0daa7a7a\Pasted text #1.txt'; $saved = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\docs\smartit-technical-plan-revised.txt'; $s = [System.IO.File]::ReadAllText($attachment); Write-Output ('Attachment characters: ' + $s.Length); Write-Output ('Attachment SHA256: ' + (Get-FileHash -LiteralPath $attachment -Algorithm SHA256).Hash); Write-Output ('Saved plan SHA256: ' + (Get-FileHash -LiteralPath $saved -Algorithm SHA256).Hash); foreach ($term in @('9.2 Lexical retrieval', '9.3 Hybrid retrieval', '9.6 Retrieval inspector', 'T05Add', '14.7 Controlled dense-versus-hybrid')) { $i = $s.IndexOf($term); Write-Output ('--- ' + $term + ' at ' + $i + ' ---'); if ($i -ge 0) { Write-Output $s.Substring($i, [Math]::Min(1000, $s.Length - $i)) } }
+```
+
+Outcome: exit code 0; attachment length 84,737 characters and SHA-256 `97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45`, matching the saved revised plan. All requested sections were found. T05 calls for BM25 and reciprocal-rank fusion with shared chunk IDs; the plan's starting configuration specifies up to 20 candidates per retriever, equal contribution, RRF constant 60, and top three results.
+
+## 2. Check T04 artifacts and local embedding model
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short --branch; $code = $LASTEXITCODE; Write-Output ('Git status exit: ' + $code); Write-Output ('Isolated corpus database exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t03-corpus-v1.sqlite3') -PathType Leaf)); Write-Output ('Isolated dense index marker exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t04-corpus-v1-chroma\dense-snapshot.json') -PathType Leaf)); try { $response = Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/tags' -TimeoutSec 5; $matches = @($response.models | Where-Object { $_.name -eq 'qwen3-embedding:0.6b' }); Write-Output ('Matching local embedding models: ' + $matches.Count); if ($matches.Count -eq 1) { Write-Output ('Embedding digest: ' + $matches[0].digest) } } catch { Write-Output ('Local embedding service unavailable: ' + $_.Exception.GetType().Name); exit 1 }; exit $code
+```
+
+Outcome: exit code 0; branch `feat/enchancements`, no short-status changes printed. The isolated T03 database and T04 index marker existed. The local service returned one `qwen3-embedding:0.6b` model with digest `ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d`.
+
+## Human decisions
+
+The user reviewed and approved T04 for T05 development and authorized reuse of the synthetic T04 development queries plus additional synthetic tokenizer and fusion checks. No held-out data or gold labels were authorized.
+
+## 3. Verify the pinned dense prerequisite
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json
+from time import perf_counter
+from support import dense_v1, store
+
+root = store.ROOT
+corpus = root.joinpath('corpus', 'v1')
+database = root.joinpath('data', 't03-corpus-v1.sqlite3')
+index = root.joinpath('data', 't04-corpus-v1-chroma')
+t05 = root.joinpath('data', 't05-corpus-v1-bm25')
+if t05.exists():
+    raise SystemExit('The proposed T05 index destination already exists; no files were changed.')
+if not index.joinpath(dense_v1.MARKER).is_file():
+    raise SystemExit('The isolated T04 index marker is unavailable.')
+record = json.loads(root.joinpath('docs', 'T04-dense-inspection-final.json').read_text(encoding='utf-8'))['queries'][0]
+start = perf_counter()
+results = dense_v1.search(record['original_query'], corpus_dir=corpus, database=database, index_dir=index, top_k=3)
+duration = (perf_counter() - start) * 1000
+expected = record['results']
+if len(results) != 3 or [item['chunk_id'] for item in results] != [item['chunk_id'] for item in expected] or any(abs(actual['distance'] - saved['distance']) > 0.00001 for actual, saved in zip(results, expected)):
+    raise SystemExit('The pinned T04 results differ from the recorded development evidence.')
+print('T05 index destination exists:', False)
+print('T04 recorded top-three IDs and distances match:', True)
+print('Pinned corpus hash:', results[0]['corpus_hash'])
+print('Development query elapsed ms:', round(duration, 1))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('T05 dense prerequisite exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; the proposed T05 index destination did not exist, the T04 top-three IDs and distances matched the prior development evidence, and the corpus hash was `115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc`. The observed call took 2,930.8 ms; this is one observation, not a latency benchmark.
+
+## 4. Inspect the legacy tokenizer
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; @'
+from support.retrieval import _terms
+
+examples = ['SYN-PRINT-02', '0x0000011b', r'C:\Synthetic\Logs\client.log', '--client-version=1.2.3', 'Windows 11']
+for example in examples:
+    print(repr(example), '->', _terms(example))
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Legacy tokenizer baseline exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0. The legacy tokenizer preserved the hexadecimal token but split the synthetic hyphenated identifier, path, and option/version into components; `Windows 11` became `windows`, `11`. These were synthetic development inputs.
+
+## 5. New-test baseline (shell 131)
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_hybrid_v1.py -v; $code = $LASTEXITCODE; Write-Output ('T05 hybrid regression baseline exit: ' + $code); exit $code
+```
+
+Outcome: exit 1; import error because `support.bm25_v1` did not exist before implementation. No passing baseline is claimed.
+
+## 6. Core implementation tests (shell 132)
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_hybrid_v1.py -v; $code = $LASTEXITCODE; Write-Output ('T05 hybrid snapshot tests exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 10 tests passed in 3.088 seconds. Synthetic/mock embeddings with isolated real Chroma; not live model evidence.
+
+## 7. Resuming scope verification (shell 133)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; Write-Output ('Git status exit: ' + $LASTEXITCODE); $plan = Get-Content -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Raw; foreach ($term in @('9.2', '9.3', '9.6', 'T05')) { $pos = $plan.IndexOf($term); if ($pos -lt 0) { throw ('Plan term absent: ' + $term) }; Write-Output ($plan.Substring($pos, [Math]::Min(2200, $plan.Length - $pos))) }
+```
+
+Outcome: exit 0; git status contained only the seven previously recorded T05 paths. Bounded plan excerpts confirmed same-chunk BM25, up to 20 candidates per branch, equal RRF contribution with constant 60, deduplication by chunk ID, and inspector ranks/duration. PowerShell's default text decoding rendered some plan math incorrectly; the ASCII requirements were readable. No plan file was changed.
+
+## 8. Focused integration tests (shell 134)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import unittest
+from pathlib import Path
+print('Related test files:', [p.name for p in Path('tests').glob('*.py') if any(t in p.name for t in ('rag', 'dense', 'hybrid', 'search', 'content', 'retriev'))])
+loader = unittest.TestLoader()
+suite = unittest.TestSuite([loader.discover('tests', pattern='test_hybrid_v1.py'), loader.loadTestsFromNames(['test_ui.UITests.test_isolated_dense_inspector_guard_and_results', 'test_ui.UITests.test_isolated_bm25_and_hybrid_inspector_guards_and_ranks'])])
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T05 integration tests exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 16 tests passed in 8.583 seconds. Related files discovered: `test_dense_inspection.py`, `test_dense_v1.py`, `test_hybrid_v1.py`, `test_rag.py`. Streamlit emitted missing-ScriptRunContext warnings in its test harness; both inspector tests passed. No live model in this run.
+
+Pylance diagnostics (tool calls, not shell commands): `hybrid_v1.py` had no diagnostics; `bm25_v1.py` had an unused-Path hint, removed before subsequent validation.
+
+## 9. Live development rankings (shell 135)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & '.\.venv\Scripts\python.exe' 'scripts\inspect_hybrid_v1.py' --queries 'corpus\dev\dense_inspection.json' --output 'docs\T05-hybrid-inspection.json' --corpus-dir 'corpus\v1' --database 'data\t03-corpus-v1.sqlite3' --dense-index-dir 'data\t04-corpus-v1-chroma' --bm25-index-dir 'data\t05-corpus-v1-bm25'; $code = $LASTEXITCODE; Write-Output ('T05 live development inspection exit: ' + $code); exit $code
+```
+
+Outcome: exit 0. Five approved synthetic queries each returned 20 dense, 20 BM25, and 3 fused results. Existing dense index reused throughout; isolated BM25 index created for the first query, reused thereafter. Durations: 3604.5, 286.2, 245.8, 260.7, 245.9 ms. First call includes BM25 construction; its other latency components were not separately measured. These are observations, not benchmark or confidence claims.
+
+Pylance diagnostics: `developer.py` and `inspect_hybrid_v1.py` had no diagnostics.
+
+## 10. Related regressions (shell 136)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import unittest
+loader = unittest.TestLoader()
+patterns = ['test_dense_v1.py', 'test_dense_inspection.py', 'test_hybrid_v1.py', 'test_rag.py', 'test_ui.py']
+suite = unittest.TestSuite(loader.discover('tests', pattern=p) for p in patterns)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T05 related regressions exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; 45 tests passed in 40.376 seconds. Covers isolated dense retrieval, both inspection runners, BM25/RRF, legacy retrieval/settings, and the full UI test module. Streamlit test-harness warnings did not fail tests.
+
+## 11. Verify persisted live output and reopen (shell 137)
+
+The following is the exact executed Python input; its path literals used Python-compatible forward slashes.
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import json, math
+from pathlib import Path
+from support import bm25_v1, dense_v1, hybrid_v1
+corpus, database = Path('corpus/v1'), Path('data/t03-corpus-v1.sqlite3')
+dense_index, bm25_index = Path('data/t04-corpus-v1-chroma'), Path('data/t05-corpus-v1-bm25')
+snapshot = dense_v1._load_snapshot(corpus.resolve(), database.resolve())
+evidence = json.loads(Path('docs/T05-hybrid-inspection.json').read_text(encoding='utf-8'))
+queries = json.loads(Path('corpus/dev/dense_inspection.json').read_text(encoding='utf-8'))['queries']
+old = json.loads(Path('docs/T04-dense-inspection-final.json').read_text(encoding='utf-8'))['queries']
+assert len(evidence['queries']) == len(queries) == 5
+assert evidence['top_k'] == 3 and evidence['candidate_limit'] == 20 and evidence['rrf_constant'] == 60
+rows = 0
+for entry, query, prior in zip(evidence['queries'], queries, old):
+    assert entry['id'] == query['id'] == prior['id'] and entry['original_query'] == query['query']
+    assert entry['resolved_query'] is None and entry['corpus_hash'] == snapshot['corpus_hash']
+    assert len(entry['dense']) == 20 and len(entry['bm25']) <= 20 and len(entry['fused']) == 3
+    for branch, field in [('dense', 'dense_rank'), ('bm25', 'bm25_rank'), ('fused', 'fused_rank')]:
+        candidates = entry[branch]
+        assert len({item['chunk_id'] for item in candidates}) == len(candidates)
+        for rank, item in enumerate(candidates, 1):
+            assert item[field] == rank and item['corpus_version'] == snapshot['corpus_version']
+            assert item['corpus_hash'] == snapshot['corpus_hash']
+            expected = snapshot['chunks'][item['chunk_id']]
+            assert all(item[key] == value for key, value in expected.items())
+            rows += 1
+    for now, before in zip(entry['dense'][:3], prior['results']):
+        assert now['chunk_id'] == before['chunk_id'] and math.isclose(now['distance'], before['distance'], abs_tol=0.00001)
+    rankings = {}
+    for branch, field in [('dense', 'dense_rank'), ('bm25', 'bm25_rank')]:
+        for item in entry[branch]:
+            rankings.setdefault(item['chunk_id'], {})[field] = item[field]
+    fused = sorted(rankings, key=lambda key: (-sum(1/(60+r) for r in rankings[key].values()), key))[:3]
+    assert [item['chunk_id'] for item in entry['fused']] == fused
+    for item in entry['fused']:
+        ranks = rankings[item['chunk_id']]
+        assert item['dense_rank'] == ranks.get('dense_rank') and item['bm25_rank'] == ranks.get('bm25_rank')
+        assert math.isclose(item['rrf_score'], sum(1/(60+r) for r in ranks.values()), abs_tol=1e-12)
+    print(entry['id'], 'dense first:', entry['dense'][0]['chunk_id'], 'BM25 first:', entry['bm25'][0]['chunk_id'], 'fused first:', entry['fused'][0]['chunk_id'])
+first = evidence['queries'][0]
+saved = (bm25_index / 'index.json').read_bytes()
+reopened = hybrid_v1.search(first['original_query'], corpus_dir=corpus, database=database, dense_index_dir=dense_index, bm25_index_dir=bm25_index)
+assert all(reopened[group] == first[group] for group in ('dense', 'bm25', 'fused'))
+assert (bm25_index / 'index.json').read_bytes() == saved
+code = bm25_v1.search('SYN-PRINT-02', corpus_dir=corpus, database=database, index_dir=bm25_index)
+assert code[0]['source'] == 'printing_queue.md'
+print('Validated', rows, 'persisted rows, exact RRF order/formula, T04 dense compatibility, live reopen, unchanged BM25 bytes, and synthetic exact-code first result:', code[0]['chunk_id'])
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T05 persisted evidence verification exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; validated 215 rows, every snapshot field, rank order, deduplication, candidate limits and top-three output, exact RRF formula/order, and unchanged T04 top-three IDs/distances within 0.00001. A new process reopened both indexes and reproduced the first query's full rankings without modifying BM25 bytes. The live synthetic exact-code diagnostic returned `SYN-printing_queue:0000` first.
+
+| Query | Dense first | BM25 first | Fused first |
+|---|---|---|---|
+| dense-dev-01 | SYN-mfa_clock_connectivity:0000 | SYN-mfa_prompt:0000 | SYN-mfa_clock_connectivity:0000 |
+| dense-dev-02 | SYN-vpn_service_incident:0000 | SYN-vpn_service_incident:0000 | SYN-vpn_service_incident:0000 |
+| dense-dev-03 | SYN-email_sync:0000 | SYN-email_receiving:0000 | SYN-email_receiving:0000 |
+| dense-dev-04 | SYN-wifi_portal:0000 | SYN-wifi_portal:0000 | SYN-wifi_portal:0000 |
+| dense-dev-05 | SYN-printing_queue:0000 | SYN-printing_queue:0000 | SYN-printing_queue:0000 |
+
+Pylance validation: no syntax errors in `dense_v1.py` or `test_hybrid_v1.py`; no remaining diagnostics in `bm25_v1.py`. `retrieval.py` reported only an unused-`os` hint on the unchanged import, left untouched.
+
+## 12. Live Streamlit inspector (shell 138)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $env:PYTHON_DOTENV_DISABLED = '1'; $env:ANONYMIZED_TELEMETRY = 'False'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:SUPPORT_DB = Join-Path (Get-Location) 'data\t03-corpus-v1.sqlite3'; @'
+import json
+from pathlib import Path
+from streamlit.testing.v1 import AppTest
+from support import developer, dense_v1
+entry = json.loads(Path(r'docs\T05-hybrid-inspection.json').read_text(encoding='utf-8'))['queries'][0]
+app = AppTest.from_string('from support import developer\ndeveloper.retrieval_panel()').run(timeout=45)
+assert not app.exception
+for mode, group in [(developer.HYBRID_SNAPSHOT_MODE, 'fused'), (developer.BM25_SNAPSHOT_MODE, 'bm25')]:
+    next(x for x in app.selectbox if x.label == 'Retrieval mode').set_value(mode)
+    next(x for x in app.number_input if x.label == 'Top-N passages').set_value(3)
+    next(x for x in app.text_input if x.label == 'Test query').set_value(entry['original_query'])
+    next(x for x in app.button if x.label == 'Inspect retrieval').click().run(timeout=45)
+    assert not app.exception and not app.error
+    inspection = app.session_state['retrieval_inspection']
+    assert inspection['mode'] == mode and inspection['results'] == entry[group][:3]
+    assert all(any(item['chunk_id'] in caption.value for caption in app.caption) for item in entry[group][:3])
+    assert all(any(item['text'] == passage.value for passage in app.text) for item in entry[group][:3])
+    assert any('Resolved query: not applied' in x.value for x in app.caption)
+    assert any('not calibrated confidence' in x.value for x in app.caption)
+    if group == 'fused':
+        assert len(app.dataframe) == 2
+        assert any('fused rank 1' in x.value for x in app.caption)
+    print(mode, 'live inspector matched persisted top-three passages and ranks;', inspection['duration_ms'], 'ms')
+snapshot = dense_v1._load_snapshot((Path('corpus') / 'v1').resolve(), Path(r'data\t03-corpus-v1.sqlite3').resolve())
+assert snapshot['corpus_hash'] == entry['corpus_hash']
+print('No UI errors; corpus/database snapshot still verified.')
+'@ | & '.\.venv\Scripts\python.exe' -; $code = $LASTEXITCODE; Write-Output ('T05 live inspector verification exit: ' + $code); exit $code
+```
+
+Outcome: exit 0; live hybrid inspector matched persisted top-three passages and ranks in 330.6 ms; BM25 inspector matched in 62.2 ms. No UI exceptions or error messages; the database/corpus snapshot still verified. These are individual observations, not latency guarantees. Streamlit emitted the same bare-mode test-harness warning.
+
+## 13. Final persistence and scope check (shell 139)
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager diff --check; $code = $LASTEXITCODE; Write-Output ('T05 whitespace check exit: ' + $code); if ($code -ne 0) { exit $code }; $hash = (Get-FileHash -LiteralPath 'docs\smartit-technical-plan-revised.txt' -Algorithm SHA256).Hash; if ($hash -ne '97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45') { throw 'Approved technical plan hash changed.' }; foreach ($file in @('docs\T05-bm25-rrf.md', 'docs\T05-hybrid-inspection.json', 'docs\T05-command-log.txt', 'scripts\inspect_hybrid_v1.py', 'data\t05-corpus-v1-bm25\index.json')) { if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Missing T05 deliverable: ' + $file) } }; Write-Output 'Approved plan unchanged and T05 evidence/index files present.'; git --no-pager status --short; exit $LASTEXITCODE
+```
+
+Outcome: exit 0; whitespace check passed, approved plan SHA-256 unchanged, and all listed T05 evidence/runner/index files present. Git status showed only the 14 intended T05 implementation/documentation paths. No commit was created.
+
+Final Pylance diagnostic check of `hybrid_v1.py`: no diagnostics. T05 is ready for human review, with no known implementation blocker; no later task was started.

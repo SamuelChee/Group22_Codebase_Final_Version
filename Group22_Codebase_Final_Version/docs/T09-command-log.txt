@@ -1,0 +1,218 @@
+T09 readiness and bounded execution command/outcome record
+
+User requested careful progression to T09 if ready. No provider calls,
+held-out data access, ticket writes, dependency installation, or runtime
+configuration changes during readiness assessment. Attached .env not read:
+local MCP transport verification does not require exposing credentials.
+
+Shell 200
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git --no-pager status --short; exit $LASTEXITCODE
+Outcome: exit 0; clean worktree before readiness assessment.
+
+Shell 201
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from pathlib import Path
+import html, re
+text = html.unescape(Path('docs\\smartit-technical-plan-revised.txt').read_text(encoding='utf-8'))
+text = re.sub(r'<[^>]+>', '\n', text)
+text = re.sub(r'\n[ \t]*\n+', '\n', text)
+for term in ('T09', 'MCP transport', 'list_tools', 'create_ticket'):
+    positions = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
+    print('\nTERM:', term, 'matches:', len(positions))
+    for pos in positions[:4]:
+        print(text[max(0,pos-450):pos+1700])
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 1. Printed T09 acceptance ("Discovery and one persisted ticket")
+and adjacent task sequence, then console cp1252 encoding failed on a Unicode
+architecture diagram while printing MCP context. No source was modified.
+
+Shell 202
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from pathlib import Path
+import html, re, sys
+sys.stdout.reconfigure(encoding='utf-8')
+text = html.unescape(Path('docs\\smartit-technical-plan-revised.txt').read_text(encoding='utf-8'))
+text = re.sub(r'<[^>]+>', '\n', text)
+text = re.sub(r'\n[ \t]*\n+', '\n', text)
+for term in ('MCP transport', 'list_tools', 'create_ticket', '13.1', '13.2', 'stdio'):
+    positions = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
+    print('\nTERM:', term, 'matches:', len(positions))
+    for pos in positions[:3]:
+        print(text[max(0,pos-400):pos+2300])
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0. Output offloaded by tool; read bounded section 9-17 only.
+Confirmed revised-plan sections 13.1-13.5 require real discovery/invocation,
+separate-process stdio, pinned implementation, SQLite persistence, protocol
+stdout kept clean, and planned create_ticket action/payload/evidence contract.
+
+Read-only tool findings:
+- T08 complete within approved boundary; T02A/fallback remain explicitly
+  deferred. They do not inherently prevent a provider-free local transport
+  proof; no additional provider approval inferred.
+- Existing support/mcp_server.py exposes create_support_ticket(draft_id),
+  not planned create_ticket(action_id,title,description,platform,evidence_refs,
+  corpus_version). Existing UI-bound employee/draft approval must not be bypassed.
+- Existing ticket tests already invoke a real subprocess via assistant helpers,
+  but are not an explicit retained tools/list + tools/call acceptance artifact.
+- Plan assigns drafting/review to T10 and confirmation/idempotency to T11.
+  Stopped before implementation to ask whether T09 is the existing-transport
+  proof only with the contract mismatch explicitly deferred, or whether the
+  revised core tool contract must be aligned in T09. No completion claimed.
+
+Scope decision:
+User explicitly chose: align the revised core create_ticket contract in T09
+and prove transport, preserving existing UI/approval guards; new drafting UI
+and full confirmation/idempotency certification stay T10/T11.
+Implementation uses a separate additive mcp_tickets table because the revised
+six-field contract has no required legacy service/draft ID. No service is
+guessed and legacy ticket rows/UI/guards are not repurposed or bypassed.
+Unknown platform/version are explicit nulls; durable refs carry version/doc/
+chunk IDs. Exact employee/action/payload approval is process-bound, not a tool
+argument. This is local application-controlled simulation, not production auth.
+
+Shell 203
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+import inspect
+from importlib.metadata import version
+from fastmcp import Client
+from fastmcp.client.transports import StdioTransport
+print('fastmcp:', version('fastmcp'))
+print('mcp:', version('mcp'))
+print('pydantic:', version('pydantic'))
+print('StdioTransport:', inspect.signature(StdioTransport))
+for name in ('list_tools', 'call_tool', 'is_connected', 'ping'):
+    print(name, inspect.signature(getattr(Client, name)))
+print('transport attributes:', [x for x in vars(StdioTransport) if not x.startswith('__')])
+'@ | .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit 0; installed FastMCP 3.4.11, MCP SDK 1.30.0, Pydantic 2.14.1.
+Pinned the actual installed MCP implementation/SDK in requirements; declared
+Pydantic directly for the new validated contract. No install or version change.
+Inspected actual SDK stdio and FastMCP transport sources: protocol stdout is
+JSON-RPC, diagnostics go to stderr, client context closes/waits for process.
+Proof runner uses an independent bounded stdio JSON-RPC driver with the real
+MCP server, records every stdout line, and explicitly waits for each child PID.
+It is not an in-memory server or a direct Python-tool call.
+
+Read-only tooling caveats:
+- Initial rg guessed the old transports.py module layout and found no path;
+  glob located the installed transports\stdio.py, then read bounded source.
+- A Pylance references request used an incorrect assistant.py cursor position
+  and returned broad store references, not usable client signature evidence.
+  No signature change or compatibility claim was based on that result.
+- New ticket_core.py and mcp_server.py diagnostics empty. Proof driver has
+  only two unused __exit__ parameter hints, no errors.
+
+Shell 204
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_core -v; exit $LASTEXITCODE
+Outcome: exit 1; 8 tests ran in 9.624 s. Seven core tests passed; the real
+transport test errored on Windows temporary-database cleanup (WinError 32,
+then WinError 267). The proof driver's two sqlite3 readback connections used
+transaction context managers without explicit close, retaining file handles.
+Fixed both with contextlib.closing; did not suppress cleanup errors or weaken
+assertions. No transport completion claim is based on this failed run.
+Patch tooling applied driver/dependency edits but failed a command-log context
+match; read exact log ending and reapplied only the unattempted log hunk.
+
+Shell 205
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_core tests.test_poc tests.test_ticket_flow tests.test_tool_boundary -v; exit $LASTEXITCODE
+Outcome: exit 0; all 27 tests passed in 57.651 s. Real transport proof,
+explicit cleanup, core contract, legacy MCP/status, ticket forms, and tool
+boundary checks passed. Expected error/warning output did not fail the suite.
+
+Shell 206
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m scripts.smoke_mcp_transport --output-dir '.\artifacts\t09-mcp-proof-001' --report '.\docs\T09-mcp-proof.json' --authorize-fictional-ticket; exit $LASTEXITCODE
+Outcome: exit 0; T09 passed. The runner reserved new paths and ran three real
+local server commands (also recorded in report.processes):
+C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\.venv\Scripts\python.exe -u C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\support\mcp_server.py
+Unapproved PID 4920, approved PID 36992, reopened PID 6164; each returncode 0,
+exited=true, forced_shutdown=false. No server/environment approvals or API
+credentials logged; arguments/tool content were fictional fixtures only.
+Negotiated protocol 2025-11-25; discovered seven tools. Exact revised core
+schema has six input fields and no exposed approval argument. Unapproved and
+mutated payload calls returned explicit tool errors. Approved invocation
+created one SIM-4296b4686012439f8b513615a1bd7317 ticket; same-process replay and
+fresh-server replay returned that ID with replayed=true. Independent SQLite
+readback matched the complete canonical payload/hash; legacy tickets count 0.
+Retained database, protocol stdout JSONL and stderr logs in the named artifact
+directory, and full structured evidence in docs/T09-mcp-proof.json.
+No provider, embedding, retrieval, browser, or held-out evaluation calls.
+
+Shell 207
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe -m unittest tests.test_ticket_core tests.test_poc tests.test_ticket_flow tests.test_tool_boundary tests.test_ui tests.test_requests tests.test_validated_chat tests.test_versioned_kb -v; exit $LASTEXITCODE
+Outcome: exceeded initial 120-second synchronous wait and continued attached.
+Completion notification received; read that same shell once, not rerun.
+Exit 0; all 68 tests passed in 125.063 s. Legacy UI, forms, requests, model
+tool boundary, validated chat, and versioned knowledge regressions passed
+alongside the new core/real transport tests. No hidden live provider calls.
+
+Additional read-only checks:
+- requirements.lock.txt already pins fastmcp 3.4.11, mcp 1.30.0, pydantic
+  2.14.1; no lock change, installation, or runtime upgrade needed.
+- Pylance store.py and assistant.py diagnostics empty; earlier ticket_core/
+  mcp_server diagnostics empty. Only unused __exit__ argument hints in driver.
+- Inspected leftover failed-test temp directory exactly:
+  C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz
+  It retained report.json and proof\transport.sqlite3, unapproved-stderr.txt,
+  unapproved-stdout.jsonl after partial cleanup. Its report showed all three
+  process exits and passed proof, confirming the actual failure was cleanup;
+  still did not count that test as passed. Corrected runs provide acceptance.
+- Updated README, TASKS, and T09 report with exact scope, separate-table/UI
+  handoff, actual evidence, test failure/fix, and T10/T11 exclusions.
+
+Shell 208
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+from contextlib import closing
+import hashlib, json, sqlite3
+from pathlib import Path
+from mcp.types import JSONRPCMessage
+from support import versioned_kb
+report = json.loads(Path('docs\\T09-mcp-proof.json').read_text(encoding='utf-8'))
+assert report['state'] == 'passed'
+for child in report['processes']:
+    assert child['exited'] and child['returncode'] == 0 and not child['forced_shutdown']
+    lines = Path(child['stdout_path']).read_text(encoding='utf-8').splitlines()
+    for line in lines:
+        JSONRPCMessage.model_validate_json(line)
+    assert lines
+    assert Path(child['stderr_path']).is_file()
+    print('Retained protocol log:', child['label'], len(lines), 'valid messages; child exit:', child['returncode'])
+with closing(sqlite3.connect(report['database'])) as db:
+    db.row_factory = sqlite3.Row
+    assert db.execute('PRAGMA quick_check').fetchone()[0] == 'ok'
+    rows = [dict(row) for row in db.execute('SELECT * FROM mcp_tickets')]
+    assert rows == report['persisted_rows'] and len(rows) == 1
+    assert db.execute('SELECT COUNT(*) FROM tickets').fetchone()[0] == 0
+print('Independent retained SQLite verification: one exact simulated ticket, zero legacy tickets, quick_check ok')
+bundle = versioned_kb.resolve_active()
+assert bundle.version == 'v2'
+assert bundle.manifest_hash == '712eded0ee747782aa736fdb785ebef963e73a100c5d001b8fc44fef92770936'
+print('Active v2 bundle unchanged:', bundle.manifest_hash)
+plan_hash = hashlib.sha256(Path('docs\\smartit-technical-plan-revised.txt').read_bytes()).hexdigest()
+assert plan_hash == '97b8a9189c8f06af87db04d1cbd84ae3921cc8762dc7f0fdac42bc626ae88b45'
+print('Revised plan unchanged:', plan_hash)
+'@ | .\.venv\Scripts\python.exe -; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager diff --quiet -- corpus requirements.lock.txt; if ($LASTEXITCODE -ne 0) { throw 'Unexpected corpus or lock-file changes' }; git --no-pager diff --check; exit $LASTEXITCODE
+Outcome: exit 0; independently reopened all retained stdout logs: 3, 4, and 2
+valid MCP JSON-RPC messages, respectively. All stderr logs exist; all child
+exits clean. Persistent SQLite quick_check ok and exact one-row match; legacy
+tickets zero. Active v2 manifest hash unchanged, revised plan hash unchanged,
+tracked corpora/lock unchanged, whitespace clean.
+
+Shell 209
+Command:
+Remove-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz\proof\transport.sqlite3','C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz\proof\unapproved-stderr.txt','C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz\proof\unapproved-stdout.jsonl','C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz\report.json' -Force -ErrorAction Stop; Remove-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz\proof' -ErrorAction Stop; Remove-Item -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz' -ErrorAction Stop; if (Test-Path -LiteralPath 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmpd9en34lz') { throw 'Failed test temporary directory remains' }; Write-Output 'Exact failed-test temporary files and empty directories removed; persistent T09 proof retained.'; exit 0
+Outcome: exit 0; removed only the four inspected failed-test files and then
+their empty directories without recursive deletion. Absence verified. Actual
+persistent T09 proof/report retained; no helper process left running.
+
+T09 complete within approved boundary, pending human review before T10.
+No T10/T11 UI/state-machine completion claim, fallback approval, held-out
+evaluation, changed active knowledge, or model-provider call.

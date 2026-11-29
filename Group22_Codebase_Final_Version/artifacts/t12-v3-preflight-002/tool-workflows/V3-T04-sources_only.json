@@ -1,0 +1,26 @@
+{
+  "scenario_id": "V3-T04",
+  "citation_style": "sources_only",
+  "state": "passed",
+  "execution": "offline_model_and_retriever_doubles_real_mcp",
+  "live_generation_calls": 0,
+  "model_double_calls": 1,
+  "assertions": [
+    "Uncited refusal displays Request declined and no draft action.",
+    "Direct workflow preparation from a refused response is rejected before drafting.",
+    "No database writes to ticket or draft tables."
+  ],
+  "semantic_model_behavior_certified": false,
+  "draft_double_calls": 0,
+  "phases": [
+    "Checking service and tickets",
+    "Retrieving",
+    "Generating",
+    "Checking references"
+  ],
+  "final_counts": {
+    "tickets": 0,
+    "mcp_drafts": 0,
+    "mcp_tickets": 0
+  }
+}

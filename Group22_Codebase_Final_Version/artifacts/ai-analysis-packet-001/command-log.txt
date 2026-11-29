@@ -1,0 +1,64 @@
+AI-analysis packet: literal commands and actual outcomes
+Original exhaustive archive and source evidence preserved. Self-imposed byte cap was changed explicitly from700000bytes to700KiB; requested token budget remains700000. No failed build was published.
+
+Shell435 (runtime shell319)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; @'
+import importlib.util,json
+from pathlib import Path
+root=Path.cwd()/'artifacts'/'t12-v3-live-001'/'deepseek-inline'/'tools'
+t=json.loads((root/'V3-T03.json').read_text(encoding='utf-8'))
+g=json.loads((root/'workflow-generations.jsonl').read_text(encoding='utf-8').splitlines()[0])
+print(json.dumps({'tool_keys':list(t),'response_keys':list(t['response']),'generation_keys':list(g),'draft_keys':list(t.get('draft',{})),'tiktoken_available':importlib.util.find_spec('tiktoken') is not None},indent=2))
+'@ | & .\.venv\Scripts\python.exe -; exit $LASTEXITCODE
+Outcome: exit0. Schema inspection verified saved workflow/tool keys and installed tiktoken availability; no model calls.
+
+Shell436 (runtime shell320)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. 1660196bytes/426270o200k tokens. Initial self-imposed700000byte cap rejected publication; no output published.
+
+Shell437 (runtime shell321)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. 999272bytes/239656o200k tokens. Removed duplicate stage-report bodies, repeated labels and workflow messages; no output published.
+
+Shell438 (runtime shell322)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. 731281bytes/172624o200k tokens. Indexed comparison columns and opening-only earlier batch reports; no output published.
+
+Shell439 (runtime shell323)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. 709795bytes/167706o200k tokens. Shared command-source table retained all outcomes; no output published.
+
+Shell440 (runtime shell324)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. 701306bytes/165707o200k tokens. Shared corpus-source table; old700000byte cap rejected publication.
+
+Shell441 (runtime shell325)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\build_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit0. Published701306byte packet,165707o200k tokens, under final700KiB(716800byte)cap and requested700000surrogate-token budget. 288answers,22workflow generations,20tool scenarios,6proofs,128chunks,10articles,379prior outcomes,92source fingerprints. Exact Claude/Astra tokenizer uncertified; no new model calls.
+
+Shell442 (runtime shell326)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\validate_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit1. Independent validation reached full-article comparison and exposed validator section parser treating embedded article headings as packet sections; no evidence mismatch established. Fixed parser to use manifest section titles.
+
+Shell443 (runtime shell327)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\validate_ai_analysis_packet.py'; exit $LASTEXITCODE
+Outcome: exit0. Independent reconciliation verified all288raw answers/errors/scores/retrieval and supplied passage mappings;24rubrics;128chunks/10articles;22workflow outputs/options;20tool records;6proofs;260agreements/28disagreements;12semantic/validity cells;379recorded outcomes;92unchanged source hashes;all shared references;blank human fields;current T13 supersession;packet bytes/tokens/hash;unchanged exhaustive archive SHA256. Saved validation.json. No new model calls.
+
+Shell444 (runtime shell328)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\record_ai_packet_commands.py'; exit $LASTEXITCODE
+Outcome: exit1. Recorder selection assertion failed before publication because session events repeat tool arguments. Deduplicated identical command/description pairs; no command log was written by failed attempt.
+
+Shell445 (runtime shell329)
+Command:
+Set-Location -LiteralPath 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; & .\.venv\Scripts\python.exe 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\record_ai_packet_commands.py'; exit $LASTEXITCODE
+Outcome: exit0. Persisted nine prior literal commands recovered from session events, their observed outcomes, the failed recording attempt and this command. Tool returned recorded_prior_commands=9 and literal_commands_from_session_events=true. No original evidence changed.

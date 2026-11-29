@@ -1,0 +1,382 @@
+# T03 command record
+
+## 1. Compare the attached plan and locate corpus requirements
+
+```powershell
+$p = 'C:\Users\SamuelChee\AppData\Roaming\Code\agentSessionData\870a7a7e-a296-4425-91ad-04f22e63c89d\attachments\979d04c4-737c-419d-b18b-6cd100da07a9\Pasted text #1.txt'; $saved = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\docs\smartit-technical-plan-revised.txt'; $s = [System.IO.File]::ReadAllText($p); Write-Output ('Attachment characters: ' + $s.Length); Write-Output ('Attachment SHA256: ' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('Saved plan SHA256: ' + (Get-FileHash -LiteralPath $saved -Algorithm SHA256).Hash); foreach ($term in @('T03Curate', '7. Knowledge', '8. Ingestion', '8.1', '8.2', '8.3', '8.4')) { $i = $s.IndexOf($term); Write-Output ('--- ' + $term + ' at ' + $i + ' ---'); if ($i -ge 0) { Write-Output $s.Substring($i, [Math]::Min(900, $s.Length - $i)) } }
+```
+
+Outcome: exit code 0; attachment length 84,737 characters. Attachment and saved plan both had SHA-256 `97B8A9189C8F06AF87DB04D1CBD84AE3921CC8762DC7F0FDAC42BC626AE88B45`. T03 and sections 8.1–8.4 were located; the two specified heading strings were not found verbatim.
+
+## 2. Inspect worktree and default knowledge database
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short --branch; $code = $LASTEXITCODE; Write-Output ('Git status exit: ' + $code); Write-Output ('Default application database exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\support.db') -PathType Leaf)); Write-Output ('Corpus v1 directory exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'corpus\v1') -PathType Container)); exit $code
+```
+
+Outcome: exit code 0; branch `feat/enchancements`, no short-status changes printed; default application database exists; `corpus\v1` directory does not exist. The database contents and any alternative database configuration were not inspected.
+
+## Scope clarification
+
+The user withdrew the earlier five-document count. The revised plan suggests approximately 15–30 short documents or equivalent content across three to five topics; this is a suggested scope, not a measured result.
+
+The user selected VPN, email, MFA, Wi-Fi, and printing as the topics and authorized ingestion into a separate database, leaving the existing application database unchanged.
+
+## 3. Read corpus metadata, chunking, and reproducibility requirements
+
+```powershell
+$p = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant\docs\smartit-technical-plan-revised.txt'; $s = [System.IO.File]::ReadAllText($p); foreach ($term in @('8.1 Corpus selection', '8.2 Document metadata', '8.3 Ingestion pipeline', '8.4 Chunking defaults', '12.2', '18.1 Required reproducibility')) { $i = $s.IndexOf($term); Write-Output ('--- ' + $term + ' at ' + $i + ' ---'); if ($i -ge 0) { Write-Output $s.Substring($i, [Math]::Min(1100, $s.Length - $i)) } }
+```
+
+Outcome: exit code 0; all six terms were found. The plan describes synthetic labeling, metadata, deterministic chunks, approximately 350–500 tokens per chunk with 50–80 tokens overlap as starting settings, manual inspection, and later versioned-index metadata.
+
+## 4. Measure corpus size and local token-count support
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $documents = @(Get-ChildItem -LiteralPath (Join-Path $repo 'corpus\v1\documents') -Filter '*.md' -File); Write-Output ('Synthetic documents found: ' + $documents.Count); $sizes = @($documents | ForEach-Object { [System.IO.File]::ReadAllText($_.FullName).Length }); Write-Output ('Document character range: ' + ($sizes | Measure-Object -Minimum).Minimum + ' to ' + ($sizes | Measure-Object -Maximum).Maximum); $payload = @{model = 'qwen3-embedding:0.6b'; input = 'Synthetic tokenizer measurement'} | ConvertTo-Json -Compress; $result = Invoke-RestMethod -Uri 'http://localhost:11434/api/embed' -Method Post -ContentType 'application/json' -Body $payload -TimeoutSec 120; Write-Output ('Embedding response model: ' + $result.model); Write-Output ('Prompt token count: ' + $result.prompt_eval_count); if ($documents.Count -ne 15 -or $result.model -ne 'qwen3-embedding:0.6b' -or $result.prompt_eval_count -le 0) { exit 1 }
+```
+
+Outcome: exit code 0; 15 synthetic documents found, initial lengths 1,679–2,278 characters; local Qwen returned a positive token count for a synthetic probe.
+
+## 5. Measure initial document tokens
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $documents = @(Get-ChildItem -LiteralPath (Join-Path $repo 'corpus\v1\documents') -Filter '*.md' -File | Sort-Object Name); $counts = @(); foreach ($doc in $documents) { $text = [System.IO.File]::ReadAllText($doc.FullName); $payload = @{model = 'qwen3-embedding:0.6b'; input = $text} | ConvertTo-Json -Compress; $result = Invoke-RestMethod -Uri 'http://localhost:11434/api/embed' -Method Post -ContentType 'application/json' -Body $payload -TimeoutSec 120; if ($result.model -ne 'qwen3-embedding:0.6b' -or $result.prompt_eval_count -le 0) { throw ('Token measurement failed for ' + $doc.Name) }; $counts += [int]$result.prompt_eval_count; Write-Output ($doc.Name + ': ' + $result.prompt_eval_count + ' Qwen input tokens') }; Write-Output ('Token count range: ' + ($counts | Measure-Object -Minimum).Minimum + ' to ' + ($counts | Measure-Object -Maximum).Maximum); Write-Output ('Documents below 350 tokens: ' + @($counts | Where-Object { $_ -lt 350 }).Count); Write-Output ('Documents above 500 tokens: ' + @($counts | Where-Object { $_ -gt 500 }).Count)
+```
+
+Outcome: exit code 0; initial range 308–411 Qwen input tokens; 11 documents were below 350 and none were above 500. Those documents were expanded before the next measurement.
+
+## 6. Verify final document token counts
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $documents = @(Get-ChildItem -LiteralPath (Join-Path $repo 'corpus\v1\documents') -Filter '*.md' -File | Sort-Object Name); $counts = @(); foreach ($doc in $documents) { $text = [System.IO.File]::ReadAllText($doc.FullName); $payload = @{model = 'qwen3-embedding:0.6b'; input = $text} | ConvertTo-Json -Compress; $result = Invoke-RestMethod -Uri 'http://localhost:11434/api/embed' -Method Post -ContentType 'application/json' -Body $payload -TimeoutSec 120; if ($result.model -ne 'qwen3-embedding:0.6b' -or $result.prompt_eval_count -le 0) { throw ('Token measurement failed for ' + $doc.Name) }; $counts += [int]$result.prompt_eval_count; Write-Output ($doc.Name + ': ' + $result.prompt_eval_count + ' Qwen input tokens') }; Write-Output ('Token count range: ' + ($counts | Measure-Object -Minimum).Minimum + ' to ' + ($counts | Measure-Object -Maximum).Maximum); Write-Output ('Documents below 350 tokens: ' + @($counts | Where-Object { $_ -lt 350 }).Count); Write-Output ('Documents above 500 tokens: ' + @($counts | Where-Object { $_ -gt 500 }).Count); if ($documents.Count -ne 15 -or @($counts | Where-Object { $_ -lt 350 -or $_ -gt 500 }).Count -gt 0) { exit 1 }
+```
+
+Outcome: exit code 0; all 15 documents measured 352–411 input tokens using the local Qwen embedding service; none were below 350 or above 500. These are Qwen counts, not asserted DeepSeek token counts.
+
+## 7. Check compatibility with the current application chunker
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; & (Join-Path $repo '.venv\Scripts\python.exe') -c "from pathlib import Path; from support.rag import split_text; files = sorted(Path('corpus/v1/documents').glob('*.md')); parts = [(p.name, split_text(p.read_text(encoding='utf-8'), 4000, 300)) for p in files]; print('Documents:', len(parts)); print('Chunk counts:', [(name, len(chunks)) for name, chunks in parts]); print('All chunks include original heading:', all(chunks and chunks[0].startswith('# ') for _, chunks in parts)); assert len(parts) == 15 and all(len(chunks) == 1 and chunks[0].startswith('# ') for _, chunks in parts)"; $code = $LASTEXITCODE; Write-Output ('Application chunking compatibility exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; all 15 documents produced one chunk with its original heading. The application chunker uses characters, not tokens; with one chunk per document, configured overlap is not applied.
+
+## 8. Test isolated ingestion and overwrite safety
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_corpus_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Corpus ingestion tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five tests passed in 0.682 seconds. Token measurements and model availability were mocked in these tests.
+
+## 9. Verify the final ingestion implementation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest discover -s tests -p test_corpus_v1.py -v; $code = $LASTEXITCODE; Write-Output ('Final isolated ingestion tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; five tests passed in 0.642 seconds. Token measurements and model availability were mocked in these tests.
+
+## 10. Ingest the synthetic corpus
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\ingest_synthetic_corpus.py') --source-dir (Join-Path $repo 'corpus\v1\documents') --database (Join-Path $repo 'data\t03-corpus-v1.sqlite3') --manifest (Join-Path $repo 'corpus\v1\manifest.json') --chunks (Join-Path $repo 'corpus\v1\chunks.jsonl'); $code = $LASTEXITCODE; Write-Output ('Synthetic corpus ingestion exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; built 15 synthetic documents and 15 chunks in a new isolated database. Corpus SHA-256: `5e6b611bac8c6faf4bd7e0172d7154be85059862f74b1f862ab4c7b898facb62`. Dense and persistent lexical indexes were not built.
+
+## 11. Verify persisted records and runtime chunks
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -c "import hashlib,json,os,sqlite3; from pathlib import Path; from support import content,rag,retrieval,store; root=store.ROOT; base=root/'corpus'/'v1'; manifest=json.loads((base/'manifest.json').read_text(encoding='utf-8')); exported=[json.loads(line) for line in (base/'chunks.jsonl').read_text(encoding='utf-8').splitlines()]; store.initialize(); articles=content.list_articles(); all_articles=content.list_articles(include_unpublished=True); settings=rag.get_settings(); runtime=retrieval._chunks(articles,settings); db=sqlite3.connect(os.environ['SUPPORT_DB']); integrity=db.execute('PRAGMA quick_check').fetchone()[0]; db.close(); hashes=all(hashlib.sha256((base/d['source_uri']).read_bytes()).hexdigest()==d['content_hash'] for d in manifest['documents']); same=sorted((c['doc_id'],c['chunk_index'],c['text']) for c in runtime)==sorted((c['doc_id'],c['chunk_index'],c['text']) for c in exported); counts=[c['qwen_input_tokens'] for c in exported]; assert integrity=='ok' and hashes and same and len(articles)==15 and len(all_articles)==20 and len(runtime)==15 and settings['chunk_size']==4000 and settings['chunk_overlap']==300 and settings['embedding_model']=='qwen3-embedding:0.6b' and min(counts)>=350 and max(counts)<=500; print('SQLite integrity:',integrity); print('Published synthetic documents:',len(articles)); print('Unpublished original seed documents:',len(all_articles)-len(articles)); print('Runtime chunks matching export:',len(runtime),same); print('Document hashes match manifest:',hashes); print('Qwen input token range:',min(counts),max(counts)); print('Embedding model:',settings['embedding_model'])"; $code = $LASTEXITCODE; Write-Output ('Persisted corpus verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; SQLite integrity `ok`; 15 published synthetic documents, five unpublished original seed records, 15 runtime chunks matching the export, all document hashes matching, Qwen range 352–411 tokens, and configured embedding model `qwen3-embedding:0.6b`.
+
+## 12. Check isolated MCP retrieval
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import asyncio
+from support.assistant import client_for
+
+async def check():
+    async with client_for('emp-alex') as client:
+        result = await client.call_tool('search_knowledge_base', {'query': 'SYN-PRINT-02'})
+        rows = result.data
+        matches = [row for row in rows if row['source'] == 'printing_queue.md']
+        if not matches or 'SYN-PRINT-02' not in matches[0]['text']:
+            raise AssertionError('The synthetic code passage was not returned by the isolated MCP search.')
+        print('MCP search returned rows:', len(rows))
+        print('Expected synthetic source returned:', matches[0]['source'])
+        print('Document ID:', matches[0]['doc_id'])
+        print('Chunk index:', matches[0]['chunk_index'])
+
+asyncio.run(check())
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Isolated MCP corpus check exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; MCP search returned three rows, including `printing_queue.md`, document ID `SYN-printing_queue`, chunk index 0. The query was a synthetic development check, not evaluation.
+
+## 13. Run final corpus and existing chunking regressions
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_rag -v; $code = $LASTEXITCODE; Write-Output ('T03 corpus and RAG tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 12 tests passed in 1.719 seconds. The corpus test model responses were mocked.
+
+## 14. Rebuild and compare in temporary isolation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $files = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files'; $db = Join-Path $files 'T03-repro.sqlite3'; $manifest = Join-Path $files 'T03-repro-manifest.json'; $chunks = Join-Path $files 'T03-repro-chunks.jsonl'; foreach ($path in @($db, $manifest, $chunks)) { if (Test-Path -LiteralPath $path) { throw ('Reproduction destination already exists: ' + $path) } }; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; try { & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\ingest_synthetic_corpus.py') --source-dir (Join-Path $repo 'corpus\v1\documents') --database $db --manifest $manifest --chunks $chunks; if ($LASTEXITCODE -ne 0) { throw ('Reproduction ingestion failed: ' + $LASTEXITCODE) }; $original = Get-Content -LiteralPath (Join-Path $repo 'corpus\v1\manifest.json') -Raw | ConvertFrom-Json; $repeat = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json; $firstHash = (Get-FileHash -LiteralPath (Join-Path $repo 'corpus\v1\chunks.jsonl') -Algorithm SHA256).Hash; $secondHash = (Get-FileHash -LiteralPath $chunks -Algorithm SHA256).Hash; if ($original.corpus_hash -ne $repeat.corpus_hash -or $firstHash -ne $secondHash) { throw 'Reproduction artifacts differ.' }; Write-Output ('Corpus hash matches: ' + $original.corpus_hash); Write-Output ('Chunk file SHA256 matches: ' + $firstHash) } finally { foreach ($path in @($db, $manifest, $chunks)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Output ('Removed temporary reproduction file: ' + $path) } } }
+```
+
+Outcome: exit code 0; the real local-model rebuild produced matching corpus hash `5e6b611bac8c6faf4bd7e0172d7154be85059862f74b1f862ab4c7b898facb62` and chunk-file SHA-256 `629623413D1D2D9C21371A2B71C238B53844FCF961296DAA957D1C52F7F86AA2`. The three named temporary reproduction files were removed.
+
+## Expansion decision
+
+The user selected a target of 30 documents and chose to update the existing, not-yet-frozen v1.
+
+## 15. Inspect existing v1 artifacts
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; git -C $repo status --short --branch; $code = $LASTEXITCODE; Write-Output ('Git status exit: ' + $code); Write-Output ('Isolated T03 database exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'data\t03-corpus-v1.sqlite3') -PathType Leaf)); Write-Output ('Corpus manifest exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'corpus\v1\manifest.json') -PathType Leaf)); Write-Output ('Chunk export exists: ' + (Test-Path -LiteralPath (Join-Path $repo 'corpus\v1\chunks.jsonl') -PathType Leaf)); exit $code
+```
+
+Outcome: exit code 0; the T03 worktree changes remained present and the isolated database, manifest, and chunk export existed.
+
+## 16. Verify existing v1 integrity read-only
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:CORPUS_DB_CHECK = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; @'
+import hashlib
+import json
+import os
+import sqlite3
+from pathlib import Path
+
+root = Path.cwd()
+base = root.joinpath('corpus', 'v1')
+manifest = json.loads(base.joinpath('manifest.json').read_text(encoding='utf-8'))
+database = Path(os.environ['CORPUS_DB_CHECK'])
+if not database.is_file():
+    raise SystemExit('Isolated database not found.')
+connection = sqlite3.connect(database.as_uri() + '?mode=ro', uri=True)
+try:
+    source_matches = all(hashlib.sha256((base / item['source_uri']).read_bytes()).hexdigest() == item['content_hash'] for item in manifest['documents'])
+    rows_match = True
+    for item in manifest['documents']:
+        row = connection.execute('SELECT source, title, body, topic, visibility, published FROM knowledge WHERE id=?', (item['doc_id'],)).fetchone()
+        if not row or row[0] != Path(item['source_uri']).name or row[1] != item['title'] or hashlib.sha256(row[2].encode('utf-8')).hexdigest() != item['content_hash'] or row[3] != item['topic'] or row[4] != 'internal' or row[5] != 1:
+            rows_match = False
+            break
+    published = connection.execute('SELECT COUNT(*) FROM knowledge WHERE published=1').fetchone()[0]
+    tickets = connection.execute('SELECT COUNT(*) FROM tickets').fetchone()[0]
+    drafts = connection.execute('SELECT COUNT(*) FROM drafts').fetchone()[0]
+    integrity = connection.execute('PRAGMA quick_check').fetchone()[0]
+    print('Manifest document count:', manifest['document_count'])
+    print('Source hashes match:', source_matches)
+    print('Existing corpus records match:', rows_match)
+    print('Published knowledge records:', published)
+    print('Ticket count:', tickets)
+    print('Draft count:', drafts)
+    print('SQLite integrity:', integrity)
+    if manifest['document_count'] != 15 or not source_matches or not rows_match or published != 15 or integrity != 'ok':
+        raise SystemExit('Existing v1 state needs human review before update.')
+finally:
+    connection.close()
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Existing v1 integrity check exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 15 manifest documents, all source hashes and existing corpus records matched, 15 published knowledge records, zero tickets, zero drafts, and SQLite integrity `ok`. Only the isolated database was inspected.
+
+## 17. Measure the expanded synthetic documents
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $documents = @(Get-ChildItem -LiteralPath (Join-Path $repo 'corpus\v1\documents') -Filter '*.md' -File | Sort-Object Name); $counts = @(); foreach ($doc in $documents) { $text = [System.IO.File]::ReadAllText($doc.FullName); $payload = @{model = 'qwen3-embedding:0.6b'; input = $text} | ConvertTo-Json -Compress; $result = Invoke-RestMethod -Uri 'http://localhost:11434/api/embed' -Method Post -ContentType 'application/json' -Body $payload -TimeoutSec 120; if ($result.model -ne 'qwen3-embedding:0.6b' -or $result.prompt_eval_count -le 0) { throw ('Token measurement failed for ' + $doc.Name) }; $counts += [int]$result.prompt_eval_count; Write-Output ($doc.Name + ': ' + $result.prompt_eval_count + ' Qwen input tokens') }; Write-Output ('Document count: ' + $documents.Count); Write-Output ('Token count range: ' + ($counts | Measure-Object -Minimum).Minimum + ' to ' + ($counts | Measure-Object -Maximum).Maximum); Write-Output ('Documents below 350 tokens: ' + @($counts | Where-Object { $_ -lt 350 }).Count); Write-Output ('Documents above 500 tokens: ' + @($counts | Where-Object { $_ -gt 500 }).Count); if ($documents.Count -ne 30) { exit 1 }
+```
+
+Outcome: exit code 0; 30 synthetic documents measured 326–411 Qwen input tokens, with seven below 350 and none above 500. The seven shorter documents were expanded before the next check.
+
+## 18. Verify expanded corpus preparation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; & (Join-Path $repo '.venv\Scripts\python.exe') -c "from collections import Counter; from pathlib import Path; from scripts.ingest_synthetic_corpus import prepare; documents,chunks=prepare(Path('corpus').joinpath('v1','documents')); counts=[chunk['qwen_input_tokens'] for chunk in chunks]; print('Documents:',len(documents)); print('Chunks:',len(chunks)); print('Documents per topic:',dict(Counter(doc['topic'] for doc in documents))); print('Qwen token range:',min(counts),max(counts)); assert len(documents)==30 and len(chunks)==30 and all(350<=count<=500 for count in counts)"; $code = $LASTEXITCODE; Write-Output ('Expanded corpus preparation exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; preparation returned 30 documents and 30 chunks, six documents per topic, with a Qwen input-token range of 352–411. The existing database and published manifest were not changed by this command.
+
+The user confirmed that no process would use or edit the isolated T03 database during the update and requested preservation of existing records and other database contents. This was a user confirmation, not an independently verified process inventory.
+
+## 19. Run initial expansion and rollback tests
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_corpus_update -v; $code = $LASTEXITCODE; Write-Output ('Corpus expansion tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 1; 12 tests ran, with one failure and one cleanup error. The test failure used a non-normalized Windows path in the injected replacement failure; the cleanup error was an unclosed test SQLite connection. Both test issues were corrected before rerunning.
+
+## 20. Inspect the failed-test temporary directory
+
+```powershell
+$path = 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmps_gdf0jy'; if (Test-Path -LiteralPath $path -PathType Container) { Write-Output ('Resolved temporary directory: ' + (Resolve-Path -LiteralPath $path).Path); Get-ChildItem -LiteralPath $path -Force | Select-Object Name,Mode,Length } else { Write-Output 'Test temporary directory is already absent.' }
+```
+
+Outcome: exit code 0; the named temporary directory contained one test-created `isolated.db` file.
+
+## 21. Rerun corrected expansion tests
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_corpus_update -v; $code = $LASTEXITCODE; Write-Output ('Corpus expansion tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 12 tests passed in 2.478 seconds.
+
+## 22. Clean the named failed-test temporary file
+
+```powershell
+$file = 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmps_gdf0jy\isolated.db'; $directory = 'C:\Users\SAMUEL~1\AppData\Local\Temp\tmps_gdf0jy'; Remove-Item -LiteralPath $file -Force -ErrorAction Stop; [System.IO.Directory]::Delete($directory, $false); Write-Output 'Removed the named test database and its now-empty temporary directory.'
+```
+
+Outcome: exit code 0; removed the specific test database and its now-empty temporary directory.
+
+## 23. Verify expansion, rollback, and RAG behavior
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_corpus_update test_rag -v; $code = $LASTEXITCODE; Write-Output ('Final corpus expansion tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 20 tests passed in 4.022 seconds.
+
+## 24. Verify guarded update and source-race handling
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_corpus_update test_rag -v; $code = $LASTEXITCODE; Write-Output ('Final guarded update tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 21 tests passed in 4.291 seconds. Pylance reported no syntax errors in the update script or its tests.
+
+## 25. Apply the guarded v1 expansion
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $backup = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T03-v1-before-30'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\update_synthetic_corpus.py') --source-dir (Join-Path $repo 'corpus\v1\documents') --database (Join-Path $repo 'data\t03-corpus-v1.sqlite3') --manifest (Join-Path $repo 'corpus\v1\manifest.json') --chunks (Join-Path $repo 'corpus\v1\chunks.jsonl') --backup-dir $backup --expected-count 30; $code = $LASTEXITCODE; Write-Output ('Corpus v1 expansion exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; updated the isolated v1 database and artifacts to 30 documents and 30 chunks. Corpus SHA-256: `115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc`. Dense and persistent lexical indexes were not built. Previous manifest and chunk snapshots were saved in the named session backup directory.
+
+## 26. Verify the expanded persisted corpus
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import hashlib
+import json
+import os
+import sqlite3
+from collections import Counter
+from pathlib import Path
+from support import content, rag, retrieval, store
+
+base = store.ROOT.joinpath('corpus', 'v1')
+manifest = json.loads(base.joinpath('manifest.json').read_text(encoding='utf-8'))
+exported = [json.loads(line) for line in base.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines()]
+store.initialize()
+articles = content.list_articles()
+all_articles = content.list_articles(include_unpublished=True)
+settings = rag.get_settings()
+runtime = retrieval._chunks(articles, settings)
+connection = sqlite3.connect(os.environ['SUPPORT_DB'])
+try:
+    integrity = connection.execute('PRAGMA quick_check').fetchone()[0]
+    tickets = connection.execute('SELECT COUNT(*) FROM tickets').fetchone()[0]
+    drafts = connection.execute('SELECT COUNT(*) FROM drafts').fetchone()[0]
+finally:
+    connection.close()
+hashes = all(hashlib.sha256((base / item['source_uri']).read_bytes()).hexdigest() == item['content_hash'] for item in manifest['documents'])
+same = sorted((item['doc_id'], item['chunk_index'], item['text']) for item in runtime) == sorted((item['doc_id'], item['chunk_index'], item['text']) for item in exported)
+counts = [item['qwen_input_tokens'] for item in exported]
+topics = Counter(item['topic'] for item in manifest['documents'])
+if not (integrity == 'ok' and hashes and same and len(articles) == 30 and len(all_articles) == 35 and len(runtime) == 30 and tickets == 0 and drafts == 0 and settings['chunk_size'] == 4000 and settings['chunk_overlap'] == 300 and settings['embedding_model'] == 'qwen3-embedding:0.6b' and min(counts) >= 350 and max(counts) <= 500 and len(topics) == 5 and all(value == 6 for value in topics.values())):
+    raise SystemExit('Expanded corpus verification failed.')
+print('SQLite integrity:', integrity)
+print('Published synthetic documents:', len(articles))
+print('Unpublished original seed documents:', len(all_articles) - len(articles))
+print('Runtime chunk set matches export:', same)
+print('Document hashes match manifest:', hashes)
+print('Documents per topic:', dict(topics))
+print('Qwen input token range:', min(counts), max(counts))
+print('Ticket and draft counts:', tickets, drafts)
+print('Corpus SHA-256:', manifest['corpus_hash'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Expanded corpus verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; SQLite integrity `ok`; 30 published synthetic documents, five unpublished original seeds, six documents per topic, all source hashes matched, runtime chunk set matched the export, Qwen range 352–411 tokens, and ticket/draft counts remained zero.
+
+## 27. Run post-update corpus tests
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:PYTHONPATH = Join-Path $repo 'tests'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; & (Join-Path $repo '.venv\Scripts\python.exe') -m unittest test_corpus_v1 test_corpus_update test_rag -v; $code = $LASTEXITCODE; Write-Output ('Post-update corpus tests exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; 21 tests passed in 4.389 seconds. Model measurements were mocked in the tests.
+
+## 28. Rebuild 30 documents in temporary isolation
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; $files = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files'; $db = Join-Path $files 'T03-repro-30.sqlite3'; $manifest = Join-Path $files 'T03-repro-30-manifest.json'; $chunks = Join-Path $files 'T03-repro-30-chunks.jsonl'; foreach ($path in @($db, $manifest, $chunks)) { if (Test-Path -LiteralPath $path) { throw ('Reproduction destination already exists: ' + $path) } }; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; try { & (Join-Path $repo '.venv\Scripts\python.exe') (Join-Path $repo 'scripts\ingest_synthetic_corpus.py') --source-dir (Join-Path $repo 'corpus\v1\documents') --database $db --manifest $manifest --chunks $chunks; if ($LASTEXITCODE -ne 0) { throw ('Reproduction ingestion failed: ' + $LASTEXITCODE) }; $original = Get-Content -LiteralPath (Join-Path $repo 'corpus\v1\manifest.json') -Raw | ConvertFrom-Json; $repeat = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json; $firstHash = (Get-FileHash -LiteralPath (Join-Path $repo 'corpus\v1\chunks.jsonl') -Algorithm SHA256).Hash; $secondHash = (Get-FileHash -LiteralPath $chunks -Algorithm SHA256).Hash; if ($original.corpus_hash -ne $repeat.corpus_hash -or $firstHash -ne $secondHash -or $repeat.document_count -ne 30) { throw 'Reproduction artifacts differ.' }; Write-Output ('Corpus hash matches: ' + $original.corpus_hash); Write-Output ('Chunk file SHA256 matches: ' + $firstHash) } finally { foreach ($path in @($db, $manifest, $chunks)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Output ('Removed temporary reproduction file: ' + $path) } } }
+```
+
+Outcome: exit code 0; the local-model rebuild produced matching corpus hash `115c0ac18eca299877e13af9f7330cbb78a9e6bedb3804aab9d7370ed00f09bc` and chunk-file SHA-256 `31BF5C12C2AC1A6F067B45D5090465A5F2A91B452351F4C2FE8BA7ABE7E2622D`. The three named temporary reproduction files were removed.
+
+## 29. Check original and new passages through isolated MCP
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:CHAT_API_KEY = 'synthetic-only'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; @'
+import asyncio
+from support.assistant import client_for
+
+async def check():
+    examples = [('SYN-PRINT-02', 'printing_queue.md'), ('SYN-MFA-06', 'mfa_multiple_prompts.md')]
+    async with client_for('emp-alex') as client:
+        for query, source in examples:
+            result = await client.call_tool('search_knowledge_base', {'query': query})
+            matches = [row for row in result.data if row['source'] == source and query in row['text']]
+            if not matches:
+                raise AssertionError('The expected synthetic passage was not returned.')
+            print('Synthetic query:', query, '| source:', matches[0]['source'], '| chunk index:', matches[0]['chunk_index'])
+
+asyncio.run(check())
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Expanded isolated MCP check exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; both the original `SYN-PRINT-02` passage and the new `SYN-MFA-06` passage were returned by the existing isolated MCP search. These are development smoke checks, not evaluation.
+
+## 30. Verify runtime ordering and the prior snapshot
+
+```powershell
+$repo = 'C:\Users\SamuelChee\Downloads\IAI Final Proj\dsai5205-smartit-ai-assistant'; Set-Location -LiteralPath $repo; $env:PYTHON_DOTENV_DISABLED = '1'; $env:MODEL_CONFIG_SOURCE = 'sqlite'; $env:SUPPORT_DB = Join-Path $repo 'data\t03-corpus-v1.sqlite3'; $env:OBSERVABILITY_PROVIDER = 'none'; $env:LANGSMITH_TRACING = 'false'; $env:T03_BACKUP = 'C:\Users\SamuelChee\.copilot\session-state\9aefbe73-092d-446e-8be4-68df4ab4ca9f\files\T03-v1-before-30'; @'
+import json
+import os
+from pathlib import Path
+from support import content, rag, retrieval, store
+
+base = store.ROOT.joinpath('corpus', 'v1')
+exported = [json.loads(line) for line in base.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines()]
+runtime = retrieval._chunks(content.list_articles(), rag.get_settings())
+runtime_ids = [(item['doc_id'], item['chunk_index']) for item in runtime]
+exported_ids = [(item['doc_id'], item['chunk_index']) for item in exported]
+backup = Path(os.environ['T03_BACKUP'])
+old = json.loads(backup.joinpath('manifest.json').read_text(encoding='utf-8'))
+old_chunks = backup.joinpath('chunks.jsonl').read_text(encoding='utf-8').splitlines()
+if sorted(runtime_ids) != sorted(exported_ids) or old['document_count'] != 15 or len(old_chunks) != 15:
+    raise SystemExit('Runtime chunk identities or backup snapshot did not match.')
+print('Runtime and export IDs match as a set:', sorted(runtime_ids) == sorted(exported_ids))
+print('Runtime and export order match:', runtime_ids == exported_ids)
+print('Previous manifest documents:', old['document_count'])
+print('Previous chunk count:', len(old_chunks))
+print('Previous corpus SHA-256:', old['corpus_hash'])
+'@ | & (Join-Path $repo '.venv\Scripts\python.exe') -; $code = $LASTEXITCODE; Write-Output ('Chunk ordering and backup verification exit: ' + $code); exit $code
+```
+
+Outcome: exit code 0; runtime and export IDs matched as a set but not in order. The retained prior snapshot had 15 documents and 15 chunks, with corpus SHA-256 `5e6b611bac8c6faf4bd7e0172d7154be85059862f74b1f862ab4c7b898facb62`.

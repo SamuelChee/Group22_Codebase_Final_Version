@@ -1,0 +1,14 @@
+{
+  "collection": "t04-v1-596ee60088b60ad62e227381",
+  "hnsw:space": "l2",
+  "schema_version": 1,
+  "corpus_version": "v2",
+  "corpus_hash": "8caca8c4f657e21bd91a3b0ff3851efd5288e8cd1122e36d5f64deef09a439d1",
+  "manifest_hash": "4ccbbbc5dc3a221bd2ec8b24f998ac61037ccb2d372534b9f869cf793ac2f81d",
+  "chunks_hash": "3fae6ae51401a4a53adf213c7f2468ba23c80b9fbdab1e85be0c82e5b3a13957",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "embedding_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "embedding_dimensions": 1024,
+  "metric": "squared_l2",
+  "normalization": "l2_unit"
+}

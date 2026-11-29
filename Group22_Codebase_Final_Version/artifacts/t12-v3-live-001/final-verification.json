@@ -1,0 +1,20 @@
+{
+  "state": "final_evidence_verified",
+  "verified_at_utc": "2026-11-06T09:28:14+00:00",
+  "actual_generations": 310,
+  "deepseek_generations": 156,
+  "gemma_generations": 154,
+  "unattempted_dependent_drafts": 2,
+  "native_no_truncation_requests": 154,
+  "all_generations_finish_stop": true,
+  "active_v2_unchanged": true,
+  "protected_hash_scope": "active pointer,V2 manifest/corpus/reviewed inputs,legacy assistant and MCP handlers",
+  "runtime_source_hashes_unchanged": true,
+  "post_run_documentation_updated": true,
+  "actual_env_policy": "Runner reads authorized credential only in memory; no .env write or archive. No start/end .env digest was recorded.",
+  "exact_credential_scan_of_new_artifacts": "no matches",
+  "verification_script_sha256": "c38c38868d21f6c1c6301395d57efd604fb41552411aedf5eebd0d0dcdba3a36",
+  "report_sha256": "51cba94df482fbbfe33dfbcb2f7a90e76f2d38c01016e221873bf269b8f29e3d",
+  "human_semantic_scores": null,
+  "t13_started": false
+}
